@@ -31,9 +31,9 @@
         </activity>
 
         <!--
-          A ready-made part of AndroidX asks Google Play services for the newest emoji font at every start. Play services
-          then downloads it for us (2.8 MB from fonts.gstatic.com), although our app has no internet permission.
-          We promise "no outside requests", and our pages bring their own fonts, so this part is taken out.
+          A ready-made part of AndroidX asks Google Play services for an emoji font at every start. We do not need it, because
+          our pages bring their own fonts, so this part is taken out. Newer versions of Android's WebView ask for the same
+          font themselves, and an app has no setting to stop that. See "A download that we cannot stop" in docs/ANDROID_APP.md.
           "tools:ignore": the checker does not see this class, because it comes along with another part. It is in the app.
         -->
         <provider

@@ -29,26 +29,29 @@ The words differ a little from phone to phone.
 
 ## What was tested
 
-On 26 December 2026, GitHub installed the finished `.apk` on two **simulated** phones, Android 12 and Android 17, and used it with real taps. Every check passed on both:
+On 26 December 2026, GitHub installed the finished `.apk` on two **simulated** phones, Android 12 and Android 17, and used it with real taps. Every check that we had then passed on both. A later check for used data fails on Android 17, see "A download that we cannot stop" below.
 
 - In aeroplane mode, all five questions and the suggestions work in English, Tamil and Hindi.
 - Turning the phone keeps the answers. Back goes one screen back, and on the first screen it closes the app.
 - Nothing is saved while "Remember on this device" is off. After "Delete my answers", no file of the app holds an old answer.
 - Each official link, phone number and email address leaves the app once. Other links are refused.
-- With the internet on, Android still blocks it for the app.
+- With the internet on, Android still blocks the app's own connections.
 - On a screen 320 pixels wide, every screen fits, even with letters twice as large.
 
 We also looked at the pictures from both phones. The clock and battery are easy to read, and the round icon is clear. The pictures showed one mistake that the checks had missed: on Android 12, one Tamil sentence contained the English word "and". That phone does not know how to join a list in Tamil. Now the app brings these words itself, and the tests look for English words on Tamil and Hindi screens. **Use build 5 or newer.** Older builds have this mistake, and build 4 stops at the suggestions on Android 12.
 
 With letters 1.3 times as large on a screen 320 pixels wide, some long Tamil words break in the middle. They stay readable.
 
-**A download that we did not want.** After build 5, Android 17's own page about our app said "Mobile data usage: 2.81 MB", although the app has no internet permission. We measured it step by step:
+**A download that we cannot stop.** On Android 17, opening the app with the internet on adds about 3 MB of data to our app, although it has no internet permission. We measured it step by step:
 
-- With the app closed: 0 bytes. After opening and using it online: about 2.95 million bytes. On Android 12: 0 bytes.
-- Android's diary showed why. A ready-made part of our app asked Google Play services for the newest emoji font, and Play services downloaded it from `fonts.gstatic.com`.
+- With the app closed: 0 bytes. After opening and using it online: about 3 million bytes. On Android 12: 0 bytes.
+- Android's diary shows what it is. Google Play services downloads an emoji font from `fonts.gstatic.com` for our app.
+- Two parts asked for this font. One was a ready-made part of our app. We took it out in build 12, but the data stayed the same.
+- The other one is Android's own WebView, which shows our pages. Its public source code asks for a fixed list of Google fonts when it starts. We found no setting with which an app can stop that.
+- The request names a font. It contains no answers. Google can still see that a phone asked for the font.
 - Three attempts to connect with the app's own rights failed, so the app itself cannot send anything.
 
-We took that part out in `AndroidManifest.xml`. The build stops if it comes back. **This fix has not been measured on a phone yet. Builds 1 to 10 still load the font.**
+In aeroplane mode nothing is downloaded, and the app works the same. We have not measured whether the font is downloaded again at the next start.
 
 Not tested yet: a real phone, Android 8 to 11, and TalkBack (the screen reader).
 
@@ -82,7 +85,7 @@ The other files in `android/` come from Capacitor's own template.
 
 **Privacy in the app**
 
-- The app does not ask for the internet permission, so Android itself stops it from sending anything. Official links open in the phone's own browser.
+- The app does not ask for the internet permission, so Android itself stops it from sending anything. Official links open in the phone's own browser. On newer phones, Android's WebView may let Google Play services download a font, see "A download that we cannot stop".
 - Answers are saved only after "Remember on this device" is switched on.
 - Saved answers are left out of Google backups and are not copied to a new phone.
 - "Delete my answers" also cleans the storage file on the phone, not only what the app shows.

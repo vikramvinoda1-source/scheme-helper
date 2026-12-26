@@ -156,6 +156,21 @@ function addBytes(report, number) {
   return bytes
 }
 
+/**
+ * Newer versions of Android's WebView ask Google Play services for an emoji font, and no app can stop that (see
+ * docs/ANDROID_APP.md). We accept this font and nothing else: every file in Android's diary must come from Google's
+ * font server, and our app may not have more data than these files need. 10 % more is for the technical extras.
+ */
+async function onlyFonts(bytes, diary) {
+  const files = [...new Set([...diary.matchAll(/Download finished for (https?:[^\s;]+)/g)].map(([, address]) => address))]
+  const known = files.length > 0 && files.every((address) => address.startsWith('https://fonts.gstatic.com/'))
+  let size = 0
+  if (known) for (const address of files) { // "HEAD" asks only for the size
+    size += Number((await fetch(address, { method: 'HEAD', headers: { 'accept-encoding': 'gzip' } })).headers.get('content-length') ?? NaN)
+  }
+  return { fine: bytes === 0 || (known && bytes > 0 && bytes <= size * 1.1), files, size }
+}
+
 /** One part of the test. If something goes wrong in it, the other parts still run. */
 async function part(name, test) {
   console.log(`\n${name}`)
@@ -308,8 +323,8 @@ await part('The smallest phone, and large letters', async () => {
 })
 
 await part('With internet: the app still cannot reach it', async () => {
-  // Google Play services once loaded a 2.8 MB emoji font for our app. So we measure step by step, also while it is closed.
-  const measure = (when) => { 
+  // We measure step by step, also while the app is closed.
+  const measure = (when) => {
     const { ours, all, lines, report } = dataUsed()
     console.log(`     bytes that Android counts ${when}: ${ours} for our app, ${all} for all apps`)
     if (ours) console.log(`     written down for our app: ${lines.slice(0, 8).join(' || ')}`)
@@ -328,12 +343,23 @@ await part('With internet: the app still cannot reach it', async () => {
   await sleep(10_000)
   const used = measure('online, after using the app')
   // Another program could load something for us, for example Google Play services. Android's diary shows who did what.
-  if (used.ours > closed.ours) {
-    const diary = phone('logcat -d').split('\n').filter((line) => /FontLog|emoji|safe.?browsing|safetynet/i.test(line) || (line.includes(APP) && /font|download|http|network/i.test(line)))
-    console.log(`     ${diary.length} lines about fonts, emoji and safe browsing${diary.slice(0, 30).map((line) => `\n       ${line.slice(0, 260)}`).join('')}`)
-  }
+  const about = () => phone('logcat -d').split('\n').filter((line) => /FontLog|emoji|safe.?browsing|safetynet/i.test(line) || (line.includes(APP) && /font|download|http|network/i.test(line)))
+  const show = (lines) => console.log(lines.slice(0, 30).map((line) => `       ${line.slice(0, 260)}`).join('\n'))
+  const diary = about()
+  const { fine, files, size } = await onlyFonts(used.ours - closed.ours, diary.join('\n'))
+  console.log(`     files that Play services loaded meanwhile: ${files.join(', ') || 'none'} (${size} bytes)`)
+  if (!fine) show(diary)
+  // The same once more: a font that the phone already has must not be loaded again.
+  phone(`am force-stop ${APP}`)
+  phone('logcat -c')
+  await openApp()
+  await answer('ta', [2, 0, 0, 0, 0])
+  await sleep(10_000)
+  const again = measure('online, after opening it a second time')
+  show(about().filter((line) => again.ours !== used.ours || /Noto Color Emoji|Download/.test(line)))
   console.log(`     other apps with our number ${ourNumber}: ${phone(`pm list packages --uid ${ourNumber}`).split('\n').filter((line) => !line.includes(APP)).join(' ') || 'none'}`)
-  check('using the app with internet adds no data', used.ours === closed.ours && used.all > 0, `${used.ours - closed.ours} bytes`)
+  check('using the app with internet adds no data, except the font that WebView asks for', fine && used.all > 0, `${used.ours - closed.ours} bytes`)
+  check('the second opening adds no data at all', again.ours === used.ours && again.all > 0, `${again.ours - used.ours} bytes`)
   // We also knock on the door ourselves: once with the rights of our app, once with those of the test tool.
   const knock = 'toybox nc -w 5 -W 2 8.8.8.8 53 </dev/null 2>&1; echo "result $?"'
   const asApp = [], asTool = [] // three times each, so one lost connection does not decide it
