@@ -34,11 +34,13 @@
           A ready-made part of AndroidX asks Google Play services for the newest emoji font at every start. Play services
           then downloads it for us (2.8 MB from fonts.gstatic.com), although our app has no internet permission.
           We promise "no outside requests", and our pages bring their own fonts, so this part is taken out.
+          "tools:ignore": the checker does not see this class, because it comes along with another part. It is in the app.
         -->
         <provider
             android:name="androidx.startup.InitializationProvider"
             android:authorities="${applicationId}.androidx-startup"
             android:exported="false"
+            tools:ignore="MissingClass"
             tools:node="merge">
             <meta-data android:name="androidx.emoji2.text.EmojiCompatInitializer" tools:node="remove" />
         </provider>
