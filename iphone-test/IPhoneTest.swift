@@ -23,6 +23,7 @@ final class IPhoneTest: XCTestCase {
     let home = XCUIApplication(bundleIdentifier: "com.apple.springboard") // the Home Screen
     lazy var page = safari // the app that shows our pages at the moment
     static var installed: String? // how iOS calls our installed app
+    static var hasIcon = false // without it, the tests of the installed app cannot work
     static var wishes = 0
 
     let farmer = ["36_59", "farming", "up_to_1_2_lakh", "farming", "rural"]
@@ -72,21 +73,34 @@ final class IPhoneTest: XCTestCase {
     func picture(_ name: String) {
         try? XCUIScreen.main.screenshot().pngRepresentation.write(to: file("pictures/\(name).png"))
     }
-    /** Shows what is on the screen, to understand a failure. */
-    func tree(_ app: XCUIApplication) {
-        let lines = app.debugDescription.components(separatedBy: "\n").filter { $0.contains("label:") || $0.contains("identifier:") }
-        for line in lines.prefix(90) { note("       " + line.trimmingCharacters(in: .whitespaces).prefix(170)) }
+    /** Shows what is on the screen, to understand a failure. Without "pages", our own website is left out. */
+    func tree(_ app: XCUIApplication, pages: Bool = true) {
+        var inside: Int? // how far the web page is indented, while we are inside it
+        var lines: [String] = []
+        for line in app.debugDescription.components(separatedBy: "\n") {
+            let indent = line.prefix { $0 == " " }.count
+            if let edge = inside, indent > edge { continue }
+            inside = !pages && line.contains("WebView, ") ? indent : nil
+            if line.contains("label:") || line.contains("identifier:") { lines.append(String(line.trimmingCharacters(in: .whitespaces).prefix(170))) }
+        }
+        for line in lines.prefix(90) { note("       " + line) }
     }
 
     // MARK: Reading and tapping our pages
 
-    func one(_ text: String, _ kind: XCUIElement.ElementType = .any, start: Bool = false) -> XCUIElement {
-        page.webViews.descendants(matching: kind)
-            .matching(NSPredicate(format: start ? "label BEGINSWITH %@" : "label == %@", text)).firstMatch
+    func one(_ text: String) -> XCUIElement {
+        page.webViews.descendants(matching: .any).matching(NSPredicate(format: "label == %@", text)).firstMatch
     }
+    /** Something to tap whose name begins with this text. An iPhone calls a button that can stay chosen a "switch". */
+    func control(_ text: String) -> XCUIElement {
+        let kinds = [XCUIElement.ElementType.button, .switch, .link].map { NSNumber(value: $0.rawValue) } as NSArray
+        return page.webViews.descendants(matching: .any)
+            .matching(NSPredicate(format: "elementType IN %@ AND label BEGINSWITH %@", kinds, text)).firstMatch
+    }
+    func isChosen(_ button: XCUIElement) -> Bool { button.exists && "\(button.value ?? "")" == "1" }
     @discardableResult
-    func press(_ text: String, _ kind: XCUIElement.ElementType = .button) -> Bool {
-        let button = one(text, kind, start: true)
+    func press(_ text: String) -> Bool {
+        let button = control(text)
         guard button.waitForExistence(timeout: 15) else { note("     not found: \(text)"); return false }
         for _ in 0..<10 {
             if button.isHittable { break }
@@ -141,6 +155,7 @@ final class IPhoneTest: XCTestCase {
     /** Taps the icon on the Home Screen. */
     @discardableResult
     func openInstalled() -> Bool {
+        guard Self.hasIcon else { check("it is installed", false); return false }
         let before = Set(ask("apps").components(separatedBy: " "))
         XCUIDevice.shared.press(.home)
         let icon = home.icons.matching(NSPredicate(format: "label == 'Scheme Helper'")).firstMatch
@@ -154,7 +169,7 @@ final class IPhoneTest: XCTestCase {
             Self.installed = new.first { $0.contains("webapp") || $0.contains("WebKit") } ?? "com.apple.webapp"
         }
         page = XCUIApplication(bundleIdentifier: Self.installed!)
-        return page.wait(for: .runningForeground, timeout: 15)
+        return check("a tap on the icon opens the app", page.wait(for: .runningForeground, timeout: 15))
     }
     /** Closes it completely, like swiping it away. */
     func closeInstalled() {
@@ -169,9 +184,8 @@ final class IPhoneTest: XCTestCase {
         note("\nIn Safari")
         check("the test website is on", ask("on") == "on")
         safari.open(URL(string: address)!)
-        guard check("the front page opens", one(en.front).waitForExistence(timeout: 60)) else { picture("failed-safari"); return tree(safari) }
-        let device = one(en.device, .button)
-        check("it recognises the iPhone or iPad", device.exists && device.isSelected)
+        guard check("the front page opens", one(en.front).waitForExistence(timeout: 60)) else { picture("failed-safari"); return tree(safari, pages: false) }
+        check("it recognises the iPhone or iPad", isChosen(control(en.device)))
         check("\"\(en.offline)\" appears", one(en.offline).waitForExistence(timeout: 90))
         checkFits("front page")
         picture("1-safari")
@@ -184,7 +198,7 @@ final class IPhoneTest: XCTestCase {
         safari.terminate()
         pause(1)
         safari.open(URL(string: address + "#/start")!)
-        guard check("the website opens", one(en.welcome).waitForExistence(timeout: 30)) else { picture("failed-safari-offline"); return tree(safari) }
+        guard check("the website opens", one(en.welcome).waitForExistence(timeout: 30)) else { picture("failed-safari-offline"); return tree(safari, pages: false) }
         checkFamily("farmer in English", farmer, en, suggested: ["pm_kisan"], also: ["pm_jay"])
         press(en.remove)
     }
@@ -200,42 +214,41 @@ final class IPhoneTest: XCTestCase {
         let share = button(["Share", "ShareButton"])
         if !share.waitForExistence(timeout: 5) || !share.isHittable {
             let menu = button(["Page Menu", "PageFormatMenuButton", "PageMenuButton", "More", "MoreMenuButton"])
-            guard check("there is a \"Share\" or a \"Page Menu\" button", menu.exists) else { picture("failed-menu"); return tree(safari) }
+            guard check("there is a \"Share\" or a \"Page Menu\" button", menu.exists) else { picture("failed-menu"); return tree(safari, pages: false) }
             note("     \"Share\" is behind the button \"\(menu.label)\" (\(menu.identifier))")
             menu.tap()
         }
-        guard check("\"Share\" is there", share.waitForExistence(timeout: 5)) else { picture("failed-share"); return tree(safari) }
+        guard check("\"Share\" is there", share.waitForExistence(timeout: 5)) else { picture("failed-share"); return tree(safari, pages: false) }
         share.tap()
         pause(2)
         picture("2-share")
         let add = safari.descendants(matching: .any).matching(NSPredicate(format: "label == 'Add to Home Screen'")).firstMatch
-        for _ in 0..<6 where !(add.exists && add.isHittable) {
-            let more = button(["View More"])
-            if more.exists && more.isHittable { note("     tapped \"View More\" first"); more.tap() } else { safari.swipeUp() }
-            pause(1)
-        }
-        guard check("\"Add to Home Screen\" is in the list", add.exists && add.isHittable) else { picture("failed-list"); return tree(safari) }
+        let more = safari.descendants(matching: .any).matching(NSPredicate(format: "label == 'View More'")).firstMatch
+        if !add.exists && more.exists { note("     tapped \"View More\" first"); more.tap(); pause(2); picture("2-share-more") }
+        for _ in 0..<5 where add.exists && !add.isHittable { safari.swipeUp(); pause(1) }
+        guard check("\"Add to Home Screen\" is in the list", add.exists && add.isHittable) else { picture("failed-list"); return tree(safari, pages: false) }
         add.tap()
         let asApp = safari.switches.matching(NSPredicate(format: "label BEGINSWITH 'Open as Web App'")).firstMatch
         _ = asApp.waitForExistence(timeout: 10)
         check("\"Open as Web App\" is already on", asApp.exists && "\(asApp.value ?? "")" == "1")
-        let names = safari.textFields.allElementsBoundByIndex.map { "\($0.value ?? "")" }
-        check("the suggested name is \"Scheme Helper\"", names.contains("Scheme Helper"), names.joined(separator: " | "))
         picture("3-add")
-        guard safari.buttons["Add"].firstMatch.exists else { check("there is an \"Add\" button", false); return tree(safari) }
-        safari.buttons["Add"].firstMatch.tap()
+        let name = safari.textFields.matching(NSPredicate(format: "value == 'Scheme Helper'")).firstMatch
+        check("the suggested name is \"Scheme Helper\"", name.waitForExistence(timeout: 5))
+        let ready = safari.buttons["Add"].firstMatch
+        guard check("there is an \"Add\" button", ready.waitForExistence(timeout: 5)) else { return tree(safari, pages: false) }
+        ready.tap()
         let icon = home.icons.matching(NSPredicate(format: "label == 'Scheme Helper'")).firstMatch
-        check("the icon is on the Home Screen", icon.waitForExistence(timeout: 20))
+        Self.hasIcon = check("the icon is on the Home Screen", icon.waitForExistence(timeout: 20))
         picture("4-icon")
     }
 
     func test4InstalledApp() {
         note("\nThe installed app, first opening with the internet on")
-        guard check("it opens", openInstalled()) else { picture("failed-app"); return tree(home) }
+        guard openInstalled() else { return picture("failed-app") }
         guard check("it opens straight into the assistant", one(en.welcome).waitForExistence(timeout: 30)) else { picture("failed-app"); return tree(page) }
         check("there is no address bar", page.textFields.count == 0)
         let clock = home.statusBars.firstMatch.frame.maxY
-        let top = one("Scheme Helper", .any, start: true).frame.minY
+        let top = control("Scheme Helper").frame.minY
         check("the clock does not cover our green bar", top >= clock - 1, "clock ends at \(clock), our name begins at \(top)")
         check("\"\(en.offline)\" appears", one(en.offline).waitForExistence(timeout: 90))
         checkFits("first screen")
@@ -248,7 +261,8 @@ final class IPhoneTest: XCTestCase {
     func test5InstalledWithoutInternet() {
         note("\nThe installed app, without the website's server")
         check("the test website is off", ask("off") == "off")
-        guard openInstalled(), check("it opens", one(en.welcome).waitForExistence(timeout: 30)) else { picture("failed-offline"); return tree(page) }
+        guard openInstalled() else { return }
+        guard check("it opens", one(en.welcome).waitForExistence(timeout: 30)) else { picture("failed-offline"); return tree(page) }
         checkFamily("farmer in English", farmer, en, suggested: ["pm_kisan"], also: ["pm_jay"])
         checkFits("suggestions in English")
         picture("6-en")
@@ -277,12 +291,14 @@ final class IPhoneTest: XCTestCase {
             press(en.answers["occupation"]!["farming"]!)
             _ = one(en.questions["income_range"]!).waitForExistence(timeout: 10)
         }
-        guard openInstalled(), one(en.agree).waitForExistence(timeout: 30) else { check("it opens", false); return tree(page) }
+        guard openInstalled() else { return }
+        guard check("it opens", one(en.agree).waitForExistence(timeout: 30)) else { return tree(page) }
         twoAnswers()
         closeInstalled()
         openInstalled()
         check("\"Remember\" off: after closing, the answers are gone", one(en.agree).waitForExistence(timeout: 30) && !one(en.goOn).exists)
-        press(en.remember, .any)
+        press(en.remember)
+        check("\"Remember on this device\" can be switched on", isChosen(control(en.remember)))
         twoAnswers()
         closeInstalled()
         openInstalled()
@@ -299,7 +315,8 @@ final class IPhoneTest: XCTestCase {
     func test7TurnAndLinks() {
         note("\nTurning the phone, and official links")
         ask("on")
-        guard openInstalled(), answer(farmer, en) else { check("five questions", false); return tree(page) }
+        guard openInstalled() else { return }
+        guard check("five questions with taps", answer(farmer, en)) else { return tree(page) }
         let upright = Dictionary(texts().map { ($0.label, $0.frame.height) }, uniquingKeysWith: max)
         XCUIDevice.shared.orientation = .landscapeLeft
         pause(3)
@@ -312,9 +329,9 @@ final class IPhoneTest: XCTestCase {
         picture("7-sideways")
         XCUIDevice.shared.orientation = .portrait
         pause(2)
-        press(en.details["pm_kisan"]!, .link)
-        guard check("the details open", one(en.official, .link, start: true).waitForExistence(timeout: 10)) else { return tree(page) }
-        press(en.official, .link)
+        press(en.details["pm_kisan"]!)
+        guard check("the details open", control(en.official).waitForExistence(timeout: 10)) else { return tree(page) }
+        press(en.official)
         pause(6)
         picture("8-link")
         let close = page.buttons.matching(NSPredicate(format: "label IN {'Done', 'Close'}")).firstMatch
@@ -322,6 +339,6 @@ final class IPhoneTest: XCTestCase {
         check("the official link opens outside our pages", close.exists || inSafari, "with \"\(close.exists ? close.label : "-")\", in Safari itself: \(inSafari)")
         if !close.exists { tree(inSafari ? safari : page) }
         if inSafari { page.activate() } else if close.exists { close.tap() }
-        check("and afterwards the details are still there", one(en.official, .link, start: true).waitForExistence(timeout: 10))
+        check("and afterwards the details are still there", control(en.official).waitForExistence(timeout: 10))
     }
 }
