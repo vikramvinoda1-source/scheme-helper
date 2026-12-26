@@ -135,6 +135,21 @@ const saved = () => run('JSON.stringify({ ...localStorage })')
 /** The files of the app that contain an answer. "daily_wage" is an answer that we give in the tests below. */
 const filesWithAnswers = () => phone(`run-as ${APP} grep -rlaE 'daily_wage|"answers"' . || true`).replaceAll('\n', ', ')
 
+/** Android counts the internet data of every app. This adds up the bytes that it has written down for ours. */
+let ourNumber // Android gives every app its own user number
+function dataUsed() {
+  ourNumber ??= phone(`dumpsys package ${APP}`).match(/(?:userId|appId)=(\d+)/)[1]
+  return addBytes(phone('dumpsys netstats --poll --full --uid'), ourNumber)
+}
+function addBytes(report, number) {
+  let ours = false, bytes = 0
+  for (const line of report.split('\n')) {
+    if (line.includes('ident=')) ours = new RegExp(`\\buid=${number}\\b`).test(line) && /\btag=0x0\b/.test(line)
+    else if (ours) for (const [, count] of line.matchAll(/\b(?:rb|tb|rxBytes|txBytes)=(\d+)/g)) bytes += Number(count)
+  }
+  return bytes
+}
+
 /** One part of the test. If something goes wrong in it, the other parts still run. */
 async function part(name, test) {
   console.log(`\n${name}`)
@@ -285,10 +300,25 @@ await part('The smallest phone, and large letters', async () => {
 })
 
 await part('With internet: the app still cannot reach it', async () => {
-  phone('cmd connectivity airplane-mode disable')
+  // Android 17 once showed 2.81 MB of data for our app. So we measure step by step, also while the app is closed.
+  const steps = [`before ${dataUsed()}`]
   phone(`am force-stop ${APP}`)
-  await openApp()
+  phone('cmd connectivity airplane-mode disable')
   const online = await until('the internet', async () => phone('dumpsys connectivity').includes('&VALIDATED') && 'yes', 40).catch(() => 'no')
+  await sleep(10_000)
+  const closed = dataUsed()
+  steps.push(`online with the app closed ${closed}`)
+  await openApp()
+  await answer('ta', [2, 0, 0, 0, 0])
+  await sleep(10_000)
+  const used = dataUsed()
+  steps.push(`after using the app ${used}`)
+  console.log(`     bytes that Android counts for our app: ${steps.join(', ')}; other apps with our number: ${phone(`pm list packages --uid ${ourNumber}`).split('\n').filter((line) => !line.includes(APP)).join(' ') || 'none'}`)
+  check('using the app with internet adds no data', used === closed, `${used - closed} bytes`)
+  // We also knock on the door ourselves: once with the rights of our app, once with those of the test tool.
+  const knock = 'toybox nc -w 5 -W 2 8.8.8.8 53 </dev/null 2>&1; echo "result $?"'
+  const [asApp, asTool] = [`run-as ${APP} sh -c '${knock}'`, knock].map((line) => phone(line).replaceAll('\n', ' '))
+  check('Android refuses a connection with the rights of our app', /not permitted|denied/i.test(asApp) && !/not permitted|denied/i.test(asTool), `our app: ${asApp} | test tool: ${asTool}`)
   const { errorText = 'it opened' } = await page.send('Page.navigate', { url: 'https://pmkisan.gov.in/' })
   check('Android blocks the internet for the app', errorText !== 'it opened', `${errorText} (the phone itself is online: ${online})`)
   key('HOME')
