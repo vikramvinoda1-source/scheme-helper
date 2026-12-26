@@ -1,7 +1,7 @@
 # Translation review
 
 **Status: needs human check.** Claude, an AI, wrote all Tamil and Hindi texts. No person has read them yet.
-759 rows are still waiting.
+785 rows are still waiting.
 
 ## How to check
 
@@ -37,6 +37,19 @@ Words in curly brackets, such as `{date}` or `{scheme}`, are filled in by the ap
 | Last verified: {date} | கடைசியாகச் சரிபார்த்த நாள்: {date} | needs human check |
 | Not yet verified | இன்னும் சரிபார்க்கப்படவில்லை | needs human check |
 | Ready to use without internet. | இணையம் இல்லாமலும் பயன்படுத்தத் தயார். | needs human check |
+| and | மற்றும் | needs human check |
+| January | ஜனவரி | needs human check |
+| February | பிப்ரவரி | needs human check |
+| March | மார்ச் | needs human check |
+| April | ஏப்ரல் | needs human check |
+| May | மே | needs human check |
+| June | ஜூன் | needs human check |
+| July | ஜூலை | needs human check |
+| August | ஆகஸ்ட் | needs human check |
+| September | செப்டம்பர் | needs human check |
+| October | அக்டோபர் | needs human check |
+| November | நவம்பர் | needs human check |
+| December | டிசம்பர் | needs human check |
 
 ### Tamil: Links and menus
 
@@ -518,6 +531,19 @@ Words in curly brackets, such as `{date}` or `{scheme}`, are filled in by the ap
 | Last verified: {date} | आख़िरी बार जाँचा गया: {date} | needs human check |
 | Not yet verified | अभी जाँचा नहीं गया | needs human check |
 | Ready to use without internet. | अब बिना इंटरनेट के भी चलेगा। | needs human check |
+| and | और | needs human check |
+| January | जनवरी | needs human check |
+| February | फ़रवरी | needs human check |
+| March | मार्च | needs human check |
+| April | अप्रैल | needs human check |
+| May | मई | needs human check |
+| June | जून | needs human check |
+| July | जुलाई | needs human check |
+| August | अगस्त | needs human check |
+| September | सितंबर | needs human check |
+| October | अक्टूबर | needs human check |
+| November | नवंबर | needs human check |
+| December | दिसंबर | needs human check |
 
 ### Hindi: Links and menus
 

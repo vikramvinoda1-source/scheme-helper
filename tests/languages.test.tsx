@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs'
 import { act, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { describe, expect, test } from 'vitest'
+import { describe, expect, test, vi } from 'vitest'
 import { allTexts } from '../scripts/all_texts'
 import { App } from '../src/App'
 import { FEATURES, schemes, type Answers } from '../src/ai/recommend'
@@ -105,7 +105,18 @@ function visibleTexts(): string[] {
   return texts.map((text) => text.trim())
 }
 
-test.each(LANGS)('no English is left on any screen in %s', async (lang) => {
+/** Small words that would be left inside a sentence if a phone made our lists or dates in English. */
+const SMALL_ENGLISH = new RegExp(`\\b(and|or|the|of|${getText<string[]>('en', 'app.months').join('|')})\\b`)
+
+test('the names of the months are the usual ones', () => {
+  for (const lang of ['en', ...LANGS] as const) {
+    const usual = [...Array(12).keys()].map((month) => new Intl.DateTimeFormat(lang, { month: 'long', timeZone: 'UTC' }).format(Date.UTC(2026, month, 1)))
+    expect(getText<string[]>(lang, 'app.months')).toEqual(usual)
+  }
+})
+
+test.each(LANGS)('no English is left on any screen in %s, even on a phone that does not know the language', async (lang) => {
+  vi.stubGlobal('Intl', { NumberFormat: Intl.NumberFormat }) // this phone cannot make lists or dates for us
   const left = new Set<string>()
   for (const family of FAMILIES) {
     localStorage.setItem('scheme-helper', JSON.stringify({ consent: true, answers: { ...FARMER, ...family }, feedback: 'up', lang }))
@@ -117,10 +128,11 @@ test.each(LANGS)('no English is left on any screen in %s', async (lang) => {
         // Four English words in a row can only be a forgotten sentence, except these two official names.
         const rest = text.replace('Install and create shortcut', '').replace('(Recognition of Prior Learning)', '')
         const sentence = /[A-Za-z]+(?: [A-Za-z]+){3}/.test(rest)
-        if (onlyEnglish || sentence) left.add(`${path}: ${text}`)
+        if (onlyEnglish || sentence || SMALL_ENGLISH.test(rest)) left.add(`${path}: ${text}`)
       }
     }
     app.unmount()
   }
+  vi.unstubAllGlobals()
   expect([...left]).toEqual([])
 })

@@ -1,6 +1,6 @@
 # The Android app
 
-One file: `SchemeHelper-0.7.0-Android.apk`. It is made for phones and tablets with **Android 8 or newer**, and it never needs the internet. It is a test build ("debug"), not an app from the Play Store.
+One file: `SchemeHelper-0.7.0-Android.apk` (about 5 MB). It is made for phones and tablets with **Android 8 or newer**, and it never needs the internet. It is a test build ("debug"), not an app from the Play Store.
 
 ## Get the file
 
@@ -9,6 +9,8 @@ Android Studio is too heavy for our laptop, so GitHub's computers build the app 
 1. Sign in to GitHub and open the project's [Actions page](https://github.com/vikramvinoda1-source/scheme-helper/actions).
 2. Click the newest **Android app** run with a green tick.
 3. Under **Artifacts**, click `SchemeHelper-0.7.0-Android.apk`. GitHub keeps it for 30 days. After that, **Run workflow** makes a new one.
+
+On our laptop, a copy is in `android/release/`. It is not in Git, because everyone can build it again.
 
 ## Install it on a phone
 
@@ -24,6 +26,23 @@ The words differ a little from phone to phone.
 - "App not installed" when you install a newer build: remove the old app first. Each test build has a new signature, and Android does not mix them.
 - An empty screen after opening: update **Android System WebView** and **Google Chrome** in the Play Store. The app needs version 87 or newer.
 - Google plans new rules in 2027 for apps from outside the Play Store. In December 2026 they do not apply to files installed directly in India. If a phone refuses the app later, use the website: it installs from Chrome.
+
+## What was tested
+
+On 26 December 2026, GitHub installed the finished `.apk` on two **simulated** phones, Android 12 and Android 17, and used it with real taps. Every check passed on both:
+
+- In aeroplane mode, all five questions and the suggestions work in English, Tamil and Hindi.
+- Turning the phone keeps the answers. Back goes one screen back, and on the first screen it closes the app.
+- Nothing is saved while "Remember on this device" is off. After "Delete my answers", no file of the app holds an old answer.
+- Each official link, phone number and email address leaves the app once. Other links are refused.
+- With the internet on, Android still blocks it for the app.
+- On a screen 320 pixels wide, every screen fits, even with letters twice as large.
+
+We also looked at the pictures from both phones. The clock and battery are easy to read, and the round icon is clear on Android 12. The pictures showed one mistake that the checks had missed: on Android 12, one Tamil sentence contained the English word "and". That phone does not know how to join a list in Tamil. Now the app brings these words itself, and the tests look for English words on Tamil and Hindi screens. **An `.apk` from build 3 or older still has this mistake.**
+
+With letters 1.3 times as large on a screen 320 pixels wide, some long Tamil words break in the middle. They stay readable.
+
+Not tested yet: a real phone, Android 8 to 11, and TalkBack (the screen reader).
 
 ## Check it yourself on a real phone
 

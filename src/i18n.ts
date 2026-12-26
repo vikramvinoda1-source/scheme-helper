@@ -65,12 +65,21 @@ export function useText() {
     t,
     /** For lists and groups of texts. */
     many: <T,>(key: string) => getText<T>(lang, key),
-    /** "a, b and c" in the right form for the language. */
-    list: (items: string[]) => new Intl.ListFormat(lang === 'en' ? 'en-IN' : lang, { type: 'conjunction' }).format(items),
+    /*
+     * The words for lists and dates are our own. The browser could make them too (with "Intl"), but some older
+     * Android phones do not know them in Tamil and then write an English "and" into a Tamil sentence.
+     */
+    /** "a", "a and b" or "a, b and c". */
+    list: (items: string[]) =>
+      items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} ${t('app.and')} ${items.at(-1)}`,
+    /** 2026-12-26 becomes 26 December 2026. */
+    date: (iso: string) => {
+      const [year, month, day] = iso.split('-').map(Number)
+      return `${day} ${getText<string[]>(lang, 'app.months')[month! - 1]} ${year}`
+    },
+    /** 0.425 becomes 42.5%. All three languages write it the same way, and every phone knows English numbers. */
     percent: (value: number, decimals = 0) =>
-      new Intl.NumberFormat(lang === 'en' ? 'en-IN' : lang, { style: 'percent', maximumFractionDigits: decimals }).format(value),
-    date: (iso: string) =>
-      new Intl.DateTimeFormat(lang === 'en' ? 'en-IN' : lang, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(iso)),
+      new Intl.NumberFormat('en-IN', { style: 'percent', maximumFractionDigits: decimals }).format(value),
     option: (field: Field, id: string) => getOption(lang, field, id),
     scheme: (id: string) => getScheme(lang, id),
     /** Name and text of a training option that is not one of our four schemes. */

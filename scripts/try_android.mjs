@@ -113,14 +113,18 @@ async function answer(language, picks, remember = false) {
   return run("[...document.querySelectorAll('.scheme h3')].map((name) => name.textContent).join(', ')")
 }
 
-/** Visits every screen in the current language and names those that are empty or wider than the phone. */
-const tooWide = () => run(`(async () => {
+/** Visits every screen in the current language and names those that are empty, wider than the phone or partly in English. */
+const badScreens = () => run(`(async () => {
   const bad = []
+  // Old phones do not know every language. Then a small English word could end up inside a Tamil or Hindi sentence.
+  const english = /\\b(and|or|the|of|January|February|March|April|May|June|July|August|September|October|November|December)\\b/
   for (const name of ['start', 'questions/1', 'questions/2', 'questions/3', 'questions/4', 'questions/5', 'scheme/pm_kisan', 'scheme/pm_jay',
     'scheme/scholarships', 'scheme/pmkvy', 'pathways', 'help', 'how', 'about', 'feedback', 'results']) {
     location.hash = '#/' + name
     await new Promise((done) => setTimeout(done, 120))
     if (!document.querySelector('main h1')?.textContent || document.documentElement.scrollWidth > document.documentElement.clientWidth) bad.push(name)
+    const words = document.body.innerText.replace('Install and create shortcut', '').replace('(Recognition of Prior Learning)', '')
+    if (document.documentElement.lang !== 'en' && english.test(words)) bad.push(name + ' has the English word "' + words.match(english)[0] + '"')
   }
   return bad.join(', ')
 })()`)
@@ -170,8 +174,8 @@ await part('All screens in three languages, with real taps', async () => {
     await sleep(400)
     picture(`2-results-${language}`)
     check(`five questions with taps in "${language}"`, schemes.includes(expected), schemes)
-    const bad = await tooWide()
-    check(`every screen in "${language}" has text and fits`, bad === '', bad)
+    const bad = await badScreens()
+    check(`every screen in "${language}" has text, fits and is in one language`, bad === '', bad)
   }
   check('Tamil and Hindi letters come from the app itself', await run("document.fonts.ready.then(() => [...document.fonts].filter((font) => font.status === 'loaded').length >= 2 && [...document.fonts].every((font) => font.status !== 'error'))"))
   const loaded = await run("performance.getEntriesByType('resource').map((file) => file.name)")
@@ -196,8 +200,12 @@ await part('Turning the phone, and the Back button', async () => {
   await run("location.hash = '#/start'")
   await at('#/start')
   key('BACK')
-  await sleep(1500)
-  check('Back on the first screen closes the app', !phone('dumpsys activity activities | grep -E "ResumedActivity"').includes(APP))
+  // Android names the window that is in front. We wait until it names another one, not only until ours is missing.
+  const inFront = () => phone('dumpsys window | grep -E "mCurrentFocus=Window" || true')
+  const pressed = Date.now()
+  const next = await until('another window in front', async () => { const now = inFront(); return now && !now.includes(APP) && now }, 10).catch(() => '')
+  check('Back on the first screen closes the app', next !== '', next ? `${next.match(/\S+\}/)?.[0]} after ${Date.now() - pressed} ms` : `still in front: ${inFront()}`)
+  await sleep(2000) // the closing movement
   picture('4-closed')
   await openApp()
   check('after that, the answers are forgotten', await run("!document.querySelector('header .delete')"))
@@ -264,7 +272,7 @@ await part('The smallest phone, and large letters', async () => {
     for (const language of ['en', 'ta', 'hi']) {
       await answer(language, [2, 0, 0, 0, 0])
       if (language === 'ta') { await sleep(300); picture(`7-small-phone-letters-${size}`) }
-      const bad = await tooWide()
+      const bad = await badScreens()
       if (bad) wide.push(`${language}: ${bad}`)
     }
     check(`${await run('document.documentElement.clientWidth')} pixels wide with letters x ${size}`, wide.length === 0, wide.join('; '))
@@ -286,6 +294,9 @@ await part('With internet: the app still cannot reach it', async () => {
   phone('input swipe 540 1900 540 500')
   await sleep(1500)
   picture('8-icon')
+  phone(`am start -W -a android.settings.APPLICATION_DETAILS_SETTINGS -d package:${APP}`)
+  await sleep(2000)
+  picture('9-app-info') // Android's own page about our app, with the icon and the name
 })
 
 console.log(failed ? `${failed} check(s) failed` : 'Every check passed')

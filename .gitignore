@@ -6,6 +6,7 @@ dist/
 desktop/app/
 desktop/release/
 dist-android/
+android/release/
 
 # Stays on this laptop: names, roles, self-ratings and interview answers of real people
 docs/*.pdf
