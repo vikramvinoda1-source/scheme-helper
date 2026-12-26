@@ -61,7 +61,7 @@ async function openApp() {
     if (method === 'Log.entryAdded' && params.entry.level === 'error') errors.push(params.entry.text)
   }
   socket.onclose = () => { for (const [, fail] of waiting.values()) fail(new Error('the page is gone')) }
-  const send = (method, params = {}) => new Promise((done, fail) => { waiting.set(++count, [done, fail]); socket.send(JSON.stringify({ id: count, method, params })) })
+  const send = (method, params = {}) => new Promise((done, fail) => { if (socket.readyState !== WebSocket.OPEN) return fail(new Error('the page is gone')); waiting.set(++count, [done, fail]); socket.send(JSON.stringify({ id: count, method, params })) })
   /** Runs a line of JavaScript inside the page and gives back its result. */
   const run = async (expression) => {
     const { result, exceptionDetails: wrong } = await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true, userGesture: true })
@@ -139,8 +139,9 @@ const filesWithAnswers = () => phone(`run-as ${APP} grep -rlaE 'daily_wage|"answ
 let ourNumber // Android gives every app its own user number
 function dataUsed() {
   ourNumber ??= phone(`dumpsys package ${APP}`).match(/(?:userId|appId)=(\d+)/)[1]
-  const report = phone('dumpsys netstats --poll --full --uid')
-  return { ours: addBytes(report, ourNumber), all: addBytes(report, '\\d+') }
+  phone('dumpsys netstats --poll') // Android writes down the newest numbers
+  const report = phone('dumpsys netstats --full --uid --tag')
+  return { ours: addBytes(report, ourNumber), all: addBytes(report, '\\d+'), lines: report.split('\n').filter((line) => new RegExp(`uid=${ourNumber}\\b`).test(line)), report }
 }
 function addBytes(report, number) {
   let ours = false, bytes = 0
@@ -163,6 +164,7 @@ async function part(name, test) {
     check('this part ran to the end', false, error.stack)
     try { picture(`stopped-in-${name.replace(/\W+/g, '-')}`) } catch { /* the phone is gone */ }
     if (page?.errors.length) console.log(`     errors in the page: ${page.errors.join(' | ').slice(0, 600)}`)
+    console.log(`     crashes that Android wrote down: ${phone('logcat -b crash -d -t 25 || true') || 'none'}`)
     phone(`am force-stop ${APP} || true`) // so the next part does not start with a broken page
   }
 }
@@ -303,7 +305,13 @@ await part('The smallest phone, and large letters', async () => {
 
 await part('With internet: the app still cannot reach it', async () => {
   // Android 17 once showed 2.81 MB of data for our app. So we measure step by step, also while the app is closed.
-  const measure = (when) => { const { ours, all } = dataUsed(); console.log(`     bytes that Android counts ${when}: ${ours} for our app, ${all} for all apps`); return { ours, all } }
+  const measure = (when) => { 
+    const { ours, all, lines, report } = dataUsed()
+    console.log(`     bytes that Android counts ${when}: ${ours} for our app, ${all} for all apps`)
+    if (ours) console.log(`     written down for our app: ${lines.slice(0, 8).join(' || ')}`)
+    if (!all) console.log(`     no numbers found, the report starts with: ${report.slice(0, 700)}`)
+    return { ours, all }
+  }
   measure('before going online')
   phone(`am force-stop ${APP}`)
   phone('cmd connectivity airplane-mode disable')
@@ -318,8 +326,13 @@ await part('With internet: the app still cannot reach it', async () => {
   check('using the app with internet adds no data', used.ours === closed.ours && used.all > 0, `${used.ours - closed.ours} bytes`)
   // We also knock on the door ourselves: once with the rights of our app, once with those of the test tool.
   const knock = 'toybox nc -w 5 -W 2 8.8.8.8 53 </dev/null 2>&1; echo "result $?"'
-  const [asApp, asTool] = [`run-as ${APP} sh -c '${knock}'`, knock].map((line) => phone(line).replaceAll('\n', ' '))
-  check('Android refuses a connection with the rights of our app', /not permitted|denied/i.test(asApp) && !/not permitted|denied/i.test(asTool), `our app: ${asApp} | test tool: ${asTool}`)
+  const asApp = [], asTool = [] // three times each, so one lost connection does not decide it
+  for (let i = 0; i < 3; i++) {
+    asApp.push(phone(`run-as ${APP} sh -c '${knock}'`).replaceAll('\n', ' '))
+    asTool.push(phone(knock).replaceAll('\n', ' '))
+  }
+  check('no connection gets out with the rights of our app', asApp.every((line) => /result [1-9]/.test(line)) && asTool.every((line) => line.endsWith('result 0')),
+    `our app: ${asApp.join(', ')} | test tool: ${asTool.join(', ')}`)
   const { errorText = 'it opened' } = await page.send('Page.navigate', { url: 'https://pmkisan.gov.in/' })
   check('Android blocks the internet for the app', errorText !== 'it opened', `${errorText} (the phone itself is online: ${online})`)
   key('HOME')
