@@ -125,14 +125,27 @@ const tooWide = () => run(`(async () => {
   return bad.join(', ')
 })()`)
 
+/** 1 lays the phone on its side, 0 puts it upright again. */
+const turn = (side) => phone(`settings put system accelerometer_rotation 0; settings put system user_rotation ${side}; cmd window user-rotation lock ${side} || cmd window set-user-rotation lock ${side}`)
 const saved = () => run('JSON.stringify({ ...localStorage })')
 /** The files of the app that contain an answer. "daily_wage" is an answer that we give in the tests below. */
 const filesWithAnswers = () => phone(`run-as ${APP} grep -rlaE 'daily_wage|"answers"' . || true`).replaceAll('\n', ', ')
 
-try {
-  // ---- Install and first start, without internet ----
+/** One part of the test. If something goes wrong in it, the other parts still run. */
+async function part(name, test) {
+  console.log(`\n${name}`)
+  try {
+    turn(0)
+    if (page) await openApp()
+    await test()
+  } catch (error) {
+    check('this part ran to the end', false, error.stack)
+    try { picture(`stopped-in-${name.replace(/\W+/g, '-')}`) } catch { /* the phone is gone */ }
+  }
+}
+
+await part('Install and first start, without internet', async () => {
   phone('cmd connectivity airplane-mode enable')
-  phone('settings put system accelerometer_rotation 0')
   adb('install', '-r', apk)
   const info = phone(`dumpsys package ${APP}`)
   check('the app does not ask for the internet permission', !info.includes('android.permission.INTERNET'))
@@ -145,8 +158,9 @@ try {
   await until('the first screen', () => run("!!document.querySelector('main h1')"))
   picture('1-first-screen')
   check('it opens straight into the assistant', await run("document.querySelectorAll('main button[lang]').length === 3 && !document.querySelector('footer a[href=\"#/\"]')"))
+})
 
-  // ---- All screens in three languages, with real taps ----
+await part('All screens in three languages, with real taps', async () => {
   for (const [language, picks, expected] of [
     ['ta', [2, 0, 0, 0, 0], 'PM-KISAN'],
     ['hi', [1, 1, 0, 1, 2], 'PM-JAY'],
@@ -164,15 +178,17 @@ try {
   check('every file came from inside the app', loaded.length > 0 && loaded.every((name) => name.startsWith('https://localhost/')), `${loaded.length} files`)
   check('nothing is saved while "Remember" is off', await saved() === '{}' && filesWithAnswers() === '', `${await saved()} ${filesWithAnswers()}`)
   check('no errors in the page', page.errors.length === 0, page.errors.join(' | ').slice(0, 400))
+})
 
-  // ---- Turning the phone, and the Back button ----
+await part('Turning the phone, and the Back button', async () => {
   await answer('en', [1, 1, 0, 1, 2])
-  phone('settings put system user_rotation 1')
-  await until('the wide screen', () => run('innerWidth > innerHeight'))
-  await sleep(800)
+  turn(1)
+  await sleep(3000)
+  console.log(`     the page is now ${await run('`${innerWidth} x ${innerHeight}`')}; the phone says ${phone('dumpsys window displays | grep -oE "(mCurrentRotation|mRotation|mUserRotation|cur)=[^ ]+" | sort -u').replaceAll('\n', ' ')}`)
+  await until('the wide screen', () => run('innerWidth > innerHeight'), 5)
   picture('3-turned')
   check('turning the phone keeps the answers', await run("location.hash === '#/results' && document.querySelectorAll('.scheme h3').length > 0"))
-  phone('settings put system user_rotation 0')
+  turn(0)
   await until('the tall screen', () => run('innerWidth < innerHeight'))
   key('BACK')
   await at('#/questions/5')
@@ -185,15 +201,17 @@ try {
   picture('4-closed')
   await openApp()
   check('after that, the answers are forgotten', await run("!document.querySelector('header .delete')"))
+})
 
-  // ---- Remember and Delete ----
+await part('Remember and Delete', async () => {
   await answer('hi', [1, 1, 0, 1, 1], true)
   check('"Remember" saves the answers', (await saved()).includes('daily_wage'))
   key('HOME')
   await sleep(6000) // Android writes the file a few seconds later
   phone(`am force-stop ${APP}`)
   await openApp()
-  check('they are still there after closing the app', (await saved()).includes('daily_wage') && await run("document.documentElement.lang === 'hi'"), `in ${filesWithAnswers()}`)
+  check('the search finds the answers in the files of the app', filesWithAnswers() !== '', filesWithAnswers())
+  check('they are still there after closing the app', (await saved()).includes('daily_wage') && await run("document.documentElement.lang === 'hi'"))
   await run("location.hash = '#/results'")
   await at('#/results')
   await tap('header .delete')
@@ -205,8 +223,9 @@ try {
   phone(`am force-stop ${APP}`)
   await openApp()
   check('nothing comes back after the next start', await saved() === '{}' && filesWithAnswers() === '' && await run("!document.querySelector('header .delete')"))
+})
 
-  // ---- Links ----
+await part('Links', async () => {
   await run("document.querySelector('main button[lang=en]').click()")
   const started = () => phone('logcat -d -s ActivityTaskManager:I').split('\n').filter((line) => line.includes('START') && line.includes('act=android.intent.action.VIEW'))
   for (const [screen, start] of [['scheme/pm_kisan', 'https://pmkisan.gov.in'], ['scheme/pm_jay', 'https://'], ['help', 'tel:'], ['help', 'mailto:']]) {
@@ -228,8 +247,9 @@ try {
     const link = document.body.appendChild(document.createElement('a')); link.href = bad; link.target = '_blank'; link.click(); link.remove() }`)
   await sleep(1500)
   check('other links are refused', started().length === 0 && await run("location.origin === 'https://localhost'"), started().join(' '))
+})
 
-  // ---- The smallest phone, and large letters ----
+await part('The smallest phone, and large letters', async () => {
   phone('wm size 640x1136')
   phone('wm density 320') // together: 320 CSS pixels wide
   for (const size of ['1.0', '1.3', '2.0']) {
@@ -249,12 +269,13 @@ try {
   phone('settings put system font_scale 1.0')
   phone('wm size reset')
   phone('wm density reset')
+})
 
-  // ---- With internet: the app still cannot reach it ----
+await part('With internet: the app still cannot reach it', async () => {
   phone('cmd connectivity airplane-mode disable')
   phone(`am force-stop ${APP}`)
   await openApp()
-  const online = await until('the internet', async () => phone('dumpsys connectivity').includes('VALIDATED') && 'yes', 40).catch(() => 'no')
+  const online = await until('the internet', async () => phone('dumpsys connectivity').includes('&VALIDATED') && 'yes', 40).catch(() => 'no')
   const { errorText = 'it opened' } = await page.send('Page.navigate', { url: 'https://pmkisan.gov.in/' })
   check('Android blocks the internet for the app', errorText !== 'it opened', `${errorText} (the phone itself is online: ${online})`)
   key('HOME')
@@ -262,10 +283,7 @@ try {
   phone('input swipe 540 1900 540 500')
   await sleep(1500)
   picture('8-icon')
-} catch (error) {
-  check('the test ran to the end', false, error.stack)
-  try { picture('9-stopped-here') } catch { /* the phone is gone */ }
-  console.log(phone('logcat -d -t 60 *:E'))
-}
+})
+
 console.log(failed ? `${failed} check(s) failed` : 'Every check passed')
 process.exit(failed ? 1 : 0)
