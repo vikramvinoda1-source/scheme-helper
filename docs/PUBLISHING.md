@@ -71,7 +71,7 @@ GitHub now runs all tests, builds the website and puts it online. You can watch 
 - [ ] Open the address on the laptop. Answer the five questions.
 - [ ] Open it on an Android phone. Wait for "Ready to use without internet". Install it with the steps on the home page.
 - [ ] Turn on aeroplane mode, open the app and answer the questions again.
-- [ ] Do the same on an iPhone or iPad, if you can borrow one.
+- [ ] Do the test in `docs/IPHONE_APP.md` on an iPhone or iPad, if you can borrow one.
 
 ## 5. Change something later
 
