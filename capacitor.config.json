@@ -1,0 +1,19 @@
+{
+  "appId": "io.github.vikramvinoda1_source.schemehelper",
+  "appName": "Scheme Helper",
+  "webDir": "dist-android",
+  "backgroundColor": "#EAF4F1",
+  "loggingBehavior": "none",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "minWebViewVersion": 87,
+    "resolveServiceWorkerRequests": false
+  },
+  "plugins": {
+    "SystemBars": {
+      "style": "DARK"
+    }
+  }
+}

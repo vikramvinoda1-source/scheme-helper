@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Made from public/icon.svg by "npm run icons". Do not change it here. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="512"
+    android:viewportHeight="512">
+    <group android:pivotX="256" android:pivotY="256" android:scaleX="0.7" android:scaleY="0.7">
+        <path android:fillColor="#FFFFFF"
+            android:pathData="M144 96h224a56 56 0 0 1 56 56v160a56 56 0 0 1-56 56H246l-76 62c-7 6-17 1-17-8v-54h-9a56 56 0 0 1-56-56V152a56 56 0 0 1 56-56z" />
+        <path android:strokeColor="#0F4C4A" android:strokeWidth="22" android:strokeLineCap="round"
+            android:pathData="M256 322V214" />
+        <path android:fillColor="#2A9D8F"
+            android:pathData="M250 246c-62 4-98-26-102-88 62-4 98 26 102 88z" />
+        <path android:fillColor="#F2A541"
+            android:pathData="M262 216c2-50 32-78 88-78 2 54-30 82-88 78z" />
+    </group>
+</vector>

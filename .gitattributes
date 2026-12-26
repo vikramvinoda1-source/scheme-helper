@@ -1,3 +1,6 @@
 # Same line endings on Windows and on GitHub's Linux computers
 * text=auto eol=lf
 *.png binary
+*.bmp binary
+*.jar binary
+*.bat text eol=crlf

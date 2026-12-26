@@ -54,10 +54,10 @@ const installAndOffline = (mode: string) => VitePWA({
 })
 
 export default defineConfig(({ mode }) => ({
-  base: './', // relative links, so the site works in any folder and later inside the Windows app
+  base: './', // relative links, so the site works in any folder and inside the Windows and Android apps
   plugins: [react(), addContentRule, installAndOffline(mode)],
   // Do not watch the thousands of Python files in .venv: that froze the development server.
-  server: { watch: { ignored: ['**/.venv/**', '**/docs/**'] } },
+  server: { watch: { ignored: ['**/.venv/**', '**/docs/**', '**/desktop/**', '**/android/**'] } },
   build: {
     target: ['chrome87', 'edge88', 'firefox90', 'safari15'], // older phones too
     assetsInlineLimit: 0,

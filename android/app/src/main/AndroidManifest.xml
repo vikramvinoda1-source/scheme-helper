@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  What Android must know about the app.
+
+  There is no "uses-permission" line on purpose. Without the INTERNET permission, Android itself makes sure that
+  this app cannot send anything. Official links still work, because the phone's own browser opens them.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- allowBackup and dataExtractionRules: saved answers are never copied to a Google account or to a new phone. -->
+    <application
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/no_backup"
+        android:fullBackupContent="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:theme="@style/AppTheme.NoActionBar">
+
+        <!-- configChanges: turning the phone must not restart the app, because that would lose the answers. -->
+        <activity
+            android:name=".MainActivity"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|locale|smallestScreenSize|screenLayout|uiMode|navigation|density"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:theme="@style/AppTheme.Opening">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Android's WebView (the part that shows our pages) must not send usage reports to Google. -->
+        <meta-data android:name="android.webkit.WebView.MetricsOptOut" android:value="true" />
+    </application>
+</manifest>

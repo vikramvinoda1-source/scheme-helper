@@ -1,0 +1,31 @@
+# How electron-builder packs the Windows app into one portable .exe (no installer, no admin rights).
+appId: io.github.vikramvinoda1-source.schemehelper
+copyright: Class XII student project
+directories:
+  output: release
+files: # only these go into the app
+  - main.js
+  - links.js
+  - leftovers.js
+  - app/**
+  - package.json
+  - "!node_modules/**"
+electronLanguages: [en-US, hi, ta] # leaves out about 50 languages that we do not use
+win:
+  target: portable
+  icon: ../public/icon-512.png
+portable:
+  artifactName: SchemeHelper-${version}-Windows.${ext}
+  # Each start unpacks into its own folder, so a second start cannot disturb the open app.
+  # The manual of electron-builder says "false" for this, but in version 26.18.0 only "true" does it.
+  unpackDirName: true
+  splashImage: splash.bmp # shown while the .exe unpacks itself
+  useZip: true # a larger file, but it packs and opens faster
+electronFuses: # switches off Electron features that other programs could misuse
+  runAsNode: false
+  enableNodeOptionsEnvironmentVariable: false
+  enableNodeCliInspectArguments: false
+  enableEmbeddedAsarIntegrityValidation: true
+  onlyLoadAppFromAsar: true
+  grantFileProtocolExtraPrivileges: false
+publish: null # never upload anything

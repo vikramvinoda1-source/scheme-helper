@@ -1,0 +1,18 @@
+{
+  "name": "scheme-helper-windows",
+  "productName": "Scheme Helper",
+  "private": true,
+  "version": "0.7.0",
+  "type": "module",
+  "description": "Scheme Helper, a Class XII student project",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "prepack": "node check_path.js",
+    "pack": "electron-builder --win portable --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  }
+}

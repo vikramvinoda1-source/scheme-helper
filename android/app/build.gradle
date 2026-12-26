@@ -1,0 +1,28 @@
+// How the Android app is built.
+apply plugin: 'com.android.application'
+
+// The version comes from the website's package.json, so all our apps always have the same number.
+def appVersion = new groovy.json.JsonSlurper().parse(file('../../package.json')).version // for example 0.7.0
+def (major, minor, patch) = appVersion.tokenize('.')*.toInteger()
+
+android {
+    namespace = "school.schemehelper" // the name of our Java package
+    compileSdk = rootProject.ext.compileSdkVersion
+    defaultConfig {
+        applicationId "io.github.vikramvinoda1_source.schemehelper" // the app's own name on the phone: never change it
+        minSdkVersion rootProject.ext.minSdkVersion
+        targetSdkVersion rootProject.ext.targetSdkVersion
+        versionCode major * 10000 + minor * 100 + patch // Android wants a whole number that grows
+        versionName appVersion
+    }
+}
+
+dependencies {
+    implementation "androidx.appcompat:appcompat:$rootProject.ext.androidxAppCompatVersion"
+    implementation "androidx.activity:activity:$rootProject.ext.androidxActivityVersion"
+    implementation "androidx.core:core-splashscreen:$rootProject.ext.coreSplashScreenVersion"
+    implementation project(':capacitor-android')
+    testImplementation "junit:junit:$rootProject.ext.junitVersion"
+}
+
+apply from: 'capacitor.build.gradle'

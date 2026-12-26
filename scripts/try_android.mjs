@@ -1,0 +1,271 @@
+/*
+ * Uses the finished Android app on a simulated (or connected) phone like a person would, and checks our promises.
+ * GitHub runs this after every build, see .github/workflows/android.yml:
+ *   node scripts/try_android.mjs SchemeHelper.apk pictures
+ *
+ * "adb" is Android's own tool to control a phone from a computer. The app is a test ("debug") build, so we may
+ * also look inside its page (DevTools) and inside its private folder (run-as).
+ */
+import { execFileSync } from 'node:child_process'
+import { mkdirSync, writeFileSync } from 'node:fs'
+import { join } from 'node:path'
+
+const [apk, pictures = 'pictures'] = process.argv.slice(2)
+const APP = 'io.github.vikramvinoda1_source.schemehelper'
+const PORT = 9333
+mkdirSync(pictures, { recursive: true })
+setTimeout(() => { console.log('FAIL stopped after 8 minutes'); process.exit(1) }, 480_000).unref()
+
+const sleep = (ms) => new Promise((done) => setTimeout(done, ms))
+const adb = (...args) => execFileSync('adb', args, { maxBuffer: 1e8 })
+const phone = (command) => adb('shell', command).toString().trim()
+const key = (name) => phone(`input keyevent KEYCODE_${name}`)
+const picture = (name) => writeFileSync(join(pictures, `${name}.png`), adb('exec-out', 'screencap', '-p'))
+
+let failed = 0
+const check = (what, ok, more = '') => {
+  if (!ok) failed++
+  console.log(`${ok ? 'ok  ' : 'FAIL'} ${what}${more === '' ? '' : `: ${more}`}`)
+}
+
+/** Tries again until "test" gives an answer that is not empty. */
+async function until(what, test, seconds = 30) {
+  for (const end = Date.now() + seconds * 1000; Date.now() < end; await sleep(200)) {
+    const answer = await test().catch?.(() => null)
+    if (answer) return answer
+  }
+  throw new Error(`waited too long for: ${what}`)
+}
+
+/** Opens the app and connects to its page. */
+let page
+async function openApp() {
+  page?.socket.close()
+  phone(`am start -W -n ${APP}/school.schemehelper.MainActivity`)
+  const address = await until('the page of the app', async () => {
+    const id = phone(`pidof ${APP} || true`)
+    if (!id) return null
+    adb('forward', `tcp:${PORT}`, `localabstract:webview_devtools_remote_${id}`)
+    const list = await (await fetch(`http://127.0.0.1:${PORT}/json/list`)).json()
+    return list.find((one) => one.url.startsWith('https://localhost'))?.webSocketDebuggerUrl
+  })
+  const socket = new WebSocket(address)
+  await new Promise((open, fail) => { socket.onopen = open; socket.onerror = () => fail(new Error('no connection to the page')) })
+  const waiting = new Map()
+  const errors = []
+  let count = 0
+  socket.onmessage = ({ data }) => {
+    const { id, result, error, method, params } = JSON.parse(data)
+    if (id) { const [done, fail] = waiting.get(id); waiting.delete(id); if (error) fail(new Error(error.message)); else done(result) }
+    if (method === 'Runtime.exceptionThrown') errors.push(params.exceptionDetails.exception?.description ?? params.exceptionDetails.text)
+    if (method === 'Log.entryAdded' && params.entry.level === 'error') errors.push(params.entry.text)
+  }
+  socket.onclose = () => { for (const [, fail] of waiting.values()) fail(new Error('the page is gone')) }
+  const send = (method, params = {}) => new Promise((done, fail) => { waiting.set(++count, [done, fail]); socket.send(JSON.stringify({ id: count, method, params })) })
+  /** Runs a line of JavaScript inside the page and gives back its result. */
+  const run = async (expression) => {
+    const { result, exceptionDetails: wrong } = await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true, userGesture: true })
+    if (wrong) throw new Error(wrong.exception?.description ?? wrong.text)
+    return result.value
+  }
+  await send('Runtime.enable')
+  await send('Log.enable')
+  await until('the first screen', () => run("!!document.querySelector('main h1')"))
+  page = { socket, send, run, errors }
+}
+
+const run = (code) => page.run(code)
+const at = (hash) => until(hash, () => run(`location.hash === '${hash}' && !!document.querySelector('main h1')`))
+
+/** Taps the glass of the phone at the middle of an element, like a finger. */
+let corner // where our page starts on the screen (below the clock) and how many dots make one CSS pixel
+async function tap(selector, number = 0) {
+  corner ??= await (async () => {
+    phone('uiautomator dump /sdcard/view.xml')
+    const [, left, top] = phone('cat /sdcard/view.xml').match(/class="android\.webkit\.WebView"[^>]*bounds="\[(\d+),(\d+)\]/)
+    return { left: Number(left), top: Number(top), dots: await run('devicePixelRatio') }
+  })()
+  const [x, y] = await run(`(async () => {
+    const element = document.querySelectorAll(${JSON.stringify(selector)})[${number}]
+    element.scrollIntoView({ block: 'center', behavior: 'instant' })
+    await new Promise((done) => setTimeout(done, 150))
+    const box = element.getBoundingClientRect()
+    return [box.x + box.width / 2, box.y + box.height / 2]
+  })()`)
+  phone(`input tap ${Math.round(corner.left + x * corner.dots)} ${Math.round(corner.top + y * corner.dots)}`)
+}
+
+/** Goes from the first screen to the results with real taps. "picks" are the numbers of the answers, from 0. */
+async function answer(language, picks, remember = false) {
+  await run("document.querySelector('header .delete')?.click()")
+  await run("location.hash = '#/start'")
+  await at('#/start')
+  await tap(`main button[lang=${language}]`)
+  await until('the language', () => run(`document.documentElement.lang === '${language}'`))
+  if (remember) await tap('main input[type=checkbox]')
+  await tap('main .actions .button')
+  for (const [i, pick] of picks.entries()) {
+    await at(`#/questions/${i + 1}`)
+    await until('the answers', () => run("document.querySelectorAll('.options .choice').length > 1"))
+    await tap('.options .choice', pick)
+  }
+  await at('#/results')
+  return run("[...document.querySelectorAll('.scheme h3')].map((name) => name.textContent).join(', ')")
+}
+
+/** Visits every screen in the current language and names those that are empty or wider than the phone. */
+const tooWide = () => run(`(async () => {
+  const bad = []
+  for (const name of ['start', 'questions/1', 'questions/2', 'questions/3', 'questions/4', 'questions/5', 'scheme/pm_kisan', 'scheme/pm_jay',
+    'scheme/scholarships', 'scheme/pmkvy', 'pathways', 'help', 'how', 'about', 'feedback', 'results']) {
+    location.hash = '#/' + name
+    await new Promise((done) => setTimeout(done, 120))
+    if (!document.querySelector('main h1')?.textContent || document.documentElement.scrollWidth > document.documentElement.clientWidth) bad.push(name)
+  }
+  return bad.join(', ')
+})()`)
+
+const saved = () => run('JSON.stringify({ ...localStorage })')
+/** The files of the app that contain an answer. "daily_wage" is an answer that we give in the tests below. */
+const filesWithAnswers = () => phone(`run-as ${APP} grep -rlaE 'daily_wage|"answers"' . || true`).replaceAll('\n', ', ')
+
+try {
+  // ---- Install and first start, without internet ----
+  phone('cmd connectivity airplane-mode enable')
+  phone('settings put system accelerometer_rotation 0')
+  adb('install', '-r', apk)
+  const info = phone(`dumpsys package ${APP}`)
+  check('the app does not ask for the internet permission', !info.includes('android.permission.INTERNET'))
+  check('Android may not copy the saved answers to a backup', !/ALLOW_BACKUP/.test(info.match(/\bflags=\[[^\]]*\]/)?.[0] ?? 'ALLOW_BACKUP'))
+  await openApp()
+  console.log(`     Android ${phone('getprop ro.build.version.release')}, ${await run("navigator.userAgent.match(/Chrome.[0-9.]+/)[0].replace('Chrome', 'WebView')")}, ` +
+    `${await run('`${innerWidth} x ${innerHeight}`')}, airplane mode ${phone('settings get global airplane_mode_on') === '1' ? 'on' : 'OFF'}`)
+  await page.send('Page.reload')
+  await sleep(1500)
+  await until('the first screen', () => run("!!document.querySelector('main h1')"))
+  picture('1-first-screen')
+  check('it opens straight into the assistant', await run("document.querySelectorAll('main button[lang]').length === 3 && !document.querySelector('footer a[href=\"#/\"]')"))
+
+  // ---- All screens in three languages, with real taps ----
+  for (const [language, picks, expected] of [
+    ['ta', [2, 0, 0, 0, 0], 'PM-KISAN'],
+    ['hi', [1, 1, 0, 1, 2], 'PM-JAY'],
+    ['en', [1, 4, 0, 3, 1], 'PMKVY'],
+  ]) {
+    const schemes = await answer(language, picks)
+    await sleep(400)
+    picture(`2-results-${language}`)
+    check(`five questions with taps in "${language}"`, schemes.includes(expected), schemes)
+    const bad = await tooWide()
+    check(`every screen in "${language}" has text and fits`, bad === '', bad)
+  }
+  check('Tamil and Hindi letters come from the app itself', await run("document.fonts.ready.then(() => [...document.fonts].filter((font) => font.status === 'loaded').length >= 2 && [...document.fonts].every((font) => font.status !== 'error'))"))
+  const loaded = await run("performance.getEntriesByType('resource').map((file) => file.name)")
+  check('every file came from inside the app', loaded.length > 0 && loaded.every((name) => name.startsWith('https://localhost/')), `${loaded.length} files`)
+  check('nothing is saved while "Remember" is off', await saved() === '{}' && filesWithAnswers() === '', `${await saved()} ${filesWithAnswers()}`)
+  check('no errors in the page', page.errors.length === 0, page.errors.join(' | ').slice(0, 400))
+
+  // ---- Turning the phone, and the Back button ----
+  await answer('en', [1, 1, 0, 1, 2])
+  phone('settings put system user_rotation 1')
+  await until('the wide screen', () => run('innerWidth > innerHeight'))
+  await sleep(800)
+  picture('3-turned')
+  check('turning the phone keeps the answers', await run("location.hash === '#/results' && document.querySelectorAll('.scheme h3').length > 0"))
+  phone('settings put system user_rotation 0')
+  await until('the tall screen', () => run('innerWidth < innerHeight'))
+  key('BACK')
+  await at('#/questions/5')
+  check('the Back button goes one screen back', true)
+  await run("location.hash = '#/start'")
+  await at('#/start')
+  key('BACK')
+  await sleep(1500)
+  check('Back on the first screen closes the app', !phone('dumpsys activity activities | grep -E "ResumedActivity"').includes(APP))
+  picture('4-closed')
+  await openApp()
+  check('after that, the answers are forgotten', await run("!document.querySelector('header .delete')"))
+
+  // ---- Remember and Delete ----
+  await answer('hi', [1, 1, 0, 1, 1], true)
+  check('"Remember" saves the answers', (await saved()).includes('daily_wage'))
+  key('HOME')
+  await sleep(6000) // Android writes the file a few seconds later
+  phone(`am force-stop ${APP}`)
+  await openApp()
+  check('they are still there after closing the app', (await saved()).includes('daily_wage') && await run("document.documentElement.lang === 'hi'"), `in ${filesWithAnswers()}`)
+  await run("location.hash = '#/results'")
+  await at('#/results')
+  await tap('header .delete')
+  await at('#/start')
+  await sleep(1500)
+  picture('5-deleted')
+  check('"Delete my answers" empties the storage', await saved() === '{}', await saved())
+  check('no file on the phone holds an old answer', filesWithAnswers() === '', filesWithAnswers())
+  phone(`am force-stop ${APP}`)
+  await openApp()
+  check('nothing comes back after the next start', await saved() === '{}' && filesWithAnswers() === '' && await run("!document.querySelector('header .delete')"))
+
+  // ---- Links ----
+  await run("document.querySelector('main button[lang=en]').click()")
+  const started = () => phone('logcat -d -s ActivityTaskManager:I').split('\n').filter((line) => line.includes('START') && line.includes('act=android.intent.action.VIEW'))
+  for (const [screen, start] of [['scheme/pm_kisan', 'https://pmkisan.gov.in'], ['scheme/pm_jay', 'https://'], ['help', 'tel:'], ['help', 'mailto:']]) {
+    phone('logcat -c')
+    await run(`location.hash = '#/${screen}'`)
+    await at(`#/${screen}`)
+    const there = await run(`!!document.querySelector('main a[href^="${start}"]')`)
+    if (there) await tap(`main a[href^="${start}"]`)
+    await sleep(1500)
+    const lines = started()
+    check(`a ${start} link leaves the app`, there && lines.length === 1 && lines[0].includes(start.split(':')[0]), lines[0]?.match(/dat=\S+/)?.[0] ?? 'nothing opened')
+    if (start.endsWith('.in')) picture('6-official-link')
+    phone(`am start -W -n ${APP}/school.schemehelper.MainActivity`)
+    await sleep(500)
+    check('  and the app is still on the same screen', await run('location.hash') === `#/${screen}`)
+  }
+  phone('logcat -c')
+  await run(`for (const bad of ['https://example.com/', 'http://pmkisan.gov.in/', 'intent://x#Intent;scheme=https;end', 'market://details?id=x', 'tel:*21*1#']) {
+    const link = document.body.appendChild(document.createElement('a')); link.href = bad; link.target = '_blank'; link.click(); link.remove() }`)
+  await sleep(1500)
+  check('other links are refused', started().length === 0 && await run("location.origin === 'https://localhost'"), started().join(' '))
+
+  // ---- The smallest phone, and large letters ----
+  phone('wm size 640x1136')
+  phone('wm density 320') // together: 320 CSS pixels wide
+  for (const size of ['1.0', '1.3', '2.0']) {
+    phone(`settings put system font_scale ${size}`)
+    phone(`am force-stop ${APP}`)
+    corner = undefined
+    await openApp()
+    const wide = []
+    for (const language of ['en', 'ta', 'hi']) {
+      await answer(language, [2, 0, 0, 0, 0])
+      if (language === 'ta') { await sleep(300); picture(`7-small-phone-letters-${size}`) }
+      const bad = await tooWide()
+      if (bad) wide.push(`${language}: ${bad}`)
+    }
+    check(`${await run('document.documentElement.clientWidth')} pixels wide with letters x ${size}`, wide.length === 0, wide.join('; '))
+  }
+  phone('settings put system font_scale 1.0')
+  phone('wm size reset')
+  phone('wm density reset')
+
+  // ---- With internet: the app still cannot reach it ----
+  phone('cmd connectivity airplane-mode disable')
+  phone(`am force-stop ${APP}`)
+  await openApp()
+  const online = await until('the internet', async () => phone('dumpsys connectivity').includes('VALIDATED') && 'yes', 40).catch(() => 'no')
+  const { errorText = 'it opened' } = await page.send('Page.navigate', { url: 'https://pmkisan.gov.in/' })
+  check('Android blocks the internet for the app', errorText !== 'it opened', `${errorText} (the phone itself is online: ${online})`)
+  key('HOME')
+  await sleep(1000)
+  phone('input swipe 540 1900 540 500')
+  await sleep(1500)
+  picture('8-icon')
+} catch (error) {
+  check('the test ran to the end', false, error.stack)
+  try { picture('9-stopped-here') } catch { /* the phone is gone */ }
+  console.log(phone('logcat -d -t 60 *:E'))
+}
+console.log(failed ? `${failed} check(s) failed` : 'Every check passed')
+process.exit(failed ? 1 : 0)

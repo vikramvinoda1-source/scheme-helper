@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="deep">#0F4C4A</color>
+
+    <!-- The strips behind the clock and the navigation buttons get the same green as our header. -->
+    <style name="AppTheme.NoActionBar" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="android:windowBackground">@color/deep</item>
+    </style>
+
+    <!-- The short opening screen: our icon on green. -->
+    <style name="AppTheme.Opening" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/deep</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/icon_drawing</item>
+        <item name="postSplashScreenTheme">@style/AppTheme.NoActionBar</item>
+    </style>
+</resources>

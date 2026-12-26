@@ -3,6 +3,9 @@
 __pycache__/
 node_modules/
 dist/
+desktop/app/
+desktop/release/
+dist-android/
 
 # Stays on this laptop: names, roles, self-ratings and interview answers of real people
 docs/*.pdf

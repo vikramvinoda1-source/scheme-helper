@@ -1,0 +1,9 @@
+# Made by a tool, so everyone can make them again
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+app/src/main/assets/
+app/src/main/res/xml/config.xml
+capacitor-cordova-android-plugins/
