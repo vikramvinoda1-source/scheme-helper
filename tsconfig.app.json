@@ -1,0 +1,7 @@
+{
+  // Checks only the code that runs on phones. ES2021 is what the oldest supported Android browser part (version 87)
+  // knows. Newer functions, such as list.at(-1), would stop the app there, so here they count as mistakes.
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "target": "ES2021", "lib": ["ES2021", "DOM", "DOM.Iterable"], "types": ["vite/client"] },
+  "include": ["src"]
+}

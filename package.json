@@ -9,7 +9,7 @@
   },
   "scripts": {
     "dev": "vite",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.app.json",
     "test": "vitest run",
     "test:parity": "vitest run tests/parity.test.ts",
     "build": "npm run typecheck && npm run test && vite build && node scripts/check_build.ts",

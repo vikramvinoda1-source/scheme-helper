@@ -38,7 +38,7 @@ On 26 December 2026, GitHub installed the finished `.apk` on two **simulated** p
 - With the internet on, Android still blocks it for the app.
 - On a screen 320 pixels wide, every screen fits, even with letters twice as large.
 
-We also looked at the pictures from both phones. The clock and battery are easy to read, and the round icon is clear on Android 12. The pictures showed one mistake that the checks had missed: on Android 12, one Tamil sentence contained the English word "and". That phone does not know how to join a list in Tamil. Now the app brings these words itself, and the tests look for English words on Tamil and Hindi screens. **An `.apk` from build 3 or older still has this mistake.**
+We also looked at the pictures from both phones. The clock and battery are easy to read, and the round icon is clear on Android 12. The pictures showed one mistake that the checks had missed: on Android 12, one Tamil sentence contained the English word "and". That phone does not know how to join a list in Tamil. Now the app brings these words itself, and the tests look for English words on Tamil and Hindi screens. **Use build 5 or newer.** Older builds have this mistake, and build 4 stops at the suggestions on Android 12.
 
 With letters 1.3 times as large on a screen 320 pixels wide, some long Tamil words break in the middle. They stay readable.
 

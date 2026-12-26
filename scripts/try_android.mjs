@@ -145,6 +145,8 @@ async function part(name, test) {
   } catch (error) {
     check('this part ran to the end', false, error.stack)
     try { picture(`stopped-in-${name.replace(/\W+/g, '-')}`) } catch { /* the phone is gone */ }
+    if (page?.errors.length) console.log(`     errors in the page: ${page.errors.join(' | ').slice(0, 600)}`)
+    phone(`am force-stop ${APP} || true`) // so the next part does not start with a broken page
   }
 }
 

@@ -71,7 +71,7 @@ export function useText() {
      */
     /** "a", "a and b" or "a, b and c". */
     list: (items: string[]) =>
-      items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} ${t('app.and')} ${items.at(-1)}`,
+      items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} ${t('app.and')} ${items[items.length - 1]}`,
     /** 2026-12-26 becomes 26 December 2026. */
     date: (iso: string) => {
       const [year, month, day] = iso.split('-').map(Number)
