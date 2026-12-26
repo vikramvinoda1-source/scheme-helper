@@ -1,0 +1,33 @@
+// !$*UTF8*$!
+// The smallest possible Xcode project: one test, no app. Written by hand, because we have no Mac.
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+		5C0000000000000000000001 /* IPhoneTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IPhoneTest.swift; sourceTree = "<group>"; };
+		5C0000000000000000000002 /* IPhoneTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C0000000000000000000001; };
+		5C0000000000000000000003 /* IPhoneTest.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = IPhoneTest.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		5C0000000000000000000004 = {isa = PBXGroup; children = (5C0000000000000000000001, 5C0000000000000000000003, ); sourceTree = "<group>"; };
+		5C0000000000000000000005 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (5C0000000000000000000002, ); runOnlyForDeploymentPostprocessing = 0; };
+		5C0000000000000000000006 /* IPhoneTest */ = {isa = PBXNativeTarget; buildConfigurationList = 5C0000000000000000000008; buildPhases = (5C0000000000000000000005, ); buildRules = (); dependencies = (); name = IPhoneTest; productName = IPhoneTest; productReference = 5C0000000000000000000003; productType = "com.apple.product-type.bundle.ui-testing"; };
+		5C0000000000000000000007 /* Project object */ = {isa = PBXProject; attributes = {BuildIndependentTargetsInParallel = 1; }; buildConfigurationList = 5C0000000000000000000009; compatibilityVersion = "Xcode 14.0"; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, Base, ); mainGroup = 5C0000000000000000000004; projectDirPath = ""; projectRoot = ""; targets = (5C0000000000000000000006, ); };
+		5C0000000000000000000008 = {isa = XCConfigurationList; buildConfigurations = (5C000000000000000000000A, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Debug; };
+		5C0000000000000000000009 = {isa = XCConfigurationList; buildConfigurations = (5C000000000000000000000B, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Debug; };
+		5C000000000000000000000A /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {
+			CODE_SIGN_IDENTITY = "-";
+			GENERATE_INFOPLIST_FILE = YES;
+			PRODUCT_BUNDLE_IDENTIFIER = school.schemehelper.iphonetest;
+			PRODUCT_NAME = "$(TARGET_NAME)";
+			SWIFT_VERSION = 5.0;
+			TARGETED_DEVICE_FAMILY = "1,2";
+		}; name = Debug; };
+		5C000000000000000000000B /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {
+			IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+			ONLY_ACTIVE_ARCH = YES;
+			SDKROOT = iphoneos;
+			SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+		}; name = Debug; };
+	};
+	rootObject = 5C0000000000000000000007;
+}
