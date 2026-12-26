@@ -17,7 +17,7 @@ mkdirSync(pictures, { recursive: true })
 setTimeout(() => { console.log('FAIL stopped after 8 minutes'); process.exit(1) }, 480_000).unref()
 
 const sleep = (ms) => new Promise((done) => setTimeout(done, ms))
-const adb = (...args) => execFileSync('adb', args, { maxBuffer: 1e8 })
+const adb = (...args) => execFileSync('adb', args, { maxBuffer: 1e8, timeout: 90_000 }) // a phone that hangs must not stop everything
 const phone = (command) => adb('shell', command).toString().trim()
 const key = (name) => phone(`input keyevent KEYCODE_${name}`)
 const picture = (name) => writeFileSync(join(pictures, `${name}.png`), adb('exec-out', 'screencap', '-p'))
@@ -135,11 +135,12 @@ const saved = () => run('JSON.stringify({ ...localStorage })')
 /** The files of the app that contain an answer. "daily_wage" is an answer that we give in the tests below. */
 const filesWithAnswers = () => phone(`run-as ${APP} grep -rlaE 'daily_wage|"answers"' . || true`).replaceAll('\n', ', ')
 
-/** Android counts the internet data of every app. This adds up the bytes that it has written down for ours. */
+/** Android counts the internet data of every app. This adds up what it has written down for ours, and for all together. */
 let ourNumber // Android gives every app its own user number
 function dataUsed() {
   ourNumber ??= phone(`dumpsys package ${APP}`).match(/(?:userId|appId)=(\d+)/)[1]
-  return addBytes(phone('dumpsys netstats --poll --full --uid'), ourNumber)
+  const report = phone('dumpsys netstats --poll --full --uid')
+  return { ours: addBytes(report, ourNumber), all: addBytes(report, '\\d+') }
 }
 function addBytes(report, number) {
   let ours = false, bytes = 0
@@ -154,6 +155,7 @@ function addBytes(report, number) {
 async function part(name, test) {
   console.log(`\n${name}`)
   try {
+    corner = undefined // the part before may have changed the size of the screen
     turn(0)
     if (page) await openApp()
     await test()
@@ -301,20 +303,19 @@ await part('The smallest phone, and large letters', async () => {
 
 await part('With internet: the app still cannot reach it', async () => {
   // Android 17 once showed 2.81 MB of data for our app. So we measure step by step, also while the app is closed.
-  const steps = [`before ${dataUsed()}`]
+  const measure = (when) => { const { ours, all } = dataUsed(); console.log(`     bytes that Android counts ${when}: ${ours} for our app, ${all} for all apps`); return { ours, all } }
+  measure('before going online')
   phone(`am force-stop ${APP}`)
   phone('cmd connectivity airplane-mode disable')
   const online = await until('the internet', async () => phone('dumpsys connectivity').includes('&VALIDATED') && 'yes', 40).catch(() => 'no')
   await sleep(10_000)
-  const closed = dataUsed()
-  steps.push(`online with the app closed ${closed}`)
+  const closed = measure('online, with the app closed')
   await openApp()
   await answer('ta', [2, 0, 0, 0, 0])
   await sleep(10_000)
-  const used = dataUsed()
-  steps.push(`after using the app ${used}`)
-  console.log(`     bytes that Android counts for our app: ${steps.join(', ')}; other apps with our number: ${phone(`pm list packages --uid ${ourNumber}`).split('\n').filter((line) => !line.includes(APP)).join(' ') || 'none'}`)
-  check('using the app with internet adds no data', used === closed, `${used - closed} bytes`)
+  const used = measure('online, after using the app')
+  console.log(`     other apps with our number ${ourNumber}: ${phone(`pm list packages --uid ${ourNumber}`).split('\n').filter((line) => !line.includes(APP)).join(' ') || 'none'}`)
+  check('using the app with internet adds no data', used.ours === closed.ours && used.all > 0, `${used.ours - closed.ours} bytes`)
   // We also knock on the door ourselves: once with the rights of our app, once with those of the test tool.
   const knock = 'toybox nc -w 5 -W 2 8.8.8.8 53 </dev/null 2>&1; echo "result $?"'
   const [asApp, asTool] = [`run-as ${APP} sh -c '${knock}'`, knock].map((line) => phone(line).replaceAll('\n', ' '))
@@ -328,6 +329,10 @@ await part('With internet: the app still cannot reach it', async () => {
   picture('8-icon')
   phone(`am start -W -a android.settings.APPLICATION_DETAILS_SETTINGS -d package:${APP}`)
   await sleep(2000)
+  measure('at the end')
+  phone('uiautomator dump /sdcard/info.xml')
+  const info = [...phone('cat /sdcard/info.xml').matchAll(/ text="([^"]+)"/g)].map(([, text]) => text)
+  console.log(`     Android's own page about our app says: ${info.filter((text) => /\bdata\b|\d [KMG]?B used/i.test(text)).join(' | ') || 'nothing about data'}`)
   picture('9-app-info') // Android's own page about our app, with the icon and the name
 })
 
