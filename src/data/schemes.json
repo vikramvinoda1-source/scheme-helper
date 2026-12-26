@@ -1,0 +1,306 @@
+{
+  "schemaVersion": 1,
+  "about": "The single source of scheme facts for the Python training code and the app. Every fact is traced in docs/SCHEME_SOURCES.md. 'basis' says whether a rule is an official condition or our own project choice.",
+  "answers": {
+    "age_group": [
+      { "id": "under_18", "label": "Under 18" },
+      { "id": "18_35", "label": "18 to 35" },
+      { "id": "36_59", "label": "36 to 59" },
+      { "id": "60_69", "label": "60 to 69" },
+      { "id": "70_plus", "label": "70 or above" }
+    ],
+    "occupation": [
+      { "id": "farming", "label": "Farming" },
+      { "id": "daily_wage", "label": "Daily-wage work" },
+      { "id": "small_business", "label": "Small business" },
+      { "id": "student", "label": "Student" },
+      { "id": "unemployed", "label": "Unemployed" },
+      { "id": "other", "label": "Other" }
+    ],
+    "income_range": [
+      { "id": "up_to_1_2_lakh", "label": "Up to ₹1.2 lakh a year", "hint": "about ₹10,000 a month or less", "aboveRupees": 0, "upToRupees": 120000 },
+      { "id": "1_2_to_2_5_lakh", "label": "₹1.2 lakh to ₹2.5 lakh a year", "hint": "about ₹10,000 to ₹21,000 a month", "aboveRupees": 120000, "upToRupees": 250000 },
+      { "id": "2_5_to_4_5_lakh", "label": "₹2.5 lakh to ₹4.5 lakh a year", "hint": "about ₹21,000 to ₹37,500 a month", "aboveRupees": 250000, "upToRupees": 450000 },
+      { "id": "4_5_to_8_lakh", "label": "₹4.5 lakh to ₹8 lakh a year", "hint": "about ₹37,500 to ₹67,000 a month", "aboveRupees": 450000, "upToRupees": 800000 },
+      { "id": "above_8_lakh", "label": "Above ₹8 lakh a year", "hint": "more than about ₹67,000 a month", "aboveRupees": 800000, "upToRupees": null }
+    ],
+    "need": [
+      { "id": "farming", "label": "Farming" },
+      { "id": "health", "label": "Health" },
+      { "id": "education", "label": "Education" },
+      { "id": "employment", "label": "Employment" },
+      { "id": "housing", "label": "Housing" }
+    ],
+    "setting": [
+      { "id": "rural", "label": "Rural (village)" },
+      { "id": "urban", "label": "Urban (town or city)" },
+      { "id": "unspecified", "label": "Skipped" }
+    ]
+  },
+  "sources": {
+    "kisan_site": { "title": "PM-KISAN portal, home page", "url": "https://pmkisan.gov.in/" },
+    "kisan_guidelines": { "title": "PM-KISAN Revised Operational Guidelines (29.03.2020)", "url": "https://pmkisan.gov.in/Documents/RevisedPM-KISANOperationalGuidelines(English).pdf" },
+    "kisan_faq": { "title": "PM-KISAN Revised FAQ", "url": "https://pmkisan.gov.in/Documents/RevisedFAQ.pdf" },
+    "kisan_cabinet_2026": { "title": "PIB, 31 July 2026: Cabinet continues PM-KISAN to 2030-31", "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2292437" },
+    "kisan_24th_2026": { "title": "PIB, 30 October 2026: 24th instalment backgrounder", "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2330414" },
+    "kisan_farmer_id_2026": { "title": "PIB, 10 March 2026: Farmer ID for new registrations", "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2237740" },
+    "kisan_helpline_2026": { "title": "PIB, 17 February 2026: 155261 for farmers", "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2229256" },
+    "pmjay_50cr_2026": { "title": "PIB, 6 December 2026: 50 crore Ayushman cards", "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2346163" },
+    "pmjay_70plus_faq": { "title": "NHA, FAQs on the AB-PMJAY Vay Vandana Card", "url": "https://cgrms.nha.gov.in/FAQVayVandana.pdf" },
+    "pmjay_70plus_2024": { "title": "PIB, 29 November 2024: health cover for all aged 70 and above", "url": "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2079021" },
+    "pmjay_secc": { "title": "PIB: PM-JAY rural and urban household criteria (SECC 2011)", "url": "https://www.pib.gov.in/newsite/PrintRelease.aspx?relid=223347" },
+    "tn_cmchis": { "title": "Tamil Nadu CMCHIS, eligibility page", "url": "https://www.cmchistn.com/eligibility" },
+    "nsp_site": { "title": "National Scholarship Portal, home page", "url": "https://scholarships.gov.in/" },
+    "nsp_schemes": { "title": "National Scholarship Portal, list of schemes and dates", "url": "https://scholarships.gov.in/All-Scholarships" },
+    "nsp_helpdesk": { "title": "National Scholarship Portal, helpdesk page", "url": "https://scholarships.gov.in/nsphelpdesk" },
+    "nsp_csss": { "title": "PM-USP CSSS guidelines (college and university students)", "url": "https://scholarships.gov.in/public/schemeGuidelines/CSSS_GUIDLINES_07022024_updated.pdf" },
+    "nsp_csss_faq": { "title": "PM-USP CSSS FAQ", "url": "https://scholarships.gov.in/public/schemeGuidelines/FAQ_DOHE_CSSS.pdf" },
+    "nsp_obc": { "title": "Post-Matric Scholarship guidelines for OBC, EBC and DNT students", "url": "https://scholarships.gov.in/public/schemeGuidelines/POST_MATRIC_OBC_GUIDELINES.pdf" },
+    "nsp_nmmss_2026": { "title": "PIB, 31 October 2026: NMMSS school scholarship dates and rules", "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2330936" },
+    "nsp_aicte": { "title": "AICTE Pragati scholarship guidelines (girls, technical degree)", "url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2010_G.pdf" },
+    "pmkvy_guidelines": { "title": "MSDE, Guidelines for PMKVY 4.0", "url": "https://www.msde.gov.in/static/uploads/2024/02/PMKVY-4.0-Guidelines_final-copy.pdf" },
+    "pmkvy_page": { "title": "MSDE, PMKVY 4.0 scheme page", "url": "https://www.msde.gov.in/offerings/schemes-and-services/details/pradhan-mantri-kaushal-vikas-yojana-4-0-pmkvy-4-0-2021-ITO3ATMtQWa" },
+    "pmkvy_cabinet_2025": { "title": "PIB, 7 February 2025: Skill India Programme continued till 2026", "url": "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2100845" },
+    "pmkvy_monitoring_2026": { "title": "MSDE, 1 September 2026: revised PMKVY 4.0 monitoring guidelines", "url": "https://www.msde.gov.in/static/uploads/2026/09/802713da411e923ec7635dafb2697962.pdf" },
+    "pmkvy_active_2026": { "title": "PIB, 24 December 2026: Yuva Shakti in 2026", "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2354566" },
+    "pmkvy_courses": { "title": "Skill India Digital Hub, PMKVY course list", "url": "https://www.skillindiadigital.gov.in/offline-scheme-courses/courses/pmkvy" }
+  },
+  "schemes": [
+    {
+      "id": "pm_kisan",
+      "name": "PM-KISAN",
+      "fullName": "Pradhan Mantri Kisan Samman Nidhi",
+      "area": "Income support",
+      "benefit": "₹6,000 a year for the family, paid into the bank in three parts of ₹2,000.",
+      "benefitSources": ["kisan_faq", "kisan_cabinet_2026"],
+      "whoFor": "Farming families who own farm land in their own name.",
+      "whoForSources": ["kisan_guidelines", "kisan_faq"],
+      "conditions": [
+        { "text": "The family owns land that is used for farming, and the land record is in the applicant's own name.", "sources": ["kisan_guidelines", "kisan_faq"] },
+        { "text": "'Family' means husband, wife and children under 18. One family gets one payment.", "sources": ["kisan_guidelines", "kisan_site"] },
+        { "text": "Village and town land both count, if it is really being farmed.", "sources": ["kisan_faq"] },
+        { "text": "e-KYC (an Aadhaar identity check) must be completed.", "sources": ["kisan_site", "kisan_24th_2026"] }
+      ],
+      "exclusions": [
+        { "text": "Tenant farmers and farm workers who do not own the land.", "sources": ["kisan_faq"] },
+        { "text": "Families where someone paid income tax in the last assessment year.", "sources": ["kisan_guidelines", "kisan_faq"] },
+        { "text": "Families with a serving or retired government employee, except Class IV, Group D and multi-tasking staff.", "sources": ["kisan_guidelines"] },
+        { "text": "Families with a pensioner who gets ₹10,000 or more a month, with the same exceptions.", "sources": ["kisan_guidelines"] },
+        { "text": "Families of practising doctors, engineers, lawyers, chartered accountants and architects.", "sources": ["kisan_guidelines"] },
+        { "text": "Land bought or received after 1 February 2019, unless it was inherited after a death.", "sources": ["kisan_guidelines", "kisan_site"] }
+      ],
+      "documents": [
+        { "id": "aadhaar", "text": "Aadhaar card", "sources": ["kisan_faq", "kisan_24th_2026"] },
+        { "id": "bank", "text": "Bank account details (account number and IFSC), with the account linked to Aadhaar", "sources": ["kisan_faq", "kisan_24th_2026"] },
+        { "id": "land_record", "text": "Land record in your own name", "sources": ["kisan_faq", "kisan_24th_2026"] },
+        { "id": "farmer_id", "text": "Farmer ID, needed for new applicants in many states. Ask if yours is one of them", "sources": ["kisan_farmer_id_2026"] },
+        { "id": "mobile", "text": "Mobile number (helpful, not compulsory)", "sources": ["kisan_faq"] }
+      ],
+      "officialLink": "https://pmkisan.gov.in/",
+      "sourceUrl": "https://pmkisan.gov.in/Documents/RevisedPM-KISANOperationalGuidelines(English).pdf",
+      "helplines": [
+        { "label": "Farmer helpline", "value": "155261", "type": "phone", "sources": ["kisan_helpline_2026"] }
+      ],
+      "status": {
+        "state": "active",
+        "note": "The Cabinet has continued the scheme up to 2030-31.",
+        "officialEndDate": "2031-03-31",
+        "reviewAfter": null,
+        "sources": ["kisan_cabinet_2026"]
+      },
+      "rules": [
+        {
+          "id": "farming_link",
+          "basis": "official",
+          "why": "The scheme is only for farming families.",
+          "anyOf": [
+            { "field": "occupation", "in": ["farming"] },
+            { "field": "need", "in": ["farming"] }
+          ]
+        }
+      ],
+      "verified": true,
+      "lastVerified": "2026-12-26"
+    },
+    {
+      "id": "pm_jay",
+      "name": "Ayushman Bharat PM-JAY",
+      "fullName": "Ayushman Bharat Pradhan Mantri Jan Arogya Yojana",
+      "area": "Health cover",
+      "benefit": "Free hospital treatment up to ₹5 lakh a year for the family, at hospitals that are part of the scheme.",
+      "benefitSources": ["pmjay_50cr_2026", "pmjay_70plus_faq"],
+      "whoFor": "Low-income families on the government's list, and everyone aged 70 or above.",
+      "whoForSources": ["pmjay_50cr_2026"],
+      "conditions": [
+        { "text": "Aged 70 or above: you can get the card whatever your income is.", "sources": ["pmjay_70plus_faq", "pmjay_70plus_2024", "pmjay_50cr_2026"] },
+        { "text": "Below 70: your family must be on the official list. It is based on a 2011 survey of living conditions and type of work, plus families added later.", "sources": ["pmjay_50cr_2026", "pmjay_secc"] },
+        { "text": "Families of ASHA and Anganwadi workers and helpers are also covered.", "sources": ["pmjay_50cr_2026"] },
+        { "text": "Aadhaar e-KYC (an identity check) is needed to get the card.", "sources": ["pmjay_70plus_faq", "pmjay_50cr_2026"] }
+      ],
+      "exclusions": [
+        { "text": "Low income alone is not enough below age 70. If the family is not on the list, the card is not given.", "sources": ["pmjay_50cr_2026", "pmjay_secc"] },
+        { "text": "Treatment is free only at hospitals that have joined the scheme.", "sources": ["pmjay_70plus_faq"] },
+        { "text": "People aged 70 or above with another government health scheme such as CGHS must choose one. The choice cannot be changed back.", "sources": ["pmjay_70plus_faq"] }
+      ],
+      "documents": [
+        { "id": "aadhaar", "text": "Aadhaar card. For people aged 70 or above, this is the only document needed", "sources": ["pmjay_70plus_faq"] },
+        { "id": "aadhaar_mobile", "text": "The mobile phone linked to your Aadhaar, for the one-time password", "sources": ["pmjay_70plus_faq"] }
+      ],
+      "stateNote": {
+        "state": "Tamil Nadu",
+        "text": "Tamil Nadu also has the Chief Minister's Comprehensive Health Insurance Scheme (CMCHIS). Its website says the family income must be below ₹1.2 lakh a year, and asks for an income certificate, the family ration card and Aadhaar.",
+        "sources": ["tn_cmchis"]
+      },
+      "officialLink": "https://beneficiary.nha.gov.in/",
+      "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2346163",
+      "helplines": [
+        { "label": "PM-JAY helpline (free, 24 hours)", "value": "14555", "type": "phone", "sources": ["pmjay_50cr_2026"] }
+      ],
+      "status": {
+        "state": "active",
+        "note": "Cards are being issued now.",
+        "officialEndDate": null,
+        "reviewAfter": null,
+        "sources": ["pmjay_50cr_2026"]
+      },
+      "rules": [
+        {
+          "id": "seventy_plus_or_low_income",
+          "basis": "project-choice",
+          "why": "People aged 70 or above qualify at any income (official). Below 70, the scheme is meant for poorer families, but there is no official income figure, so we use ₹2.5 lakh a year as our own cut-off.",
+          "anyOf": [
+            { "field": "age_group", "in": ["70_plus"] },
+            { "field": "income_range", "in": ["up_to_1_2_lakh", "1_2_to_2_5_lakh"] }
+          ]
+        }
+      ],
+      "verified": true,
+      "lastVerified": "2026-12-26"
+    },
+    {
+      "id": "scholarships",
+      "name": "Scholarships",
+      "fullName": "Scholarships on the National Scholarship Portal (NSP)",
+      "area": "Education",
+      "benefit": "Money for studies, paid into the student's bank account. For example, ₹12,000 a year for selected Class 9 to 12 students, or for the first three years of college.",
+      "benefitSources": ["nsp_nmmss_2026", "nsp_csss"],
+      "whoFor": "School and college students from families below the income limit of each scholarship.",
+      "whoForSources": ["nsp_csss", "nsp_nmmss_2026"],
+      "conditions": [
+        { "text": "You are studying in a school, college or course that the scholarship accepts.", "sources": ["nsp_csss", "nsp_nmmss_2026"] },
+        { "text": "Family income is below the scholarship's limit. Examples: ₹2.5 lakh (post-matric, OBC/EBC/DNT), ₹3.5 lakh (NMMSS, Class 9 to 12), ₹4.5 lakh (PM-USP, college), ₹8 lakh (AICTE Pragati, for girls in technical degree courses).", "sources": ["nsp_obc", "nsp_nmmss_2026", "nsp_csss", "nsp_aicte"] },
+        { "text": "Some scholarships also need good marks or a selection test.", "sources": ["nsp_csss", "nsp_nmmss_2026"] },
+        { "text": "You need a One Time Registration (OTR) number from the portal before applying.", "sources": ["nsp_site"] }
+      ],
+      "exclusions": [
+        { "text": "You can take one merit scholarship at a time. You may also apply for welfare scholarships if you meet their rules.", "sources": ["nsp_site"] },
+        { "text": "The PM-USP college scholarship does not cover distance, correspondence or diploma courses.", "sources": ["nsp_csss"] },
+        { "text": "Applications close on a fixed date. Each scholarship has its own last date.", "sources": ["nsp_schemes", "nsp_csss"] }
+      ],
+      "documents": [
+        { "id": "aadhaar", "text": "Aadhaar number, or Aadhaar enrolment number", "sources": ["nsp_site", "nsp_csss_faq"] },
+        { "id": "aadhaar_mobile", "text": "A working mobile number, linked to Aadhaar", "sources": ["nsp_csss_faq"] },
+        { "id": "bank", "text": "Bank account in the student's name, linked to Aadhaar", "sources": ["nsp_csss", "nsp_csss_faq"] },
+        { "id": "income_certificate", "text": "Family income certificate", "sources": ["nsp_csss_faq", "nsp_obc"] },
+        { "id": "marksheet", "text": "Mark sheet of the last exam passed", "sources": ["nsp_csss_faq", "nsp_obc"] },
+        { "id": "category_certificate", "text": "Caste or category certificate, only if it applies to you", "sources": ["nsp_csss_faq", "nsp_obc"] },
+        { "id": "disability_certificate", "text": "Disability certificate, only if it applies to you", "sources": ["nsp_csss_faq"] }
+      ],
+      "officialLink": "https://scholarships.gov.in/",
+      "sourceUrl": "https://scholarships.gov.in/All-Scholarships",
+      "helplines": [
+        { "label": "NSP helpdesk (8 am to 8 pm, except government holidays)", "value": "0120-6619540", "type": "phone", "sources": ["nsp_helpdesk"] },
+        { "label": "NSP helpdesk email", "value": "helpdesk@nsp.gov.in", "type": "email", "sources": ["nsp_helpdesk"] }
+      ],
+      "status": {
+        "state": "active",
+        "note": "For 2026-27, many scholarships on the portal close on 31 December 2026. Some have already closed.",
+        "noteAfterReview": "The 2026-27 dates have probably passed. The portal opened on 1 June in 2026, so check it for the new dates.",
+        "officialEndDate": null,
+        "reviewAfter": "2026-12-31",
+        "sources": ["nsp_schemes", "nsp_nmmss_2026", "nsp_site"]
+      },
+      "rules": [
+        {
+          "id": "education_link",
+          "basis": "official",
+          "why": "Scholarships are only for students. A parent can choose education as the need for a child.",
+          "anyOf": [
+            { "field": "occupation", "in": ["student"] },
+            { "field": "need", "in": ["education"] }
+          ]
+        },
+        {
+          "id": "income_limit",
+          "basis": "official",
+          "why": "₹8 lakh is the highest family income limit we found in the scholarship rules we read.",
+          "anyOf": [
+            { "field": "income_range", "in": ["up_to_1_2_lakh", "1_2_to_2_5_lakh", "2_5_to_4_5_lakh", "4_5_to_8_lakh"] }
+          ]
+        }
+      ],
+      "verified": true,
+      "lastVerified": "2026-12-26"
+    },
+    {
+      "id": "pmkvy",
+      "name": "PMKVY",
+      "fullName": "Pradhan Mantri Kaushal Vikas Yojana 4.0",
+      "area": "Skill training",
+      "benefit": "Free short training for a job skill, with a certificate. Courses usually last 300 to 600 hours.",
+      "benefitSources": ["pmkvy_guidelines"],
+      "whoFor": "Young people who have left school or college, or are out of work, and want to learn a job skill.",
+      "whoForSources": ["pmkvy_guidelines"],
+      "conditions": [
+        { "text": "Age 15 to 45 for the short training courses.", "sources": ["pmkvy_guidelines"] },
+        { "text": "Age 18 to 59 to get a certificate for a skill you already have (called Recognition of Prior Learning).", "sources": ["pmkvy_guidelines"] },
+        { "text": "Indian citizen with a valid Aadhaar.", "sources": ["pmkvy_guidelines", "pmkvy_page"] },
+        { "text": "You meet the entry rule of the course you choose, for example a school class passed.", "sources": ["pmkvy_guidelines", "pmkvy_page"] }
+      ],
+      "exclusions": [
+        { "text": "People aged 60 or above.", "sources": ["pmkvy_guidelines", "pmkvy_cabinet_2025"] },
+        { "text": "A certificate does not promise a job.", "sources": [], "basis": "project-choice" }
+      ],
+      "documents": [
+        { "id": "aadhaar", "text": "Aadhaar card", "sources": ["pmkvy_guidelines", "pmkvy_page"] },
+        { "id": "education_proof", "text": "School or college certificate, if the course asks for one", "sources": ["pmkvy_guidelines"] }
+      ],
+      "officialLink": "https://www.skillindiadigital.gov.in/",
+      "sourceUrl": "https://www.msde.gov.in/static/uploads/2024/02/PMKVY-4.0-Guidelines_final-copy.pdf",
+      "helplines": [],
+      "status": {
+        "state": "active-ending-soon",
+        "note": "This phase (4.0) was still running on 24 December 2026, but it may end soon. Ask the training centre if new courses are open before you travel.",
+        "noteAfterReview": "This phase (4.0) may have ended. Check the official site for a new phase before you travel.",
+        "officialEndDate": null,
+        "reviewAfter": "2027-03-31",
+        "reportedEndDates": [
+          { "date": "2026-12-31", "official": false, "reportedBy": "News and scheme websites" },
+          { "date": "2027-03-31", "official": false, "reportedBy": "skillcouncils.com, citing a ministry letter dated 9 July 2026 that we could not find on an official site" }
+        ],
+        "sources": ["pmkvy_active_2026", "pmkvy_monitoring_2026", "pmkvy_cabinet_2025", "pmkvy_courses"]
+      },
+      "rules": [
+        {
+          "id": "age_15_to_59",
+          "basis": "official",
+          "why": "Short training is for ages 15 to 45, and skill certification for ages 18 to 59.",
+          "anyOf": [
+            { "field": "age_group", "in": ["under_18", "18_35", "36_59"] }
+          ]
+        },
+        {
+          "id": "work_link",
+          "basis": "project-choice",
+          "why": "The scheme is for people who are out of work or want a job skill.",
+          "anyOf": [
+            { "field": "need", "in": ["employment"] },
+            { "field": "occupation", "in": ["unemployed"] }
+          ]
+        }
+      ],
+      "verified": true,
+      "lastVerified": "2026-12-26"
+    }
+  ]
+}

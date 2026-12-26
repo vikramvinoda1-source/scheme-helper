@@ -1,0 +1,690 @@
+{
+  "about": "Decision tree exported by ml/train_model.py. Do not edit by hand.",
+  "howToRead": "Start at node 0. Yes/no column: 1 if the answer matches, else 0. Ordered column: position in 'order', from 0. Go left when value <= threshold, else right.",
+  "features": [
+    "age_group",
+    "occupation",
+    "income_range",
+    "need",
+    "setting"
+  ],
+  "columns": [
+    {
+      "field": "age_group",
+      "order": [
+        "under_18",
+        "18_35",
+        "36_59",
+        "60_69",
+        "70_plus"
+      ]
+    },
+    {
+      "field": "income_range",
+      "order": [
+        "up_to_1_2_lakh",
+        "1_2_to_2_5_lakh",
+        "2_5_to_4_5_lakh",
+        "4_5_to_8_lakh",
+        "above_8_lakh"
+      ]
+    },
+    {
+      "field": "occupation",
+      "value": "farming"
+    },
+    {
+      "field": "occupation",
+      "value": "daily_wage"
+    },
+    {
+      "field": "occupation",
+      "value": "small_business"
+    },
+    {
+      "field": "occupation",
+      "value": "student"
+    },
+    {
+      "field": "occupation",
+      "value": "unemployed"
+    },
+    {
+      "field": "occupation",
+      "value": "other"
+    },
+    {
+      "field": "need",
+      "value": "farming"
+    },
+    {
+      "field": "need",
+      "value": "health"
+    },
+    {
+      "field": "need",
+      "value": "education"
+    },
+    {
+      "field": "need",
+      "value": "employment"
+    },
+    {
+      "field": "need",
+      "value": "housing"
+    },
+    {
+      "field": "setting",
+      "value": "rural"
+    },
+    {
+      "field": "setting",
+      "value": "urban"
+    },
+    {
+      "field": "setting",
+      "value": "unspecified"
+    }
+  ],
+  "classes": [
+    "no_clear_match",
+    "pm_jay",
+    "pm_kisan",
+    "pmkvy",
+    "scholarships"
+  ],
+  "minProbability": 0.1,
+  "nodes": [
+    {
+      "id": 0,
+      "samples": 1492,
+      "column": 8,
+      "threshold": 0.5,
+      "left": 1,
+      "right": 30,
+      "decides": true
+    },
+    {
+      "id": 1,
+      "samples": 1194,
+      "column": 10,
+      "threshold": 0.5,
+      "left": 2,
+      "right": 17,
+      "decides": true
+    },
+    {
+      "id": 2,
+      "samples": 922,
+      "column": 12,
+      "threshold": 0.5,
+      "left": 3,
+      "right": 10,
+      "decides": true
+    },
+    {
+      "id": 3,
+      "samples": 622,
+      "column": 11,
+      "threshold": 0.5,
+      "left": 4,
+      "right": 7,
+      "decides": true
+    },
+    {
+      "id": 4,
+      "samples": 315,
+      "column": 1,
+      "threshold": 1.5,
+      "left": 5,
+      "right": 6,
+      "decides": true
+    },
+    {
+      "id": 5,
+      "samples": 126,
+      "probabilities": [
+        0.015873015873015872,
+        0.9444444444444444,
+        0.015873015873015872,
+        0.023809523809523808,
+        0.0
+      ]
+    },
+    {
+      "id": 6,
+      "samples": 189,
+      "probabilities": [
+        0.49206349206349204,
+        0.1746031746031746,
+        0.14814814814814814,
+        0.10052910052910052,
+        0.08465608465608465
+      ]
+    },
+    {
+      "id": 7,
+      "samples": 307,
+      "column": 0,
+      "threshold": 2.5,
+      "left": 8,
+      "right": 9,
+      "decides": true
+    },
+    {
+      "id": 8,
+      "samples": 197,
+      "probabilities": [
+        0.02030456852791878,
+        0.025380710659898477,
+        0.005076142131979695,
+        0.9390862944162437,
+        0.01015228426395939
+      ]
+    },
+    {
+      "id": 9,
+      "samples": 110,
+      "probabilities": [
+        0.7545454545454545,
+        0.01818181818181818,
+        0.2,
+        0.01818181818181818,
+        0.00909090909090909
+      ]
+    },
+    {
+      "id": 10,
+      "samples": 300,
+      "column": 1,
+      "threshold": 3.5,
+      "left": 11,
+      "right": 14,
+      "decides": false
+    },
+    {
+      "id": 11,
+      "samples": 243,
+      "column": 6,
+      "threshold": 0.5,
+      "left": 12,
+      "right": 13,
+      "decides": false
+    },
+    {
+      "id": 12,
+      "samples": 193,
+      "probabilities": [
+        0.9792746113989638,
+        0.0051813471502590676,
+        0.0051813471502590676,
+        0.0051813471502590676,
+        0.0051813471502590676
+      ]
+    },
+    {
+      "id": 13,
+      "samples": 50,
+      "probabilities": [
+        0.94,
+        0.0,
+        0.02,
+        0.0,
+        0.04
+      ]
+    },
+    {
+      "id": 14,
+      "samples": 57,
+      "column": 0,
+      "threshold": 2.5,
+      "left": 15,
+      "right": 16,
+      "decides": false
+    },
+    {
+      "id": 15,
+      "samples": 39,
+      "probabilities": [
+        0.9743589743589743,
+        0.0,
+        0.0,
+        0.02564102564102564,
+        0.0
+      ]
+    },
+    {
+      "id": 16,
+      "samples": 18,
+      "probabilities": [
+        0.8888888888888888,
+        0.0,
+        0.0,
+        0.1111111111111111,
+        0.0
+      ]
+    },
+    {
+      "id": 17,
+      "samples": 272,
+      "column": 1,
+      "threshold": 3.5,
+      "left": 18,
+      "right": 25,
+      "decides": true
+    },
+    {
+      "id": 18,
+      "samples": 216,
+      "column": 0,
+      "threshold": 3.5,
+      "left": 19,
+      "right": 22,
+      "decides": false
+    },
+    {
+      "id": 19,
+      "samples": 179,
+      "column": 5,
+      "threshold": 0.5,
+      "left": 20,
+      "right": 21,
+      "decides": false
+    },
+    {
+      "id": 20,
+      "samples": 156,
+      "probabilities": [
+        0.01282051282051282,
+        0.00641025641025641,
+        0.0,
+        0.0,
+        0.9807692307692307
+      ]
+    },
+    {
+      "id": 21,
+      "samples": 23,
+      "probabilities": [
+        0.043478260869565216,
+        0.0,
+        0.043478260869565216,
+        0.043478260869565216,
+        0.8695652173913043
+      ]
+    },
+    {
+      "id": 22,
+      "samples": 37,
+      "column": 2,
+      "threshold": 0.5,
+      "left": 23,
+      "right": 24,
+      "decides": false
+    },
+    {
+      "id": 23,
+      "samples": 31,
+      "probabilities": [
+        0.03225806451612903,
+        0.0,
+        0.03225806451612903,
+        0.03225806451612903,
+        0.9032258064516129
+      ]
+    },
+    {
+      "id": 24,
+      "samples": 6,
+      "probabilities": [
+        0.16666666666666666,
+        0.0,
+        0.0,
+        0.16666666666666666,
+        0.6666666666666666
+      ]
+    },
+    {
+      "id": 25,
+      "samples": 56,
+      "column": 2,
+      "threshold": 0.5,
+      "left": 26,
+      "right": 29,
+      "decides": true
+    },
+    {
+      "id": 26,
+      "samples": 45,
+      "column": 6,
+      "threshold": 0.5,
+      "left": 27,
+      "right": 28,
+      "decides": true
+    },
+    {
+      "id": 27,
+      "samples": 34,
+      "probabilities": [
+        0.9705882352941176,
+        0.0,
+        0.0,
+        0.0,
+        0.029411764705882353
+      ]
+    },
+    {
+      "id": 28,
+      "samples": 11,
+      "probabilities": [
+        0.2727272727272727,
+        0.0,
+        0.0,
+        0.7272727272727273,
+        0.0
+      ]
+    },
+    {
+      "id": 29,
+      "samples": 11,
+      "probabilities": [
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": 30,
+      "samples": 298,
+      "column": 7,
+      "threshold": 0.5,
+      "left": 31,
+      "right": 46,
+      "decides": false
+    },
+    {
+      "id": 31,
+      "samples": 242,
+      "column": 1,
+      "threshold": 3.5,
+      "left": 32,
+      "right": 39,
+      "decides": false
+    },
+    {
+      "id": 32,
+      "samples": 196,
+      "column": 2,
+      "threshold": 0.5,
+      "left": 33,
+      "right": 36,
+      "decides": false
+    },
+    {
+      "id": 33,
+      "samples": 153,
+      "column": 13,
+      "threshold": 0.5,
+      "left": 34,
+      "right": 35,
+      "decides": false
+    },
+    {
+      "id": 34,
+      "samples": 102,
+      "probabilities": [
+        0.0,
+        0.0,
+        0.9901960784313726,
+        0.0,
+        0.00980392156862745
+      ]
+    },
+    {
+      "id": 35,
+      "samples": 51,
+      "probabilities": [
+        0.0,
+        0.0,
+        0.9411764705882353,
+        0.0196078431372549,
+        0.0392156862745098
+      ]
+    },
+    {
+      "id": 36,
+      "samples": 43,
+      "column": 14,
+      "threshold": 0.5,
+      "left": 37,
+      "right": 38,
+      "decides": false
+    },
+    {
+      "id": 37,
+      "samples": 28,
+      "probabilities": [
+        0.0,
+        0.03571428571428571,
+        0.9642857142857143,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": 38,
+      "samples": 15,
+      "probabilities": [
+        0.0,
+        0.0,
+        0.8,
+        0.06666666666666667,
+        0.13333333333333333
+      ]
+    },
+    {
+      "id": 39,
+      "samples": 46,
+      "column": 6,
+      "threshold": 0.5,
+      "left": 40,
+      "right": 43,
+      "decides": false
+    },
+    {
+      "id": 40,
+      "samples": 36,
+      "column": 3,
+      "threshold": 0.5,
+      "left": 41,
+      "right": 42,
+      "decides": false
+    },
+    {
+      "id": 41,
+      "samples": 29,
+      "probabilities": [
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": 42,
+      "samples": 7,
+      "probabilities": [
+        0.0,
+        0.0,
+        0.8571428571428571,
+        0.14285714285714285,
+        0.0
+      ]
+    },
+    {
+      "id": 43,
+      "samples": 10,
+      "column": 13,
+      "threshold": 0.5,
+      "left": 44,
+      "right": 45,
+      "decides": false
+    },
+    {
+      "id": 44,
+      "samples": 6,
+      "probabilities": [
+        0.3333333333333333,
+        0.0,
+        0.6666666666666666,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": 45,
+      "samples": 4,
+      "probabilities": [
+        0.0,
+        0.0,
+        0.75,
+        0.25,
+        0.0
+      ]
+    },
+    {
+      "id": 46,
+      "samples": 56,
+      "column": 0,
+      "threshold": 2.5,
+      "left": 47,
+      "right": 54,
+      "decides": false
+    },
+    {
+      "id": 47,
+      "samples": 32,
+      "column": 1,
+      "threshold": 1.5,
+      "left": 48,
+      "right": 51,
+      "decides": false
+    },
+    {
+      "id": 48,
+      "samples": 14,
+      "column": 13,
+      "threshold": 0.5,
+      "left": 49,
+      "right": 50,
+      "decides": false
+    },
+    {
+      "id": 49,
+      "samples": 8,
+      "probabilities": [
+        0.125,
+        0.0,
+        0.5,
+        0.375,
+        0.0
+      ]
+    },
+    {
+      "id": 50,
+      "samples": 6,
+      "probabilities": [
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": 51,
+      "samples": 18,
+      "column": 1,
+      "threshold": 2.5,
+      "left": 52,
+      "right": 53,
+      "decides": false
+    },
+    {
+      "id": 52,
+      "samples": 7,
+      "probabilities": [
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": 53,
+      "samples": 11,
+      "probabilities": [
+        0.0,
+        0.0,
+        0.8181818181818182,
+        0.0,
+        0.18181818181818182
+      ]
+    },
+    {
+      "id": 54,
+      "samples": 24,
+      "column": 13,
+      "threshold": 0.5,
+      "left": 55,
+      "right": 56,
+      "decides": false
+    },
+    {
+      "id": 55,
+      "samples": 15,
+      "probabilities": [
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": 56,
+      "samples": 9,
+      "column": 1,
+      "threshold": 2.5,
+      "left": 57,
+      "right": 58,
+      "decides": false
+    },
+    {
+      "id": 57,
+      "samples": 5,
+      "probabilities": [
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": 58,
+      "samples": 4,
+      "probabilities": [
+        0.0,
+        0.25,
+        0.75,
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}

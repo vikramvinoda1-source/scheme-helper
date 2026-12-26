@@ -1,0 +1,131 @@
+{
+  "about": "Written by ml/train_model.py. Never edit by hand.",
+  "model": "DecisionTreeClassifier(max_depth=5, random_state=42)",
+  "data": {
+    "kind": "synthetic profiles, no real people",
+    "profiles": 1866,
+    "trainedOn": 1492,
+    "testedOn": 374,
+    "wrongLabelsAddedOnPurpose": 93
+  },
+  "testAccuracy": 0.8717,
+  "trainAccuracy": 0.8753,
+  "accuracyIfAlwaysGuessingTheCommonestLabel": 0.3369,
+  "testAgreementWithRulesBeforeNoise": 0.9144,
+  "labels": [
+    "no_clear_match",
+    "pm_jay",
+    "pm_kisan",
+    "pmkvy",
+    "scholarships"
+  ],
+  "confusionMatrix": {
+    "howToRead": "Rows are the true label, columns are the model's answer, both in the order of 'labels'.",
+    "rows": [
+      [
+        123,
+        1,
+        0,
+        2,
+        0
+      ],
+      [
+        10,
+        21,
+        1,
+        1,
+        1
+      ],
+      [
+        13,
+        0,
+        70,
+        0,
+        2
+      ],
+      [
+        9,
+        0,
+        1,
+        39,
+        1
+      ],
+      [
+        6,
+        0,
+        0,
+        0,
+        73
+      ]
+    ]
+  },
+  "perClass": {
+    "no_clear_match": {
+      "precision": 0.764,
+      "recall": 0.9762,
+      "f1": 0.8571,
+      "profiles": 126
+    },
+    "pm_jay": {
+      "precision": 0.9545,
+      "recall": 0.6176,
+      "f1": 0.75,
+      "profiles": 34
+    },
+    "pm_kisan": {
+      "precision": 0.9722,
+      "recall": 0.8235,
+      "f1": 0.8917,
+      "profiles": 85
+    },
+    "pmkvy": {
+      "precision": 0.9286,
+      "recall": 0.78,
+      "f1": 0.8478,
+      "profiles": 50
+    },
+    "scholarships": {
+      "precision": 0.9481,
+      "recall": 0.9241,
+      "f1": 0.9359,
+      "profiles": 79
+    }
+  },
+  "accuracyByGender": {
+    "man": {
+      "accuracy": 0.8525,
+      "profiles": 122
+    },
+    "other": {
+      "accuracy": 0.8779,
+      "profiles": 131
+    },
+    "woman": {
+      "accuracy": 0.8843,
+      "profiles": 121
+    }
+  },
+  "accuracyBySetting": {
+    "rural": {
+      "accuracy": 0.8655,
+      "profiles": 119
+    },
+    "unspecified": {
+      "accuracy": 0.8707,
+      "profiles": 116
+    },
+    "urban": {
+      "accuracy": 0.8777,
+      "profiles": 139
+    }
+  },
+  "tree": {
+    "depth": 5,
+    "leaves": 30
+  },
+  "versions": {
+    "python": "3.12.10",
+    "scikit-learn": "1.10.0",
+    "pandas": "3.1.2"
+  }
+}

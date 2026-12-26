@@ -1,0 +1,19 @@
+# "headless" stops Streamlit asking for an email address when it starts.
+# "localhost" means only this computer can open the page.
+[server]
+headless = true
+address = "localhost"
+
+# Streamlit normally sends usage statistics to its makers. We promised no tracking, so it is off.
+[browser]
+gatherUsageStats = false
+
+# Hides the "Deploy" button, which could put the app online by accident.
+[client]
+toolbarMode = "minimal"
+
+[theme]
+primaryColor = "#0F4C4A"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#EAF4F1"
+textColor = "#1F2933"

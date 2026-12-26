@@ -1,0 +1,12 @@
+# Made by a tool, so everyone can make them again
+.venv/
+__pycache__/
+node_modules/
+dist/
+
+# Stays on this laptop: names, roles, self-ratings and interview answers of real people
+docs/*.pdf
+docs/*.pptx
+
+# Settings of the coding tool
+.claude/

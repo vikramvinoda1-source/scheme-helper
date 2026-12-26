@@ -1,0 +1,88 @@
+|--- need=farming <= 0.50
+|   |--- need=education <= 0.50
+|   |   |--- need=housing <= 0.50
+|   |   |   |--- need=employment <= 0.50
+|   |   |   |   |--- income_range <= 1.50
+|   |   |   |   |   |--- class: pm_jay
+|   |   |   |   |--- income_range >  1.50
+|   |   |   |   |   |--- class: no_clear_match
+|   |   |   |--- need=employment >  0.50
+|   |   |   |   |--- age_group <= 2.50
+|   |   |   |   |   |--- class: pmkvy
+|   |   |   |   |--- age_group >  2.50
+|   |   |   |   |   |--- class: no_clear_match
+|   |   |--- need=housing >  0.50
+|   |   |   |--- income_range <= 3.50
+|   |   |   |   |--- occupation=unemployed <= 0.50
+|   |   |   |   |   |--- class: no_clear_match
+|   |   |   |   |--- occupation=unemployed >  0.50
+|   |   |   |   |   |--- class: no_clear_match
+|   |   |   |--- income_range >  3.50
+|   |   |   |   |--- age_group <= 2.50
+|   |   |   |   |   |--- class: no_clear_match
+|   |   |   |   |--- age_group >  2.50
+|   |   |   |   |   |--- class: no_clear_match
+|   |--- need=education >  0.50
+|   |   |--- income_range <= 3.50
+|   |   |   |--- age_group <= 3.50
+|   |   |   |   |--- occupation=student <= 0.50
+|   |   |   |   |   |--- class: scholarships
+|   |   |   |   |--- occupation=student >  0.50
+|   |   |   |   |   |--- class: scholarships
+|   |   |   |--- age_group >  3.50
+|   |   |   |   |--- occupation=farming <= 0.50
+|   |   |   |   |   |--- class: scholarships
+|   |   |   |   |--- occupation=farming >  0.50
+|   |   |   |   |   |--- class: scholarships
+|   |   |--- income_range >  3.50
+|   |   |   |--- occupation=farming <= 0.50
+|   |   |   |   |--- occupation=unemployed <= 0.50
+|   |   |   |   |   |--- class: no_clear_match
+|   |   |   |   |--- occupation=unemployed >  0.50
+|   |   |   |   |   |--- class: pmkvy
+|   |   |   |--- occupation=farming >  0.50
+|   |   |   |   |--- class: pm_kisan
+|--- need=farming >  0.50
+|   |--- occupation=other <= 0.50
+|   |   |--- income_range <= 3.50
+|   |   |   |--- occupation=farming <= 0.50
+|   |   |   |   |--- setting=rural <= 0.50
+|   |   |   |   |   |--- class: pm_kisan
+|   |   |   |   |--- setting=rural >  0.50
+|   |   |   |   |   |--- class: pm_kisan
+|   |   |   |--- occupation=farming >  0.50
+|   |   |   |   |--- setting=urban <= 0.50
+|   |   |   |   |   |--- class: pm_kisan
+|   |   |   |   |--- setting=urban >  0.50
+|   |   |   |   |   |--- class: pm_kisan
+|   |   |--- income_range >  3.50
+|   |   |   |--- occupation=unemployed <= 0.50
+|   |   |   |   |--- occupation=daily_wage <= 0.50
+|   |   |   |   |   |--- class: pm_kisan
+|   |   |   |   |--- occupation=daily_wage >  0.50
+|   |   |   |   |   |--- class: pm_kisan
+|   |   |   |--- occupation=unemployed >  0.50
+|   |   |   |   |--- setting=rural <= 0.50
+|   |   |   |   |   |--- class: pm_kisan
+|   |   |   |   |--- setting=rural >  0.50
+|   |   |   |   |   |--- class: pm_kisan
+|   |--- occupation=other >  0.50
+|   |   |--- age_group <= 2.50
+|   |   |   |--- income_range <= 1.50
+|   |   |   |   |--- setting=rural <= 0.50
+|   |   |   |   |   |--- class: pm_kisan
+|   |   |   |   |--- setting=rural >  0.50
+|   |   |   |   |   |--- class: pm_kisan
+|   |   |   |--- income_range >  1.50
+|   |   |   |   |--- income_range <= 2.50
+|   |   |   |   |   |--- class: pm_kisan
+|   |   |   |   |--- income_range >  2.50
+|   |   |   |   |   |--- class: pm_kisan
+|   |   |--- age_group >  2.50
+|   |   |   |--- setting=rural <= 0.50
+|   |   |   |   |--- class: pm_kisan
+|   |   |   |--- setting=rural >  0.50
+|   |   |   |   |--- income_range <= 2.50
+|   |   |   |   |   |--- class: pm_kisan
+|   |   |   |   |--- income_range >  2.50
+|   |   |   |   |   |--- class: pm_kisan

@@ -1,0 +1,335 @@
+{
+  "app": {
+    "name": "Scheme Helper",
+    "tag": "Student project",
+    "disclaimer": "This is a student project. It gives suggestions, not decisions. The official portal or a local officer confirms eligibility.",
+    "notGovernment": "Not a government website.",
+    "skipToContent": "Skip to main content",
+    "opensInBrowser": "opens in your browser",
+    "lastVerified": "Last verified: {date}",
+    "notVerified": "Not yet verified",
+    "offlineReady": "Ready to use without internet."
+  },
+  "nav": {
+    "label": "More pages",
+    "language": "Language",
+    "home": "Home",
+    "how": "How it works",
+    "help": "Get help",
+    "about": "About",
+    "back": "Back",
+    "backToResults": "Back to my results",
+    "start": "Start"
+  },
+  "delete": {
+    "button": "Delete my answers",
+    "done": "Your answers, ticks and feedback are deleted. Nothing is saved on this device."
+  },
+  "welcome": {
+    "title": "Find schemes your family can check",
+    "intro": "Answer five short questions. We suggest government schemes to check, say why, and list the papers to carry.",
+    "language": "Choose your language",
+    "privacyTitle": "Your privacy",
+    "privacy": [
+      "We never ask for your name, phone number, address, Aadhaar or any ID number.",
+      "Your answers stay on this device. They are not sent to anyone.",
+      "You can delete everything at any time."
+    ],
+    "agree": "I agree, start",
+    "continue": "Continue",
+    "decline": "No, thanks",
+    "declined": "That is fine. We will not ask you anything. You can still read about the schemes on their official websites, or ask a volunteer or your local office."
+  },
+  "remember": {
+    "label": "Remember on this device",
+    "hint": "Leave this off if other people use this device. When it is off, your answers disappear when you close the page."
+  },
+  "questions": {
+    "progress": "Question {n} of {total}",
+    "optional": "You can skip this one.",
+    "skip": "Skip",
+    "chosen": "your answer now",
+    "hello": "Hello! There are no wrong answers.",
+    "youSaid": "You said:",
+    "age_group": "Which age group are you in?",
+    "occupation": "What work do you do?",
+    "income_range": "About how much does your whole family earn in a year?",
+    "need": "What do you need help with most?",
+    "setting": "Do you live in a village or in a town?"
+  },
+  "results": {
+    "title": "Your suggestions",
+    "suggested": "Suggested for you",
+    "suggestedHint": "Chosen by the AI and passed by the rule check. The best match comes first.",
+    "also": "Also worth checking",
+    "alsoHint": "These come from the scheme rules, not from the AI.",
+    "aiReason": "Suggested because {reasons}.",
+    "ruleReason": "The basic rules fit because {reasons}.",
+    "details": "See details of {scheme}",
+    "detailsShort": "See details",
+    "housing": "None of our four schemes helps with housing, so we will not force a match. Please ask your panchayat, municipal office or a volunteer about housing help.",
+    "ruleOnly": "The AI did not find a clear match, but the basic rules of the scheme below fit your answers. Please check it.",
+    "none": "We are sorry, none of our four schemes clearly fits your answers. This does not mean there is no help for you. A volunteer or your local office may know other schemes.",
+    "yourAnswers": "Your answers",
+    "change": "Change",
+    "next": "What next?",
+    "pathways": "Training and job pathways",
+    "help": "Get help from a volunteer",
+    "how": "See how the AI decided",
+    "feedback": "Tell us if this helped"
+  },
+  "scheme": {
+    "benefit": "What you get",
+    "who": "Who it is for",
+    "conditions": "Basic conditions",
+    "exclusions": "Who may not get it, and limits",
+    "words": "Difficult words",
+    "documents": "Papers to carry",
+    "documentsHint": "Tick what you already have.",
+    "documentsCount": "{done} of {total} ready",
+    "helplines": "Official helpline",
+    "stateNote": "If you live in {state}",
+    "official": "Open the official website",
+    "source": "Where we checked these facts",
+    "status": "Status"
+  },
+  "pathways": {
+    "title": "Training and job pathways",
+    "forNeed": "Options linked to your need: {need}.",
+    "forAll": "Answer the questions to see only the options for your need and age.",
+    "noDirect": "Training does not solve this need directly. These options may help someone in your family to earn more.",
+    "noJobs": "We do not show live job openings.",
+    "open": "Open {name}",
+    "call": "Free helpline",
+    "none": "We have no verified training option for this need and age. A volunteer or your local office can help."
+  },
+  "feedback": {
+    "title": "Did this help you?",
+    "up": "Yes, it helped",
+    "down": "No, not really",
+    "thanksUp": "Thank you! We are glad it helped.",
+    "thanksDown": "Thank you for telling us. A volunteer may be able to help you better.",
+    "private": "Your feedback stays on this device. Nobody else can see it, not even our team."
+  },
+  "help": {
+    "title": "Get help from a volunteer",
+    "intro": "You can show this page to a volunteer, a teacher or an officer. They can help you check a scheme and fill in the form.",
+    "where": "Where to ask",
+    "whereList": [
+      "A teacher or a volunteer you trust",
+      "Your panchayat, municipal or ward office",
+      "A Common Service Centre (CSC). They may charge a small fee, so ask first",
+      "For health cover: a hospital that is part of PM-JAY"
+    ],
+    "carry": "What to carry",
+    "carryResults": "For the schemes on your results page:",
+    "carryGeneral": "Answer the questions first to see the exact papers for your schemes. Most schemes ask for Aadhaar and bank account details.",
+    "ask": "What to ask",
+    "askList": [
+      "Is this scheme open now, and what is the last date?",
+      "Does my family meet all the conditions?",
+      "Which papers are missing, and where do I get them?",
+      "Is there any fee? Can I get a receipt or an application number?"
+    ],
+    "helplines": "Official helplines",
+    "helplinesHint": "We checked these numbers on official websites.",
+    "safe": "Stay safe",
+    "safeText": "Never share a one-time password (OTP), a PIN or a bank password with a caller."
+  },
+  "how": {
+    "title": "How it works",
+    "problem": "The problem",
+    "problemText": "Many families do not know which government schemes they can apply for. The rules are long, and the information is on many different websites.",
+    "path": "How the AI decided",
+    "pathText": "Our AI is a decision tree. It is like a flowchart: it asks one yes-or-no question at a time until it reaches an end point.",
+    "example": "You have not answered the questions yet, so this is an example: a farmer in a village with a low income who needs help with farming.",
+    "yours": "This is the real path for your own answers.",
+    "yes": "Yes",
+    "no": "No",
+    "end": "End point",
+    "endText": "The tree learned from made-up families. In training, {samples} of them reached this same end point. This is how they were labelled:",
+    "endNote": "This is not your chance of getting the scheme.",
+    "noMatch": "No clear match",
+    "rules": "Then the rule check",
+    "rulesText": "The rules are checked after the AI. A scheme that clearly does not fit is removed, even if the AI picked it.",
+    "pass": "Fits the rules",
+    "fail": "Does not fit",
+    "removed": "The rule check removed this AI suggestion",
+    "score": "The real test score",
+    "scoreText": "The tree gave the expected label for {score} of {tested} made-up families that it had never seen before.",
+    "scoreNoise": "We changed {noise} of the {profiles} labels to wrong ones on purpose, because real data has mistakes too. So a perfect score is not possible.",
+    "groups": "Is it fair to different groups?",
+    "groupsText": "Gender is never given to the AI. We use it only to check that the score is similar for everyone.",
+    "groupCount": "Families tested",
+    "groupNames": { "woman": "Women", "man": "Men", "other": "Other gender", "rural": "Village", "urban": "Town or city", "unspecified": "Place skipped" },
+    "limits": "The limits",
+    "limitsList": [
+      "The AI learned from made-up families, not real ones. The score shows it learned our rules well. It does not prove that the advice is right for every real family.",
+      "It knows only four schemes. There are many more.",
+      "It asks only five questions, so it cannot check every condition.",
+      "Scheme rules change. Always check the official website."
+    ]
+  },
+  "about": {
+    "title": "About this project",
+    "project": "An AI Approach to Poverty Reduction",
+    "projectText": "A Class XII Artificial Intelligence practical project.",
+    "school": "School",
+    "schoolName": "Maharishi Vidya Mandir, Avadi",
+    "class": "Class",
+    "className": "XII-A2",
+    "guide": "Guided by",
+    "team": "Team",
+    "independent": "Scheme Helper is made by students. It is not linked to the Government of India or to any scheme."
+  },
+  "home": {
+    "title": "Your family may be able to get help. Find out what to check.",
+    "lead": "Five easy questions. No name, no login, no fee. Scheme Helper suggests government schemes, says why, and lists the papers to carry.",
+    "previewLabel": "Example of a chat",
+    "previewQuestion": "What do you need help with most?",
+    "previewAnswer": "Farming",
+    "previewResult": "You could check PM-KISAN.",
+    "previewReason": "Suggested because you work in farming and you need help with farming.",
+    "problemTitle": "Poverty has fallen, but help must still reach each family",
+    "problemText": "The share of people living in poverty fell between 2015-16 and 2019-21. Still, a family can only use a scheme if it knows about it, understands the rules and has the right papers.",
+    "figureLabel": "of people in India were living in poverty in {years}",
+    "figureNote": "This counts health, education and living conditions together (multidimensional poverty).",
+    "figureSource": "Source: NITI Aayog, in a PIB release of 17 July 2023",
+    "stepsTitle": "How it works",
+    "steps": [
+      { "title": "Answer", "text": "Tap your answers to five short questions. You can skip the last one." },
+      { "title": "See why", "text": "A small AI on your device suggests schemes, and a rule check removes wrong ones." },
+      { "title": "Check", "text": "Collect the papers and confirm on the official website or with a local officer." }
+    ],
+    "schemesTitle": "The four schemes we cover",
+    "privacyTitle": "What we promise",
+    "privacy": [
+      "No name, phone number, address, Aadhaar or ID number",
+      "No login, no ads and no tracking",
+      "Your answers stay on your device",
+      "One button deletes everything"
+    ],
+    "installTitle": "Install it like an app",
+    "installWhy": "Once installed, it opens like an app and also works without internet.",
+    "installFor": "Your device looks like: {device}",
+    "installUnknown": "Choose your device to see the steps.",
+    "installChoose": "Choose a device",
+    "devices": { "windows": "Windows", "android": "Android", "ios": "iPhone or iPad" },
+    "installSteps": {
+      "windows": [
+        "Open this website in Microsoft Edge or Google Chrome.",
+        "Click the install icon at the right end of the address bar.",
+        "Click “Install”. You can then open Scheme Helper from the Start menu."
+      ],
+      "android": [
+        "Open this website in Google Chrome.",
+        "Tap the menu with three dots near the address bar.",
+        "Tap “Install and create shortcut”, then “Install”. Some phones say “Add to Home screen”."
+      ],
+      "ios": [
+        "Open this website in Safari.",
+        "Tap the “Share” button. If you do not see it, tap the “Page Menu” button first, then “Share”.",
+        "Scroll down and tap “Add to Home Screen”.",
+        "Keep “Open as Web App” on, then tap “Add”."
+      ]
+    }
+  },
+  "reasons": {
+    "age_group": {
+      "under_18": "you are under 18",
+      "18_35": "you are 18 to 35",
+      "36_59": "you are 36 to 59",
+      "60_69": "you are 60 to 69",
+      "70_plus": "you are 70 or above"
+    },
+    "occupation": {
+      "farming": "you work in farming",
+      "daily_wage": "you do daily-wage work",
+      "small_business": "you run a small business",
+      "student": "you are a student",
+      "unemployed": "you are unemployed",
+      "other": "you do other work"
+    },
+    "income_range": {
+      "up_to_1_2_lakh": "your family earns up to ₹1.2 lakh a year",
+      "1_2_to_2_5_lakh": "your family earns ₹1.2 lakh to ₹2.5 lakh a year",
+      "2_5_to_4_5_lakh": "your family earns ₹2.5 lakh to ₹4.5 lakh a year",
+      "4_5_to_8_lakh": "your family earns ₹4.5 lakh to ₹8 lakh a year",
+      "above_8_lakh": "your family earns above ₹8 lakh a year"
+    },
+    "need": {
+      "farming": "you need help with farming",
+      "health": "you need help with health",
+      "education": "you need help with education",
+      "employment": "you need help with finding work",
+      "housing": "you need help with housing"
+    },
+    "setting": {
+      "rural": "you live in a village",
+      "urban": "you live in a town or city",
+      "unspecified": "you skipped the village or town question"
+    }
+  },
+  "treeQuestions": {
+    "age_group": {
+      "under_18": "Are you under 18?",
+      "18_35": "Are you 35 or younger?",
+      "36_59": "Are you 59 or younger?",
+      "60_69": "Are you 69 or younger?"
+    },
+    "income_range": {
+      "up_to_1_2_lakh": "Does your family earn ₹1.2 lakh a year or less?",
+      "1_2_to_2_5_lakh": "Does your family earn ₹2.5 lakh a year or less?",
+      "2_5_to_4_5_lakh": "Does your family earn ₹4.5 lakh a year or less?",
+      "4_5_to_8_lakh": "Does your family earn ₹8 lakh a year or less?"
+    },
+    "occupation": {
+      "farming": "Is your work farming?",
+      "daily_wage": "Is your work daily-wage work?",
+      "small_business": "Do you run a small business?",
+      "student": "Are you a student?",
+      "unemployed": "Are you unemployed?",
+      "other": "Did you choose “Other” as your work?"
+    },
+    "need": {
+      "farming": "Is farming your main need?",
+      "health": "Is health your main need?",
+      "education": "Is education your main need?",
+      "employment": "Is employment your main need?",
+      "housing": "Is housing your main need?"
+    },
+    "setting": {
+      "rural": "Do you live in a village?",
+      "urban": "Do you live in a town or city?",
+      "unspecified": "Did you skip the village or town question?"
+    }
+  },
+  "words": {
+    "pm_kisan": [
+      { "word": "e-KYC", "meaning": "An electronic identity check using Aadhaar, usually with a one-time password or a fingerprint." },
+      { "word": "Land record", "meaning": "The government paper that shows who owns the land. In Tamil Nadu it is called a patta." },
+      { "word": "Farmer ID", "meaning": "A digital number for a farmer, linked to the land record." },
+      { "word": "IFSC", "meaning": "The 11-character code of your bank branch. It is printed in your passbook." },
+      { "word": "Tenant farmer", "meaning": "Someone who farms land that belongs to another person." },
+      { "word": "Class IV, Group D and multi-tasking staff", "meaning": "Support staff in government offices, such as office helpers." }
+    ],
+    "pm_jay": [
+      { "word": "e-KYC", "meaning": "An electronic identity check using Aadhaar, usually with a one-time password or a fingerprint." },
+      { "word": "ASHA worker", "meaning": "A trained health volunteer in the village or town." },
+      { "word": "Anganwadi", "meaning": "A government centre that cares for young children and mothers." },
+      { "word": "CGHS", "meaning": "The health scheme for central government employees and pensioners." },
+      { "word": "Income certificate", "meaning": "A government paper that states your family's yearly income." }
+    ],
+    "scholarships": [
+      { "word": "Post-matric", "meaning": "Studies after Class 10." },
+      { "word": "OBC, EBC and DNT", "meaning": "Other Backward Classes, Economically Backward Classes and De-notified Tribes. These are groups named by the government." },
+      { "word": "Merit scholarship", "meaning": "A scholarship given for good marks or a good test result." },
+      { "word": "Welfare scholarship", "meaning": "A scholarship for students from certain groups or low-income families." },
+      { "word": "Income certificate", "meaning": "A government paper that states your family's yearly income." }
+    ],
+    "pmkvy": [
+      { "word": "Recognition of Prior Learning", "meaning": "A test and a certificate for a skill you already learned at work or at home." },
+      { "word": "Entry rule", "meaning": "What you need before you can join a course, such as passing Class 8." }
+    ]
+  }
+}

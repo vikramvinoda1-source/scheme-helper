@@ -1,0 +1,66 @@
+{
+  "about": "Training and job options for the 'Training and job pathways' screen. No live job listings. Every fact is traced in docs/SCHEME_SOURCES.md.",
+  "lastVerified": "2026-12-26",
+  "sources": {
+    "skill_india_2025": { "title": "PIB, 7 February 2025: Skill India Programme", "url": "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2100845" },
+    "ncs_site": { "title": "National Career Service portal", "url": "https://www.ncs.gov.in/" },
+    "ncs_2025": { "title": "PIB, 4 December 2025: National Career Service", "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2198745" },
+    "kvk_2026": { "title": "PIB, 5 June 2026: farmer training and Krishi Vigyan Kendras", "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2269182" },
+    "swayam_2026": { "title": "PIB, 12 August 2026: SWAYAM free courses", "url": "https://www.pib.gov.in/FactsheetDetails.aspx?id=150840" },
+    "swayam_fee_2026": { "title": "PIB, 10 March 2026: SWAYAM certificate and exam fee", "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2237471" }
+  },
+  "pathways": [
+    {
+      "id": "pmkvy",
+      "scheme": "pmkvy",
+      "needs": ["employment", "education", "health", "housing"],
+      "ages": ["under_18", "18_35", "36_59"]
+    },
+    {
+      "id": "apprenticeship",
+      "name": "Apprenticeship (PM-NAPS)",
+      "text": "Learn a job at a real workplace and earn a monthly stipend while you learn. For ages 14 to 35.",
+      "link": "https://www.apprenticeshipindia.gov.in/",
+      "needs": ["employment", "education", "health", "housing"],
+      "ages": ["under_18", "18_35"],
+      "sources": ["skill_india_2025"]
+    },
+    {
+      "id": "jss",
+      "name": "Jan Shikshan Sansthan (JSS)",
+      "text": "Low-cost job training close to home, with flexible timings. Mainly for women, rural youth and low-income families. For ages 15 to 45.",
+      "link": "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2100845",
+      "needs": ["employment", "farming", "health", "housing"],
+      "ages": ["under_18", "18_35", "36_59"],
+      "sources": ["skill_india_2025"]
+    },
+    {
+      "id": "ncs",
+      "name": "National Career Service (NCS)",
+      "text": "A free government service for job search, career advice and job fairs. NCS never charges a fee, so do not pay anyone who asks for one.",
+      "link": "https://www.ncs.gov.in/",
+      "helpline": "1514",
+      "needs": ["employment", "health", "housing"],
+      "ages": ["18_35", "36_59", "60_69", "70_plus"],
+      "sources": ["ncs_site", "ncs_2025"]
+    },
+    {
+      "id": "kvk",
+      "name": "Krishi Vigyan Kendra (KVK)",
+      "text": "Farm science centres that train farmers in better farming methods. Ask your agriculture office where the nearest one is.",
+      "link": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2269182",
+      "needs": ["farming"],
+      "ages": ["under_18", "18_35", "36_59", "60_69", "70_plus"],
+      "sources": ["kvk_2026"]
+    },
+    {
+      "id": "swayam",
+      "name": "SWAYAM online courses",
+      "text": "Free online courses from Class 9 to post-graduation. The course is free, but the certificate exam has a fee.",
+      "link": "https://swayam.gov.in/",
+      "needs": ["education"],
+      "ages": ["under_18", "18_35", "36_59", "60_69", "70_plus"],
+      "sources": ["swayam_2026", "swayam_fee_2026"]
+    }
+  ]
+}

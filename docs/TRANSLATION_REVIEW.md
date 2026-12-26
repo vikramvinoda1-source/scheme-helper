@@ -1,0 +1,987 @@
+# Translation review
+
+**Status: needs human check.** Claude, an AI, wrote all Tamil and Hindi texts. No person has read them yet.
+759 rows are still waiting.
+
+## How to check
+
+1. Ask someone who reads Tamil well to read the Tamil part, and someone who reads Hindi well to read the Hindi part. A teacher or a grandparent is ideal.
+2. For each row, ask: Is the meaning the same as the English? Would a person with little schooling understand it? Are all numbers the same?
+3. If it is fine, change "needs human check" to "OK" and add your initials, for example "OK, RK".
+4. If it is not fine, write the better words in the Status column. Then change them in `src/i18n/ta.json` or `src/i18n/hi.json` and run `npm.cmd run review`.
+
+Check "Scheme facts" first. A small mistake there could send a family the wrong way.
+
+Words in curly brackets, such as `{date}` or `{scheme}`, are filled in by the app. Keep them exactly as they are.
+
+## Please look at these first
+
+- **Income words.** Tamil "ஆண்டு வருமானம்" and Hindi "साल भर की कमाई" must mean the income of the whole family in one year.
+- **PM-KISAN land rule.** It must be clear that the land record has to be in the person's own name, and that tenant farmers do not qualify.
+- **PM-JAY.** It must be clear that low income alone is not enough below age 70.
+- **Group names.** OBC, EBC and DNT are written as "சீர்மரபினர்" and "विमुक्त जनजातियाँ" (for DNT). Please check that these are the respectful official words.
+- **Names we wrote by sound:** Jan Shikshan Sansthan and Krishi Vigyan Kendra in Tamil, and Avadi in Hindi (आवडी).
+- **Install steps.** The button names are in English. A phone set to Tamil or Hindi may show them in that language.
+
+## Tamil
+
+### Tamil: On every screen
+
+| English | Tamil | Status |
+|---|---|---|
+| Student project | மாணவர் செயல்திட்டம் | needs human check |
+| This is a student project. It gives suggestions, not decisions. The official portal or a local officer confirms eligibility. | இது ஒரு மாணவர் செயல்திட்டம். இது பரிந்துரைகளை மட்டுமே தருகிறது, முடிவுகளை அல்ல. அதிகாரப்பூர்வ இணையதளம் அல்லது உள்ளூர் அதிகாரிதான் தகுதியை உறுதி செய்ய முடியும். | needs human check |
+| Not a government website. | இது அரசு இணையதளம் அல்ல. | needs human check |
+| Skip to main content | முக்கியப் பகுதிக்குச் செல் | needs human check |
+| opens in your browser | உலாவியில் திறக்கும் | needs human check |
+| Last verified: {date} | கடைசியாகச் சரிபார்த்த நாள்: {date} | needs human check |
+| Not yet verified | இன்னும் சரிபார்க்கப்படவில்லை | needs human check |
+| Ready to use without internet. | இணையம் இல்லாமலும் பயன்படுத்தத் தயார். | needs human check |
+
+### Tamil: Links and menus
+
+| English | Tamil | Status |
+|---|---|---|
+| More pages | மேலும் பக்கங்கள் | needs human check |
+| Language | மொழி | needs human check |
+| Home | முகப்பு | needs human check |
+| How it works | இது எப்படி வேலை செய்கிறது | needs human check |
+| Get help | உதவி பெற | needs human check |
+| About | எங்களைப் பற்றி | needs human check |
+| Back | பின்செல் | needs human check |
+| Back to my results | என் பரிந்துரைகளுக்குத் திரும்பு | needs human check |
+| Start | தொடங்கு | needs human check |
+
+### Tamil: Delete button
+
+| English | Tamil | Status |
+|---|---|---|
+| Delete my answers | பதில்களை அழி | needs human check |
+| Your answers, ticks and feedback are deleted. Nothing is saved on this device. | உங்கள் பதில்கள், டிக் குறிகள், கருத்து எல்லாம் அழிக்கப்பட்டன. இந்தச் சாதனத்தில் எதுவும் சேமிக்கப்படவில்லை. | needs human check |
+
+### Tamil: Welcome screen
+
+| English | Tamil | Status |
+|---|---|---|
+| Find schemes your family can check | உங்கள் குடும்பத்திற்கு ஏற்ற திட்டங்களைத் தேடுங்கள் | needs human check |
+| Answer five short questions. We suggest government schemes to check, say why, and list the papers to carry. | ஐந்து சிறிய கேள்விகளுக்குப் பதில் சொல்லுங்கள். நீங்கள் சரிபார்க்க வேண்டிய அரசுத் திட்டங்களை நாங்கள் பரிந்துரைப்போம். காரணத்தையும், எடுத்துச் செல்ல வேண்டிய ஆவணங்களையும் சொல்வோம். | needs human check |
+| Choose your language | உங்கள் மொழியைத் தேர்ந்தெடுங்கள் | needs human check |
+| Your privacy | உங்கள் தனியுரிமை | needs human check |
+| We never ask for your name, phone number, address, Aadhaar or any ID number. | உங்கள் பெயர், தொலைபேசி எண், முகவரி, ஆதார் அல்லது வேறு எந்த அடையாள எண்ணையும் நாங்கள் கேட்க மாட்டோம். | needs human check |
+| Your answers stay on this device. They are not sent to anyone. | உங்கள் பதில்கள் இந்தச் சாதனத்திலேயே இருக்கும். யாருக்கும் அனுப்பப்படாது. | needs human check |
+| You can delete everything at any time. | எப்போது வேண்டுமானாலும் எல்லாவற்றையும் அழிக்கலாம். | needs human check |
+| I agree, start | சம்மதம், தொடங்கு | needs human check |
+| Continue | தொடர்க | needs human check |
+| No, thanks | வேண்டாம், நன்றி | needs human check |
+| That is fine. We will not ask you anything. You can still read about the schemes on their official websites, or ask a volunteer or your local office. | பரவாயில்லை. நாங்கள் உங்களிடம் எதுவும் கேட்க மாட்டோம். திட்டங்களைப் பற்றி அவற்றின் அதிகாரப்பூர்வ இணையதளங்களில் படிக்கலாம். அல்லது ஒரு தன்னார்வலரிடமோ உள்ளூர் அலுவலகத்திலோ கேட்கலாம். | needs human check |
+
+### Tamil: Remember switch
+
+| English | Tamil | Status |
+|---|---|---|
+| Remember on this device | இந்தச் சாதனத்தில் நினைவில் வை | needs human check |
+| Leave this off if other people use this device. When it is off, your answers disappear when you close the page. | இந்தச் சாதனத்தை வேறு யாராவது பயன்படுத்தினால், இதை டிக் செய்ய வேண்டாம். டிக் செய்யாவிட்டால், பக்கத்தை மூடியதும் உங்கள் பதில்கள் மறைந்துவிடும். | needs human check |
+
+### Tamil: Questions
+
+| English | Tamil | Status |
+|---|---|---|
+| Question {n} of {total} | கேள்வி {n} / {total} | needs human check |
+| You can skip this one. | இந்தக் கேள்வியை நீங்கள் தவிர்க்கலாம். | needs human check |
+| Skip | தவிர் | needs human check |
+| your answer now | இப்போதைய உங்கள் பதில் | needs human check |
+| Hello! There are no wrong answers. | வணக்கம்! இங்கே தவறான பதில் என்று எதுவும் இல்லை. | needs human check |
+| You said: | நீங்கள் சொன்னது: | needs human check |
+| Which age group are you in? | உங்கள் வயது என்ன? | needs human check |
+| What work do you do? | நீங்கள் என்ன வேலை செய்கிறீர்கள்? | needs human check |
+| About how much does your whole family earn in a year? | உங்கள் முழுக் குடும்பத்தின் ஆண்டு வருமானம் சுமார் எவ்வளவு? | needs human check |
+| What do you need help with most? | உங்களுக்கு எதில் அதிகம் உதவி தேவை? | needs human check |
+| Do you live in a village or in a town? | நீங்கள் கிராமத்தில் வசிக்கிறீர்களா, நகரத்தில் வசிக்கிறீர்களா? | needs human check |
+
+### Tamil: Results
+
+| English | Tamil | Status |
+|---|---|---|
+| Your suggestions | உங்களுக்கான பரிந்துரைகள் | needs human check |
+| Suggested for you | AI பரிந்துரைகள் | needs human check |
+| Chosen by the AI and passed by the rule check. The best match comes first. | இவற்றை AI தேர்ந்தெடுத்தது. விதிச் சரிபார்ப்பிலும் இவை பொருந்தின. மிகவும் பொருத்தமானது முதலில் உள்ளது. | needs human check |
+| Also worth checking | இவற்றையும் சரிபார்க்கலாம் | needs human check |
+| These come from the scheme rules, not from the AI. | இவை திட்ட விதிகளின்படி வந்தவை. AI தேர்ந்தெடுத்தவை அல்ல. | needs human check |
+| Suggested because {reasons}. | பரிந்துரைக்கக் காரணம்: {reasons}. | needs human check |
+| The basic rules fit because {reasons}. | அடிப்படை விதிகள் பொருந்தக் காரணம்: {reasons}. | needs human check |
+| See details of {scheme} | {scheme} விவரங்களைப் பார் | needs human check |
+| See details | விவரங்களைப் பார் | needs human check |
+| None of our four schemes helps with housing, so we will not force a match. Please ask your panchayat, municipal office or a volunteer about housing help. | எங்களிடம் உள்ள நான்கு திட்டங்களில் எதுவும் வீட்டு வசதிக்கு உதவாது. எனவே பொருந்தாத ஒன்றை நாங்கள் காட்ட மாட்டோம். வீட்டு வசதி உதவி பற்றி உங்கள் ஊராட்சி, நகராட்சி அலுவலகம் அல்லது ஒரு தன்னார்வலரிடம் கேளுங்கள். | needs human check |
+| The AI did not find a clear match, but the basic rules of the scheme below fit your answers. Please check it. | AI-க்குத் தெளிவான பொருத்தம் கிடைக்கவில்லை. ஆனால் கீழே உள்ள திட்டத்தின் அடிப்படை விதிகள் உங்கள் பதில்களுக்குப் பொருந்துகின்றன. அதைச் சரிபாருங்கள். | needs human check |
+| We are sorry, none of our four schemes clearly fits your answers. This does not mean there is no help for you. A volunteer or your local office may know other schemes. | மன்னிக்கவும், எங்களிடம் உள்ள நான்கு திட்டங்களில் எதுவும் உங்கள் பதில்களுக்குத் தெளிவாகப் பொருந்தவில்லை. உங்களுக்கு உதவியே இல்லை என்று இதற்கு அர்த்தம் அல்ல. ஒரு தன்னார்வலருக்கோ உள்ளூர் அலுவலகத்திற்கோ வேறு திட்டங்கள் தெரிந்திருக்கலாம். | needs human check |
+| Your answers | உங்கள் பதில்கள் | needs human check |
+| Change | மாற்று | needs human check |
+| What next? | அடுத்து என்ன? | needs human check |
+| Training and job pathways | பயிற்சி மற்றும் வேலை வழிகள் | needs human check |
+| Get help from a volunteer | தன்னார்வலரிடம் உதவி பெற | needs human check |
+| See how the AI decided | AI எப்படி முடிவு செய்தது என்று பார் | needs human check |
+| Tell us if this helped | இது உதவியதா என்று சொல்லுங்கள் | needs human check |
+
+### Tamil: Scheme details: headings
+
+| English | Tamil | Status |
+|---|---|---|
+| What you get | உங்களுக்கு என்ன கிடைக்கும் | needs human check |
+| Who it is for | யாருக்கானது | needs human check |
+| Basic conditions | அடிப்படை நிபந்தனைகள் | needs human check |
+| Who may not get it, and limits | யாருக்குக் கிடைக்காமல் போகலாம், மற்றும் வரம்புகள் | needs human check |
+| Difficult words | கடினமான சொற்கள் | needs human check |
+| Papers to carry | எடுத்துச் செல்ல வேண்டிய ஆவணங்கள் | needs human check |
+| Tick what you already have. | உங்களிடம் ஏற்கெனவே உள்ளவற்றை டிக் செய்யுங்கள். | needs human check |
+| {done} of {total} ready | {total} ஆவணங்களில் {done} தயார் | needs human check |
+| Official helpline | அதிகாரப்பூர்வ உதவி எண் | needs human check |
+| If you live in {state} | நீங்கள் வசிக்கும் மாநிலம் {state} என்றால் | needs human check |
+| Open the official website | அதிகாரப்பூர்வ இணையதளத்தைத் திற | needs human check |
+| Where we checked these facts | இந்தத் தகவல்களை நாங்கள் சரிபார்த்த இடம் | needs human check |
+| Status | தற்போதைய நிலை | needs human check |
+
+### Tamil: Training and jobs: headings
+
+| English | Tamil | Status |
+|---|---|---|
+| Options linked to your need: {need}. | உங்கள் தேவைக்கு ஏற்ற வழிகள்: {need}. | needs human check |
+| Answer the questions to see only the options for your need and age. | உங்கள் தேவைக்கும் வயதுக்கும் ஏற்ற வழிகளை மட்டும் பார்க்க, முதலில் கேள்விகளுக்குப் பதில் சொல்லுங்கள். | needs human check |
+| Training does not solve this need directly. These options may help someone in your family to earn more. | பயிற்சி இந்தத் தேவையை நேரடியாகத் தீர்க்காது. ஆனால் உங்கள் குடும்பத்தில் ஒருவர் அதிகம் சம்பாதிக்க இந்த வழிகள் உதவலாம். | needs human check |
+| We do not show live job openings. | தற்போதைய வேலைவாய்ப்புப் பட்டியலை நாங்கள் காட்டுவதில்லை. | needs human check |
+| Open {name} | {name} பக்கத்தைத் திற | needs human check |
+| Free helpline | இலவச உதவி எண் | needs human check |
+| We have no verified training option for this need and age. A volunteer or your local office can help. | இந்தத் தேவைக்கும் வயதுக்கும் ஏற்ற, சரிபார்க்கப்பட்ட பயிற்சி எதுவும் எங்களிடம் இல்லை. ஒரு தன்னார்வலர் அல்லது உள்ளூர் அலுவலகம் உதவலாம். | needs human check |
+
+### Tamil: Feedback
+
+| English | Tamil | Status |
+|---|---|---|
+| Did this help you? | இது உங்களுக்கு உதவியதா? | needs human check |
+| Yes, it helped | ஆம், உதவியது | needs human check |
+| No, not really | இல்லை, அதிகம் உதவவில்லை | needs human check |
+| Thank you! We are glad it helped. | நன்றி! உதவியதில் மகிழ்ச்சி. | needs human check |
+| Thank you for telling us. A volunteer may be able to help you better. | சொன்னதற்கு நன்றி. ஒரு தன்னார்வலர் உங்களுக்கு இன்னும் நன்றாக உதவலாம். | needs human check |
+| Your feedback stays on this device. Nobody else can see it, not even our team. | உங்கள் கருத்து இந்தச் சாதனத்திலேயே இருக்கும். வேறு யாரும், எங்கள் குழுவும் கூட, அதைப் பார்க்க முடியாது. | needs human check |
+
+### Tamil: Help from a volunteer
+
+| English | Tamil | Status |
+|---|---|---|
+| You can show this page to a volunteer, a teacher or an officer. They can help you check a scheme and fill in the form. | இந்தப் பக்கத்தை ஒரு தன்னார்வலர், ஆசிரியர் அல்லது அதிகாரியிடம் காட்டலாம். திட்டத்தைச் சரிபார்க்கவும் படிவத்தை நிரப்பவும் அவர்கள் உதவலாம். | needs human check |
+| Where to ask | எங்கே கேட்கலாம் | needs human check |
+| A teacher or a volunteer you trust | நீங்கள் நம்பும் ஆசிரியர் அல்லது தன்னார்வலர் | needs human check |
+| Your panchayat, municipal or ward office | உங்கள் ஊராட்சி, நகராட்சி அல்லது வார்டு அலுவலகம் | needs human check |
+| A Common Service Centre (CSC). They may charge a small fee, so ask first | பொதுச் சேவை மையம் (CSC). அங்கே சிறிய கட்டணம் கேட்கலாம், எனவே முதலில் கேளுங்கள் | needs human check |
+| For health cover: a hospital that is part of PM-JAY | மருத்துவக் காப்பீட்டுக்கு: PM-JAY திட்டத்தில் உள்ள ஒரு மருத்துவமனை | needs human check |
+| What to carry | எவற்றை எடுத்துச் செல்ல வேண்டும் | needs human check |
+| For the schemes on your results page: | உங்கள் பரிந்துரைப் பக்கத்தில் உள்ள திட்டங்களுக்கு: | needs human check |
+| Answer the questions first to see the exact papers for your schemes. Most schemes ask for Aadhaar and bank account details. | உங்கள் திட்டங்களுக்குத் தேவையான சரியான ஆவணங்களைப் பார்க்க, முதலில் கேள்விகளுக்குப் பதில் சொல்லுங்கள். பெரும்பாலான திட்டங்களுக்கு ஆதாரும் வங்கிக் கணக்கு விவரங்களும் தேவை. | needs human check |
+| What to ask | என்ன கேட்க வேண்டும் | needs human check |
+| Is this scheme open now, and what is the last date? | இந்தத் திட்டம் இப்போது நடைமுறையில் உள்ளதா? கடைசி தேதி என்ன? | needs human check |
+| Does my family meet all the conditions? | எங்கள் குடும்பம் எல்லா நிபந்தனைகளையும் பூர்த்தி செய்கிறதா? | needs human check |
+| Which papers are missing, and where do I get them? | எந்த ஆவணங்கள் இல்லை? அவற்றை எங்கே பெறலாம்? | needs human check |
+| Is there any fee? Can I get a receipt or an application number? | கட்டணம் ஏதாவது உண்டா? ரசீது அல்லது விண்ணப்ப எண் கிடைக்குமா? | needs human check |
+| Official helplines | அதிகாரப்பூர்வ உதவி எண்கள் | needs human check |
+| We checked these numbers on official websites. | இந்த எண்களை அதிகாரப்பூர்வ இணையதளங்களில் சரிபார்த்தோம். | needs human check |
+| Stay safe | பாதுகாப்பாக இருங்கள் | needs human check |
+| Never share a one-time password (OTP), a PIN or a bank password with a caller. | ஒருமுறைக் கடவுச்சொல் (OTP), PIN அல்லது வங்கிக் கடவுச்சொல்லை, அழைப்பவர் யாரிடமும் சொல்லாதீர்கள். | needs human check |
+
+### Tamil: How it works
+
+| English | Tamil | Status |
+|---|---|---|
+| The problem | பிரச்சினை | needs human check |
+| Many families do not know which government schemes they can apply for. The rules are long, and the information is on many different websites. | எந்த அரசுத் திட்டங்களுக்கு விண்ணப்பிக்கலாம் என்று பல குடும்பங்களுக்குத் தெரிவதில்லை. விதிகள் நீளமானவை. தகவல்கள் பல இணையதளங்களில் சிதறிக் கிடக்கின்றன. | needs human check |
+| How the AI decided | AI எப்படி முடிவு செய்தது | needs human check |
+| Our AI is a decision tree. It is like a flowchart: it asks one yes-or-no question at a time until it reaches an end point. | எங்கள் AI ஒரு முடிவு மரம் (decision tree). அது ஒரு பாய்வுப் படம் போன்றது. முடிவுப் புள்ளியை அடையும் வரை, ஒவ்வொன்றாக ஆம் அல்லது இல்லை என்ற கேள்விகளைக் கேட்கும். | needs human check |
+| You have not answered the questions yet, so this is an example: a farmer in a village with a low income who needs help with farming. | நீங்கள் இன்னும் கேள்விகளுக்குப் பதில் சொல்லவில்லை. எனவே இது ஒரு எடுத்துக்காட்டு: கிராமத்தில் வசிக்கும், குறைந்த வருமானம் உள்ள, விவசாயத்தில் உதவி தேவைப்படும் ஒரு விவசாயி. | needs human check |
+| This is the real path for your own answers. | இது உங்கள் பதில்களுக்கான உண்மையான பாதை. | needs human check |
+| Yes | ஆம் | needs human check |
+| No | இல்லை | needs human check |
+| End point | முடிவுப் புள்ளி | needs human check |
+| The tree learned from made-up families. In training, {samples} of them reached this same end point. This is how they were labelled: | இந்த மரம் கற்பனைக் குடும்பங்களை வைத்துக் கற்றது. பயிற்சியின்போது அவற்றில் {samples} குடும்பங்கள் இதே முடிவுப் புள்ளியை அடைந்தன. அவற்றுக்கு வைக்கப்பட்ட பெயர்கள்: | needs human check |
+| This is not your chance of getting the scheme. | திட்டம் உங்களுக்குக் கிடைக்கும் வாய்ப்பு எவ்வளவு என்பதை இந்த எண்கள் காட்டவில்லை. | needs human check |
+| No clear match | தெளிவான பொருத்தம் இல்லை | needs human check |
+| Then the rule check | பிறகு விதிச் சரிபார்ப்பு | needs human check |
+| The rules are checked after the AI. A scheme that clearly does not fit is removed, even if the AI picked it. | AI-க்குப் பிறகு விதிகள் சரிபார்க்கப்படுகின்றன. தெளிவாகப் பொருந்தாத திட்டத்தை AI தேர்ந்தெடுத்திருந்தாலும், அது நீக்கப்படும். | needs human check |
+| Fits the rules | விதிகளுக்குப் பொருந்துகிறது | needs human check |
+| Does not fit | பொருந்தவில்லை | needs human check |
+| The rule check removed this AI suggestion | AI பரிந்துரைத்த இதை விதிச் சரிபார்ப்பு நீக்கியது | needs human check |
+| The real test score | உண்மையான சோதனை மதிப்பெண் | needs human check |
+| The tree gave the expected label for {score} of {tested} made-up families that it had never seen before. | மரம் இதுவரை பார்க்காத {tested} கற்பனைக் குடும்பங்களில் {score} குடும்பங்களுக்கு எதிர்பார்த்த பதிலைக் கொடுத்தது. | needs human check |
+| We changed {noise} of the {profiles} labels to wrong ones on purpose, because real data has mistakes too. So a perfect score is not possible. | {profiles} பதில்களில் {noise} பதில்களை நாங்கள் வேண்டுமென்றே தவறாக மாற்றினோம். ஏனெனில் உண்மையான தரவிலும் தவறுகள் இருக்கும். எனவே முழு மதிப்பெண் பெற முடியாது. | needs human check |
+| Is it fair to different groups? | எல்லாப் பிரிவினருக்கும் சமமாக வேலை செய்கிறதா? | needs human check |
+| Gender is never given to the AI. We use it only to check that the score is similar for everyone. | பாலினத்தை AI-க்கு ஒருபோதும் கொடுப்பதில்லை. மதிப்பெண் எல்லோருக்கும் ஏறக்குறைய ஒரே மாதிரி உள்ளதா என்று பார்க்க மட்டுமே அதைப் பயன்படுத்துகிறோம். | needs human check |
+| Families tested | சோதித்த குடும்பங்கள் | needs human check |
+| Women | பெண்கள் | needs human check |
+| Men | ஆண்கள் | needs human check |
+| Other gender | பிற பாலினம் | needs human check |
+| Village | கிராமம் | needs human check |
+| Town or city | நகரம் | needs human check |
+| Place skipped | இடம் தவிர்க்கப்பட்டது | needs human check |
+| The limits | வரம்புகள் | needs human check |
+| The AI learned from made-up families, not real ones. The score shows it learned our rules well. It does not prove that the advice is right for every real family. | AI கற்பனைக் குடும்பங்களை வைத்துக் கற்றது, உண்மையான குடும்பங்களை வைத்து அல்ல. அது எங்கள் விதிகளை நன்றாகக் கற்றது என்பதை மதிப்பெண் காட்டுகிறது. ஒவ்வொரு உண்மையான குடும்பத்திற்கும் இந்த ஆலோசனை சரி என்று அது நிரூபிக்காது. | needs human check |
+| It knows only four schemes. There are many more. | இதற்கு நான்கு திட்டங்கள் மட்டுமே தெரியும். இன்னும் பல திட்டங்கள் உள்ளன. | needs human check |
+| It asks only five questions, so it cannot check every condition. | இது ஐந்து கேள்விகள் மட்டுமே கேட்கிறது. எனவே எல்லா நிபந்தனைகளையும் சரிபார்க்க முடியாது. | needs human check |
+| Scheme rules change. Always check the official website. | திட்ட விதிகள் மாறும். எப்போதும் அதிகாரப்பூர்வ இணையதளத்தைப் பாருங்கள். | needs human check |
+
+### Tamil: About
+
+| English | Tamil | Status |
+|---|---|---|
+| About this project | இந்தச் செயல்திட்டம் பற்றி | needs human check |
+| An AI Approach to Poverty Reduction | வறுமையைக் குறைக்க ஒரு AI அணுகுமுறை | needs human check |
+| A Class XII Artificial Intelligence practical project. | XII-ஆம் வகுப்புச் செயற்கை நுண்ணறிவுப் பாடத்தின் செய்முறைத் திட்டம். | needs human check |
+| School | பள்ளி | needs human check |
+| Maharishi Vidya Mandir, Avadi | மகரிஷி வித்யா மந்திர், ஆவடி | needs human check |
+| Class | வகுப்பு | needs human check |
+| Guided by | வழிகாட்டி | needs human check |
+| Team | குழு | needs human check |
+| Scheme Helper is made by students. It is not linked to the Government of India or to any scheme. | Scheme Helper மாணவர்களால் உருவாக்கப்பட்டது. இதற்கு இந்திய அரசுடனோ எந்தத் திட்டத்துடனோ தொடர்பு இல்லை. | needs human check |
+
+### Tamil: Home page
+
+| English | Tamil | Status |
+|---|---|---|
+| Your family may be able to get help. Find out what to check. | உங்கள் குடும்பத்திற்கு உதவி கிடைக்கலாம். எதைச் சரிபார்க்கலாம் என்று பாருங்கள். | needs human check |
+| Five easy questions. No name, no login, no fee. Scheme Helper suggests government schemes, says why, and lists the papers to carry. | ஐந்து எளிய கேள்விகள். பெயர் வேண்டாம், உள்நுழைவு வேண்டாம், கட்டணம் இல்லை. Scheme Helper அரசுத் திட்டங்களைப் பரிந்துரைக்கும், காரணம் சொல்லும், தேவையான ஆவணங்களைப் பட்டியலிடும். | needs human check |
+| Example of a chat | உரையாடலின் எடுத்துக்காட்டு | needs human check |
+| Farming | விவசாயம் | needs human check |
+| You could check PM-KISAN. | நீங்கள் PM-KISAN திட்டத்தைச் சரிபார்க்கலாம். | needs human check |
+| Suggested because you work in farming and you need help with farming. | பரிந்துரைக்கக் காரணம்: உங்கள் வேலை விவசாயம் மற்றும் உங்களுக்கு விவசாயத்தில் உதவி தேவை. | needs human check |
+| Poverty has fallen, but help must still reach each family | வறுமை குறைந்துள்ளது, ஆனால் உதவி இன்னும் ஒவ்வொரு குடும்பத்தையும் சென்றடைய வேண்டும் | needs human check |
+| The share of people living in poverty fell between 2015-16 and 2019-21. Still, a family can only use a scheme if it knows about it, understands the rules and has the right papers. | 2015-16 முதல் 2019-21 வரை, வறுமையில் வாழும் மக்களின் விகிதம் குறைந்தது. ஆனாலும், ஒரு திட்டத்தைப் பற்றித் தெரிந்து, விதிகளைப் புரிந்து, சரியான ஆவணங்கள் இருந்தால்தான் ஒரு குடும்பம் அதைப் பயன்படுத்த முடியும். | needs human check |
+| of people in India were living in poverty in {years} | இந்திய மக்கள் {years} காலத்தில் வறுமையில் வாழ்ந்தனர் | needs human check |
+| This counts health, education and living conditions together (multidimensional poverty). | இது உடல்நலம், கல்வி, வாழ்க்கை நிலை ஆகியவற்றைச் சேர்த்துக் கணக்கிடுகிறது (பல பரிமாண வறுமை). | needs human check |
+| Source: NITI Aayog, in a PIB release of 17 July 2023 | ஆதாரம்: நிதி ஆயோக், 17 ஜூலை 2023 PIB செய்திக் குறிப்பு | needs human check |
+| Answer | பதில் சொல்லுங்கள் | needs human check |
+| Tap your answers to five short questions. You can skip the last one. | ஐந்து சிறிய கேள்விகளுக்கான பதில்களைத் தொடுங்கள். கடைசிக் கேள்வியைத் தவிர்க்கலாம். | needs human check |
+| See why | காரணத்தைப் பாருங்கள் | needs human check |
+| A small AI on your device suggests schemes, and a rule check removes wrong ones. | உங்கள் சாதனத்தில் உள்ள ஒரு சிறிய AI திட்டங்களைப் பரிந்துரைக்கும். விதிச் சரிபார்ப்பு தவறானவற்றை நீக்கும். | needs human check |
+| Check | சரிபாருங்கள் | needs human check |
+| Collect the papers and confirm on the official website or with a local officer. | ஆவணங்களைச் சேகரியுங்கள். அதிகாரப்பூர்வ இணையதளத்திலோ உள்ளூர் அதிகாரியிடமோ உறுதி செய்யுங்கள். | needs human check |
+| The four schemes we cover | எங்களிடம் உள்ள நான்கு திட்டங்கள் | needs human check |
+| What we promise | எங்கள் வாக்குறுதிகள் | needs human check |
+| No name, phone number, address, Aadhaar or ID number | பெயர், தொலைபேசி எண், முகவரி, ஆதார், அடையாள எண் எதுவும் கேட்க மாட்டோம் | needs human check |
+| No login, no ads and no tracking | உள்நுழைவு இல்லை, விளம்பரம் இல்லை, கண்காணிப்பு இல்லை | needs human check |
+| Your answers stay on your device | உங்கள் பதில்கள் உங்கள் சாதனத்திலேயே இருக்கும் | needs human check |
+| One button deletes everything | ஒரே பொத்தான் எல்லாவற்றையும் அழிக்கும் | needs human check |
+| Install it like an app | ஒரு செயலி போல நிறுவுங்கள் | needs human check |
+| Once installed, it opens like an app and also works without internet. | நிறுவிய பிறகு, இது ஒரு செயலி போலத் திறக்கும், இணையம் இல்லாமலும் வேலை செய்யும். | needs human check |
+| Your device looks like: {device} | உங்கள் சாதனம்: {device} | needs human check |
+| Choose your device to see the steps. | வழிமுறைகளைப் பார்க்க உங்கள் சாதனத்தைத் தேர்ந்தெடுங்கள். | needs human check |
+| Choose a device | சாதனத்தைத் தேர்ந்தெடுங்கள் | needs human check |
+| iPhone or iPad | iPhone அல்லது iPad | needs human check |
+| Open this website in Microsoft Edge or Google Chrome. | இந்த இணையதளத்தை Microsoft Edge அல்லது Google Chrome உலாவியில் திறக்கவும். | needs human check |
+| Click the install icon at the right end of the address bar. | முகவரிப் பட்டையின் வலது முனையில் உள்ள நிறுவல் சின்னத்தைச் சொடுக்கவும். | needs human check |
+| Click “Install”. You can then open Scheme Helper from the Start menu. | “Install” என்பதைச் சொடுக்கவும். பிறகு Scheme Helper-ஐ Start மெனுவிலிருந்து திறக்கலாம். | needs human check |
+| Open this website in Google Chrome. | இந்த இணையதளத்தை Google Chrome உலாவியில் திறக்கவும். | needs human check |
+| Tap the menu with three dots near the address bar. | முகவரிப் பட்டைக்கு அருகில் உள்ள மூன்று புள்ளி மெனுவைத் தொடவும். | needs human check |
+| Tap “Install and create shortcut”, then “Install”. Some phones say “Add to Home screen”. | “Install and create shortcut” என்பதைத் தொட்டு, பிறகு “Install” என்பதைத் தொடவும். சில தொலைபேசிகளில் “Add to Home screen” என்று இருக்கும். | needs human check |
+| Open this website in Safari. | இந்த இணையதளத்தை Safari உலாவியில் திறக்கவும். | needs human check |
+| Tap the “Share” button. If you do not see it, tap the “Page Menu” button first, then “Share”. | “Share” பொத்தானைத் தொடவும். அது தெரியவில்லை என்றால், முதலில் “Page Menu” பொத்தானைத் தொட்டு, பிறகு “Share” என்பதைத் தொடவும். | needs human check |
+| Scroll down and tap “Add to Home Screen”. | கீழே நகர்த்தி “Add to Home Screen” என்பதைத் தொடவும். | needs human check |
+| Keep “Open as Web App” on, then tap “Add”. | “Open as Web App” இயக்கத்தில் இருக்கட்டும். பிறகு “Add” என்பதைத் தொடவும். | needs human check |
+
+### Tamil: Reasons (they follow "Suggested because")
+
+| English | Tamil | Status |
+|---|---|---|
+| you are under 18 | உங்கள் வயது 18-க்குக் கீழ் | needs human check |
+| you are 18 to 35 | உங்கள் வயது 18 முதல் 35 வரை | needs human check |
+| you are 36 to 59 | உங்கள் வயது 36 முதல் 59 வரை | needs human check |
+| you are 60 to 69 | உங்கள் வயது 60 முதல் 69 வரை | needs human check |
+| you are 70 or above | உங்கள் வயது 70 அல்லது அதற்கு மேல் | needs human check |
+| you work in farming | உங்கள் வேலை விவசாயம் | needs human check |
+| you do daily-wage work | உங்கள் வேலை தினக்கூலி | needs human check |
+| you run a small business | உங்கள் வேலை சிறு வணிகம் | needs human check |
+| you are a student | நீங்கள் மாணவர் | needs human check |
+| you are unemployed | உங்களுக்கு இப்போது வேலை இல்லை | needs human check |
+| you do other work | உங்கள் வேலை வேறு வகை | needs human check |
+| your family earns up to ₹1.2 lakh a year | உங்கள் குடும்ப வருமானம் ஆண்டுக்கு ₹1.2 லட்சம் வரை | needs human check |
+| your family earns ₹1.2 lakh to ₹2.5 lakh a year | உங்கள் குடும்ப வருமானம் ஆண்டுக்கு ₹1.2 லட்சம் முதல் ₹2.5 லட்சம் வரை | needs human check |
+| your family earns ₹2.5 lakh to ₹4.5 lakh a year | உங்கள் குடும்ப வருமானம் ஆண்டுக்கு ₹2.5 லட்சம் முதல் ₹4.5 லட்சம் வரை | needs human check |
+| your family earns ₹4.5 lakh to ₹8 lakh a year | உங்கள் குடும்ப வருமானம் ஆண்டுக்கு ₹4.5 லட்சம் முதல் ₹8 லட்சம் வரை | needs human check |
+| your family earns above ₹8 lakh a year | உங்கள் குடும்ப வருமானம் ஆண்டுக்கு ₹8 லட்சத்திற்கு மேல் | needs human check |
+| you need help with farming | உங்களுக்கு விவசாயத்தில் உதவி தேவை | needs human check |
+| you need help with health | உங்களுக்கு மருத்துவ உதவி தேவை | needs human check |
+| you need help with education | உங்களுக்குக் கல்வியில் உதவி தேவை | needs human check |
+| you need help with finding work | உங்களுக்கு வேலை தேட உதவி தேவை | needs human check |
+| you need help with housing | உங்களுக்கு வீட்டு வசதியில் உதவி தேவை | needs human check |
+| you live in a village | நீங்கள் கிராமத்தில் வசிக்கிறீர்கள் | needs human check |
+| you live in a town or city | நீங்கள் நகரத்தில் வசிக்கிறீர்கள் | needs human check |
+| you skipped the village or town question | கிராமமா நகரமா என்ற கேள்வியைத் தவிர்த்தீர்கள் | needs human check |
+
+### Tamil: Questions the decision tree asks
+
+| English | Tamil | Status |
+|---|---|---|
+| Are you under 18? | உங்கள் வயது 18-க்குக் கீழ் உள்ளதா? | needs human check |
+| Are you 35 or younger? | உங்கள் வயது 35 அல்லது அதற்குக் கீழ் உள்ளதா? | needs human check |
+| Are you 59 or younger? | உங்கள் வயது 59 அல்லது அதற்குக் கீழ் உள்ளதா? | needs human check |
+| Are you 69 or younger? | உங்கள் வயது 69 அல்லது அதற்குக் கீழ் உள்ளதா? | needs human check |
+| Does your family earn ₹1.2 lakh a year or less? | உங்கள் குடும்ப வருமானம் ஆண்டுக்கு ₹1.2 லட்சம் அல்லது அதற்குக் கீழ் உள்ளதா? | needs human check |
+| Does your family earn ₹2.5 lakh a year or less? | உங்கள் குடும்ப வருமானம் ஆண்டுக்கு ₹2.5 லட்சம் அல்லது அதற்குக் கீழ் உள்ளதா? | needs human check |
+| Does your family earn ₹4.5 lakh a year or less? | உங்கள் குடும்ப வருமானம் ஆண்டுக்கு ₹4.5 லட்சம் அல்லது அதற்குக் கீழ் உள்ளதா? | needs human check |
+| Does your family earn ₹8 lakh a year or less? | உங்கள் குடும்ப வருமானம் ஆண்டுக்கு ₹8 லட்சம் அல்லது அதற்குக் கீழ் உள்ளதா? | needs human check |
+| Is your work farming? | உங்கள் வேலை விவசாயமா? | needs human check |
+| Is your work daily-wage work? | உங்கள் வேலை தினக்கூலியா? | needs human check |
+| Do you run a small business? | நீங்கள் சிறு வணிகம் செய்கிறீர்களா? | needs human check |
+| Are you a student? | நீங்கள் மாணவரா? | needs human check |
+| Are you unemployed? | உங்களுக்கு இப்போது வேலை இல்லையா? | needs human check |
+| Did you choose “Other” as your work? | வேலைக்கு “மற்றவை” என்று தேர்ந்தெடுத்தீர்களா? | needs human check |
+| Is farming your main need? | உங்கள் முக்கியத் தேவை விவசாயமா? | needs human check |
+| Is health your main need? | உங்கள் முக்கியத் தேவை மருத்துவமா? | needs human check |
+| Is education your main need? | உங்கள் முக்கியத் தேவை கல்வியா? | needs human check |
+| Is employment your main need? | உங்கள் முக்கியத் தேவை வேலைவாய்ப்பா? | needs human check |
+| Is housing your main need? | உங்கள் முக்கியத் தேவை வீட்டு வசதியா? | needs human check |
+| Do you live in a village? | நீங்கள் கிராமத்தில் வசிக்கிறீர்களா? | needs human check |
+| Do you live in a town or city? | நீங்கள் நகரத்தில் வசிக்கிறீர்களா? | needs human check |
+| Did you skip the village or town question? | கிராமமா நகரமா என்ற கேள்வியைத் தவிர்த்தீர்களா? | needs human check |
+
+### Tamil: Difficult words explained
+
+| English | Tamil | Status |
+|---|---|---|
+| An electronic identity check using Aadhaar, usually with a one-time password or a fingerprint. | ஆதார் மூலம் செய்யும் மின்னணு அடையாளச் சரிபார்ப்பு. பொதுவாக ஒருமுறைக் கடவுச்சொல் (OTP) அல்லது கைரேகை மூலம் செய்யப்படும். | needs human check |
+| Land record | நில ஆவணம் | needs human check |
+| The government paper that shows who owns the land. In Tamil Nadu it is called a patta. | நிலம் யாருக்குச் சொந்தம் என்று காட்டும் அரசு ஆவணம். தமிழ்நாட்டில் இது பட்டா எனப்படும். | needs human check |
+| Farmer ID | Farmer ID (விவசாயி அடையாள எண்) | needs human check |
+| A digital number for a farmer, linked to the land record. | நில ஆவணத்துடன் இணைக்கப்பட்ட, விவசாயிக்கான டிஜிட்டல் எண். | needs human check |
+| The 11-character code of your bank branch. It is printed in your passbook. | உங்கள் வங்கிக் கிளையின் 11 எழுத்துக் குறியீடு. இது உங்கள் வங்கிப் புத்தகத்தில் அச்சிடப்பட்டிருக்கும். | needs human check |
+| Tenant farmer | குத்தகை விவசாயி | needs human check |
+| Someone who farms land that belongs to another person. | வேறொருவருக்குச் சொந்தமான நிலத்தில் விவசாயம் செய்பவர். | needs human check |
+| Class IV, Group D and multi-tasking staff | Class IV, Group D, பல்பணி ஊழியர்கள் | needs human check |
+| Support staff in government offices, such as office helpers. | அலுவலக உதவியாளர் போன்ற, அரசு அலுவலகங்களின் துணை ஊழியர்கள். | needs human check |
+| ASHA worker | ஆஷா (ASHA) பணியாளர் | needs human check |
+| A trained health volunteer in the village or town. | கிராமம் அல்லது நகரத்தில் பணியாற்றும், பயிற்சி பெற்ற சுகாதாரத் தன்னார்வலர். | needs human check |
+| Anganwadi | அங்கன்வாடி | needs human check |
+| A government centre that cares for young children and mothers. | சிறு குழந்தைகளையும் தாய்மார்களையும் கவனிக்கும் அரசு மையம். | needs human check |
+| The health scheme for central government employees and pensioners. | மத்திய அரசு ஊழியர்களுக்கும் ஓய்வூதியதாரர்களுக்கும் உள்ள மருத்துவத் திட்டம். | needs human check |
+| Income certificate | வருமானச் சான்றிதழ் | needs human check |
+| A government paper that states your family's yearly income. | உங்கள் குடும்பத்தின் ஆண்டு வருமானத்தைக் குறிப்பிடும் அரசுச் சான்றிதழ். | needs human check |
+| Studies after Class 10. | 10-ஆம் வகுப்புக்குப் பிந்தைய படிப்பு. | needs human check |
+| OBC, EBC and DNT | OBC, EBC, DNT | needs human check |
+| Other Backward Classes, Economically Backward Classes and De-notified Tribes. These are groups named by the government. | இதர பிற்படுத்தப்பட்ட வகுப்பினர், பொருளாதாரத்தில் பின்தங்கிய வகுப்பினர், சீர்மரபினர். இவை அரசு குறிப்பிட்ட பிரிவுகள். | needs human check |
+| Merit scholarship | Merit (தகுதி) உதவித்தொகை | needs human check |
+| A scholarship given for good marks or a good test result. | நல்ல மதிப்பெண்களுக்கோ நல்ல தேர்வு முடிவுக்கோ வழங்கப்படும் உதவித்தொகை. | needs human check |
+| Welfare scholarship | Welfare (நலத்திட்ட) உதவித்தொகை | needs human check |
+| A scholarship for students from certain groups or low-income families. | குறிப்பிட்ட பிரிவுகள் அல்லது குறைந்த வருமானக் குடும்பங்களைச் சேர்ந்த மாணவர்களுக்கான உதவித்தொகை. | needs human check |
+| Recognition of Prior Learning | முன்கற்றல் அங்கீகாரம் (Recognition of Prior Learning) | needs human check |
+| A test and a certificate for a skill you already learned at work or at home. | வேலையிலோ வீட்டிலோ நீங்கள் ஏற்கெனவே கற்ற திறனுக்கான தேர்வும் சான்றிதழும். | needs human check |
+| Entry rule | சேர்க்கை விதி | needs human check |
+| What you need before you can join a course, such as passing Class 8. | ஒரு பயிற்சியில் சேரும் முன் உங்களுக்குத் தேவையான தகுதி. எடுத்துக்காட்டாக, 8-ஆம் வகுப்புத் தேர்ச்சி. | needs human check |
+
+### Tamil: Answers to tap
+
+| English | Tamil | Status |
+|---|---|---|
+| Under 18 | 18 வயதுக்குக் கீழ் | needs human check |
+| 18 to 35 | 18 முதல் 35 வரை | needs human check |
+| 36 to 59 | 36 முதல் 59 வரை | needs human check |
+| 60 to 69 | 60 முதல் 69 வரை | needs human check |
+| 70 or above | 70 அல்லது அதற்கு மேல் | needs human check |
+| Daily-wage work | தினக்கூலி வேலை | needs human check |
+| Small business | சிறு வணிகம் | needs human check |
+| Student | மாணவர் | needs human check |
+| Unemployed | வேலை இல்லை | needs human check |
+| Other | மற்றவை | needs human check |
+| Up to ₹1.2 lakh a year | ஆண்டுக்கு ₹1.2 லட்சம் வரை | needs human check |
+| about ₹10,000 a month or less | மாதம் சுமார் ₹10,000 அல்லது குறைவு | needs human check |
+| ₹1.2 lakh to ₹2.5 lakh a year | ஆண்டுக்கு ₹1.2 லட்சம் முதல் ₹2.5 லட்சம் வரை | needs human check |
+| about ₹10,000 to ₹21,000 a month | மாதம் சுமார் ₹10,000 முதல் ₹21,000 வரை | needs human check |
+| ₹2.5 lakh to ₹4.5 lakh a year | ஆண்டுக்கு ₹2.5 லட்சம் முதல் ₹4.5 லட்சம் வரை | needs human check |
+| about ₹21,000 to ₹37,500 a month | மாதம் சுமார் ₹21,000 முதல் ₹37,500 வரை | needs human check |
+| ₹4.5 lakh to ₹8 lakh a year | ஆண்டுக்கு ₹4.5 லட்சம் முதல் ₹8 லட்சம் வரை | needs human check |
+| about ₹37,500 to ₹67,000 a month | மாதம் சுமார் ₹37,500 முதல் ₹67,000 வரை | needs human check |
+| Above ₹8 lakh a year | ஆண்டுக்கு ₹8 லட்சத்திற்கு மேல் | needs human check |
+| more than about ₹67,000 a month | மாதம் சுமார் ₹67,000-க்கு மேல் | needs human check |
+| Health | மருத்துவம் | needs human check |
+| Education | கல்வி | needs human check |
+| Employment | வேலைவாய்ப்பு | needs human check |
+| Housing | வீட்டு வசதி | needs human check |
+| Rural (village) | கிராமம் | needs human check |
+| Urban (town or city) | நகரம் | needs human check |
+| Skipped | தவிர்க்கப்பட்டது | needs human check |
+
+### Tamil: Scheme facts (most important to check)
+
+| English | Tamil | Status |
+|---|---|---|
+| Pradhan Mantri Kisan Samman Nidhi | பிரதம மந்திரி கிசான் சம்மான் நிதி | needs human check |
+| Income support | வருமான உதவி | needs human check |
+| ₹6,000 a year for the family, paid into the bank in three parts of ₹2,000. | குடும்பத்திற்கு ஆண்டுக்கு ₹6,000. இது ₹2,000 வீதம் மூன்று தவணைகளாக வங்கிக் கணக்கில் செலுத்தப்படும். | needs human check |
+| Farming families who own farm land in their own name. | தங்கள் சொந்தப் பெயரில் விவசாய நிலம் வைத்திருக்கும் விவசாயக் குடும்பங்கள். | needs human check |
+| The family owns land that is used for farming, and the land record is in the applicant's own name. | குடும்பத்திற்குச் சொந்தமான நிலத்தில் விவசாயம் நடக்க வேண்டும். நில ஆவணம் விண்ணப்பிப்பவரின் சொந்தப் பெயரில் இருக்க வேண்டும். | needs human check |
+| 'Family' means husband, wife and children under 18. One family gets one payment. | 'குடும்பம்' என்பது கணவன், மனைவி, 18 வயதுக்குட்பட்ட குழந்தைகள். ஒரு குடும்பத்திற்கு ஒரு உதவித்தொகை மட்டுமே. | needs human check |
+| Village and town land both count, if it is really being farmed. | உண்மையில் விவசாயம் நடந்தால், கிராம நிலம், நகர நிலம் இரண்டும் ஏற்கப்படும். | needs human check |
+| e-KYC (an Aadhaar identity check) must be completed. | e-KYC (ஆதார் மூலம் அடையாளச் சரிபார்ப்பு) முடித்திருக்க வேண்டும். | needs human check |
+| Tenant farmers and farm workers who do not own the land. | சொந்த நிலம் இல்லாத குத்தகை விவசாயிகள் மற்றும் விவசாயத் தொழிலாளர்கள். | needs human check |
+| Families where someone paid income tax in the last assessment year. | கடந்த மதிப்பீட்டு ஆண்டில் யாராவது ஒருவர் வருமான வரி செலுத்திய குடும்பங்கள். | needs human check |
+| Families with a serving or retired government employee, except Class IV, Group D and multi-tasking staff. | பணியில் உள்ள அல்லது ஓய்வு பெற்ற அரசு ஊழியர் இருக்கும் குடும்பங்கள். Class IV, Group D, பல்பணி ஊழியர்களுக்கு மட்டும் விலக்கு உண்டு. | needs human check |
+| Families with a pensioner who gets ₹10,000 or more a month, with the same exceptions. | மாதம் ₹10,000 அல்லது அதற்கு மேல் ஓய்வூதியம் பெறுபவர் இருக்கும் குடும்பங்கள். மேலே சொன்ன அதே விலக்குகள் இதற்கும் உண்டு. | needs human check |
+| Families of practising doctors, engineers, lawyers, chartered accountants and architects. | தொழில் செய்யும் மருத்துவர், பொறியாளர், வழக்கறிஞர், பட்டயக் கணக்காளர், கட்டிடக் கலைஞர் ஆகியோரின் குடும்பங்கள். | needs human check |
+| Land bought or received after 1 February 2019, unless it was inherited after a death. | 1 பிப்ரவரி 2019-க்குப் பிறகு வாங்கிய அல்லது பெற்ற நிலம். இறப்புக்குப் பின் வாரிசாகப் பெற்ற நிலத்திற்கு மட்டும் விலக்கு உண்டு. | needs human check |
+| Aadhaar card | ஆதார் அட்டை | needs human check |
+| Bank account details (account number and IFSC), with the account linked to Aadhaar | வங்கிக் கணக்கு விவரங்கள் (கணக்கு எண், IFSC). கணக்கு ஆதாருடன் இணைக்கப்பட்டிருக்க வேண்டும் | needs human check |
+| Land record in your own name | உங்கள் சொந்தப் பெயரில் உள்ள நில ஆவணம் | needs human check |
+| Farmer ID, needed for new applicants in many states. Ask if yours is one of them | Farmer ID (விவசாயி அடையாள எண்). பல மாநிலங்களில் புதிய விண்ணப்பத்திற்கு இது தேவை. உங்கள் மாநிலத்தில் தேவையா என்று கேளுங்கள் | needs human check |
+| Mobile number (helpful, not compulsory) | கைபேசி எண் (இருந்தால் நல்லது, கட்டாயம் இல்லை) | needs human check |
+| Farmer helpline | விவசாயிகளுக்கான உதவி எண் | needs human check |
+| The Cabinet has continued the scheme up to 2030-31. | இத்திட்டத்தை 2030-31 வரை தொடர மத்திய அமைச்சரவை முடிவு செய்துள்ளது. | needs human check |
+| The scheme is only for farming families. | இத்திட்டம் விவசாயக் குடும்பங்களுக்கு மட்டுமே. | needs human check |
+| Ayushman Bharat PM-JAY | ஆயுஷ்மான் பாரத் PM-JAY | needs human check |
+| Ayushman Bharat Pradhan Mantri Jan Arogya Yojana | ஆயுஷ்மான் பாரத் பிரதம மந்திரி ஜன் ஆரோக்கிய யோஜனா | needs human check |
+| Health cover | மருத்துவக் காப்பீடு | needs human check |
+| Free hospital treatment up to ₹5 lakh a year for the family, at hospitals that are part of the scheme. | குடும்பத்திற்கு ஆண்டுக்கு ₹5 லட்சம் வரை இலவச மருத்துவமனைச் சிகிச்சை, இத்திட்டத்தில் உள்ள மருத்துவமனைகளில். | needs human check |
+| Low-income families on the government's list, and everyone aged 70 or above. | அரசின் பட்டியலில் உள்ள குறைந்த வருமானக் குடும்பங்கள், மற்றும் 70 வயது அல்லது அதற்கு மேற்பட்ட அனைவரும். | needs human check |
+| Aged 70 or above: you can get the card whatever your income is. | 70 வயது அல்லது அதற்கு மேல்: உங்கள் வருமானம் எவ்வளவு இருந்தாலும் அட்டை பெறலாம். | needs human check |
+| Below 70: your family must be on the official list. It is based on a 2011 survey of living conditions and type of work, plus families added later. | 70 வயதுக்குக் கீழ்: உங்கள் குடும்பம் அதிகாரப்பூர்வப் பட்டியலில் இருக்க வேண்டும். வாழ்க்கை நிலை, வேலை வகை பற்றிய 2011 கணக்கெடுப்பை வைத்து அந்தப் பட்டியல் உருவானது. பின்னர் மேலும் சில குடும்பங்கள் சேர்க்கப்பட்டன. | needs human check |
+| Families of ASHA and Anganwadi workers and helpers are also covered. | ஆஷா மற்றும் அங்கன்வாடிப் பணியாளர்கள், உதவியாளர்களின் குடும்பங்களும் இதில் அடங்கும். | needs human check |
+| Aadhaar e-KYC (an identity check) is needed to get the card. | அட்டை பெற ஆதார் e-KYC (அடையாளச் சரிபார்ப்பு) தேவை. | needs human check |
+| Low income alone is not enough below age 70. If the family is not on the list, the card is not given. | 70 வயதுக்குக் கீழ், குறைந்த வருமானம் மட்டும் போதாது. குடும்பம் பட்டியலில் இல்லை என்றால் அட்டை கிடைக்காது. | needs human check |
+| Treatment is free only at hospitals that have joined the scheme. | இத்திட்டத்தில் சேர்ந்த மருத்துவமனைகளில் மட்டுமே சிகிச்சை இலவசம். | needs human check |
+| People aged 70 or above with another government health scheme such as CGHS must choose one. The choice cannot be changed back. | 70 வயது அல்லது அதற்கு மேற்பட்டவர்களுக்கு CGHS போன்ற வேறு அரசு மருத்துவத் திட்டம் இருந்தால், ஒன்றை மட்டும் தேர்ந்தெடுக்க வேண்டும். பிறகு அதை மாற்ற முடியாது. | needs human check |
+| Aadhaar card. For people aged 70 or above, this is the only document needed | ஆதார் அட்டை. 70 வயது அல்லது அதற்கு மேற்பட்டவர்களுக்கு இந்த ஒரு ஆவணம் போதும் | needs human check |
+| The mobile phone linked to your Aadhaar, for the one-time password | ஒருமுறைக் கடவுச்சொல் (OTP) பெற, உங்கள் ஆதாருடன் இணைக்கப்பட்ட கைபேசி | needs human check |
+| Tamil Nadu | தமிழ்நாடு | needs human check |
+| Tamil Nadu also has the Chief Minister's Comprehensive Health Insurance Scheme (CMCHIS). Its website says the family income must be below ₹1.2 lakh a year, and asks for an income certificate, the family ration card and Aadhaar. | தமிழ்நாட்டில் முதலமைச்சரின் விரிவான மருத்துவக் காப்பீட்டுத் திட்டமும் (CMCHIS) உள்ளது. குடும்ப வருமானம் ஆண்டுக்கு ₹1.2 லட்சத்திற்குக் கீழ் இருக்க வேண்டும் என்று அதன் இணையதளம் சொல்கிறது. வருமானச் சான்றிதழ், குடும்ப அட்டை (ரேஷன் அட்டை), ஆதார் ஆகியவற்றை அது கேட்கிறது. | needs human check |
+| PM-JAY helpline (free, 24 hours) | PM-JAY உதவி எண் (இலவசம், 24 மணி நேரமும்) | needs human check |
+| Cards are being issued now. | இப்போது அட்டைகள் வழங்கப்படுகின்றன. | needs human check |
+| People aged 70 or above qualify at any income (official). Below 70, the scheme is meant for poorer families, but there is no official income figure, so we use ₹2.5 lakh a year as our own cut-off. | 70 வயது அல்லது அதற்கு மேற்பட்டவர்கள் எந்த வருமானத்திலும் தகுதி பெறுவார்கள் (அதிகாரப்பூர்வ விதி). 70 வயதுக்குக் கீழ், இத்திட்டம் ஏழைக் குடும்பங்களுக்கானது. ஆனால் அதிகாரப்பூர்வ வருமான வரம்பு எதுவும் இல்லை. எனவே ஆண்டுக்கு ₹2.5 லட்சம் என்ற வரம்பை நாங்களே வைத்துள்ளோம். | needs human check |
+| Scholarships | கல்வி உதவித்தொகை | needs human check |
+| Scholarships on the National Scholarship Portal (NSP) | தேசிய கல்வி உதவித்தொகை இணையதளத்தில் (NSP) உள்ள உதவித்தொகைகள் | needs human check |
+| Money for studies, paid into the student's bank account. For example, ₹12,000 a year for selected Class 9 to 12 students, or for the first three years of college. | படிப்புக்கான பணம், மாணவரின் வங்கிக் கணக்கில் செலுத்தப்படும். எடுத்துக்காட்டாக, தேர்ந்தெடுக்கப்பட்ட 9 முதல் 12-ஆம் வகுப்பு மாணவர்களுக்கு, அல்லது கல்லூரியின் முதல் மூன்று ஆண்டுகளுக்கு, ஆண்டுக்கு ₹12,000. | needs human check |
+| School and college students from families below the income limit of each scholarship. | ஒவ்வொரு உதவித்தொகையின் வருமான வரம்புக்குக் கீழ் உள்ள குடும்பங்களின் பள்ளி, கல்லூரி மாணவர்கள். | needs human check |
+| You are studying in a school, college or course that the scholarship accepts. | உதவித்தொகை ஏற்கும் பள்ளி, கல்லூரி அல்லது படிப்பில் நீங்கள் படிக்க வேண்டும். | needs human check |
+| Family income is below the scholarship's limit. Examples: ₹2.5 lakh (post-matric, OBC/EBC/DNT), ₹3.5 lakh (NMMSS, Class 9 to 12), ₹4.5 lakh (PM-USP, college), ₹8 lakh (AICTE Pragati, for girls in technical degree courses). | குடும்ப வருமானம் அந்த உதவித்தொகையின் வரம்புக்குக் கீழ் இருக்க வேண்டும். எடுத்துக்காட்டுகள்: ₹2.5 லட்சம் (post-matric, OBC/EBC/DNT), ₹3.5 லட்சம் (NMMSS, 9 முதல் 12-ஆம் வகுப்பு), ₹4.5 லட்சம் (PM-USP, கல்லூரி), ₹8 லட்சம் (AICTE Pragati, தொழில்நுட்பப் பட்டப் படிப்பில் உள்ள பெண்களுக்கு). | needs human check |
+| Some scholarships also need good marks or a selection test. | சில உதவித்தொகைகளுக்கு நல்ல மதிப்பெண்கள் அல்லது ஒரு தேர்வில் தேர்ச்சியும் தேவை. | needs human check |
+| You need a One Time Registration (OTR) number from the portal before applying. | விண்ணப்பிக்கும் முன், இணையதளத்தில் ஒருமுறைப் பதிவு (OTR) எண் பெற வேண்டும். | needs human check |
+| You can take one merit scholarship at a time. You may also apply for welfare scholarships if you meet their rules. | ஒரு நேரத்தில் ஒரு merit (தகுதி) உதவித்தொகை மட்டுமே பெறலாம். விதிகளைப் பூர்த்தி செய்தால், welfare (நலத்திட்ட) உதவித்தொகைகளுக்கும் விண்ணப்பிக்கலாம். | needs human check |
+| The PM-USP college scholarship does not cover distance, correspondence or diploma courses. | PM-USP கல்லூரி உதவித்தொகை, தொலைதூரக் கல்வி, அஞ்சல் வழிக் கல்வி, டிப்ளமோ படிப்புகளுக்குக் கிடையாது. | needs human check |
+| Applications close on a fixed date. Each scholarship has its own last date. | விண்ணப்பங்கள் குறிப்பிட்ட தேதியில் முடிவடையும். ஒவ்வொரு உதவித்தொகைக்கும் தனிக் கடைசி தேதி உண்டு. | needs human check |
+| Aadhaar number, or Aadhaar enrolment number | ஆதார் எண், அல்லது ஆதார் பதிவு எண் | needs human check |
+| A working mobile number, linked to Aadhaar | ஆதாருடன் இணைக்கப்பட்ட, பயன்பாட்டில் உள்ள கைபேசி எண் | needs human check |
+| Bank account in the student's name, linked to Aadhaar | மாணவரின் பெயரில், ஆதாருடன் இணைக்கப்பட்ட வங்கிக் கணக்கு | needs human check |
+| Family income certificate | குடும்ப வருமானச் சான்றிதழ் | needs human check |
+| Mark sheet of the last exam passed | கடைசியாகத் தேர்ச்சி பெற்ற தேர்வின் மதிப்பெண் பட்டியல் | needs human check |
+| Caste or category certificate, only if it applies to you | சாதி அல்லது பிரிவுச் சான்றிதழ், உங்களுக்குப் பொருந்தினால் மட்டும் | needs human check |
+| Disability certificate, only if it applies to you | மாற்றுத்திறனாளி சான்றிதழ், உங்களுக்குப் பொருந்தினால் மட்டும் | needs human check |
+| NSP helpdesk (8 am to 8 pm, except government holidays) | NSP உதவி மையம் (காலை 8 முதல் இரவு 8 வரை, அரசு விடுமுறை நாட்கள் தவிர) | needs human check |
+| NSP helpdesk email | NSP உதவி மைய மின்னஞ்சல் | needs human check |
+| For 2026-27, many scholarships on the portal close on 31 December 2026. Some have already closed. | 2026-27 ஆண்டுக்கு, இணையதளத்தில் உள்ள பல உதவித்தொகைகள் 31 டிசம்பர் 2026 அன்று முடிவடைகின்றன. சில ஏற்கெனவே முடிந்துவிட்டன. | needs human check |
+| The 2026-27 dates have probably passed. The portal opened on 1 June in 2026, so check it for the new dates. | 2026-27 ஆண்டுக்கான தேதிகள் முடிந்திருக்கலாம். 2026-இல் இணையதளம் ஜூன் 1 அன்று திறந்தது. எனவே புதிய தேதிகளை அங்கே பாருங்கள். | needs human check |
+| Scholarships are only for students. A parent can choose education as the need for a child. | உதவித்தொகைகள் மாணவர்களுக்கு மட்டுமே. பெற்றோர் தங்கள் குழந்தைக்காகக் கல்வியைத் தேவையாகத் தேர்ந்தெடுக்கலாம். | needs human check |
+| ₹8 lakh is the highest family income limit we found in the scholarship rules we read. | நாங்கள் படித்த உதவித்தொகை விதிகளில், மிக உயர்ந்த குடும்ப வருமான வரம்பு ₹8 லட்சம். | needs human check |
+| Pradhan Mantri Kaushal Vikas Yojana 4.0 | பிரதம மந்திரி கௌஷல் விகாஸ் யோஜனா 4.0 | needs human check |
+| Skill training | திறன் பயிற்சி | needs human check |
+| Free short training for a job skill, with a certificate. Courses usually last 300 to 600 hours. | ஒரு வேலைத் திறனுக்கான இலவசக் குறுகிய காலப் பயிற்சி, சான்றிதழுடன். பயிற்சி பொதுவாக 300 முதல் 600 மணி நேரம் இருக்கும். | needs human check |
+| Young people who have left school or college, or are out of work, and want to learn a job skill. | பள்ளி அல்லது கல்லூரிப் படிப்பை விட்டவர்கள், அல்லது வேலை இல்லாதவர்களில், ஒரு வேலைத் திறனைக் கற்க விரும்பும் இளைஞர்கள். | needs human check |
+| Age 15 to 45 for the short training courses. | குறுகிய காலப் பயிற்சிக்கு வயது 15 முதல் 45 வரை. | needs human check |
+| Age 18 to 59 to get a certificate for a skill you already have (called Recognition of Prior Learning). | ஏற்கெனவே உள்ள திறனுக்குச் சான்றிதழ் பெற வயது 18 முதல் 59 வரை (இது முன்கற்றல் அங்கீகாரம் எனப்படும்). | needs human check |
+| Indian citizen with a valid Aadhaar. | செல்லுபடியாகும் ஆதார் உள்ள இந்தியக் குடிமக்கள். | needs human check |
+| You meet the entry rule of the course you choose, for example a school class passed. | நீங்கள் தேர்ந்தெடுக்கும் பயிற்சியின் சேர்க்கை விதியைப் பூர்த்தி செய்ய வேண்டும். எடுத்துக்காட்டாக, குறிப்பிட்ட வகுப்புத் தேர்ச்சி. | needs human check |
+| People aged 60 or above. | 60 வயது அல்லது அதற்கு மேற்பட்டவர்கள். | needs human check |
+| A certificate does not promise a job. | சான்றிதழ் வேலை கிடைக்கும் என்று உறுதி அளிக்காது. | needs human check |
+| School or college certificate, if the course asks for one | பள்ளி அல்லது கல்லூரிச் சான்றிதழ், பயிற்சிக்குத் தேவைப்பட்டால் | needs human check |
+| This phase (4.0) was still running on 24 December 2026, but it may end soon. Ask the training centre if new courses are open before you travel. | இந்தக் கட்டம் (4.0) 24 டிசம்பர் 2026 அன்றும் நடைமுறையில் இருந்தது, ஆனால் விரைவில் முடியலாம். பயணம் செய்யும் முன், புதிய பயிற்சிகள் உள்ளனவா என்று பயிற்சி மையத்தில் கேளுங்கள். | needs human check |
+| This phase (4.0) may have ended. Check the official site for a new phase before you travel. | இந்தக் கட்டம் (4.0) முடிந்திருக்கலாம். பயணம் செய்யும் முன், புதிய கட்டம் உள்ளதா என்று அதிகாரப்பூர்வ இணையதளத்தில் பாருங்கள். | needs human check |
+| Short training is for ages 15 to 45, and skill certification for ages 18 to 59. | குறுகிய காலப் பயிற்சி 15 முதல் 45 வயது வரை. திறன் சான்றிதழ் 18 முதல் 59 வயது வரை. | needs human check |
+| The scheme is for people who are out of work or want a job skill. | இத்திட்டம் வேலை இல்லாதவர்களுக்கும், ஒரு வேலைத் திறனைக் கற்க விரும்புபவர்களுக்கும் ஆனது. | needs human check |
+
+### Tamil: Training and jobs: facts
+
+| English | Tamil | Status |
+|---|---|---|
+| Apprenticeship (PM-NAPS) | தொழிற்பழகுநர் பயிற்சி (PM-NAPS) | needs human check |
+| Learn a job at a real workplace and earn a monthly stipend while you learn. For ages 14 to 35. | உண்மையான பணியிடத்தில் ஒரு வேலையைக் கற்றுக்கொண்டே மாத உதவித்தொகை பெறலாம். 14 முதல் 35 வயது வரை. | needs human check |
+| Jan Shikshan Sansthan (JSS) | ஜன் ஷிக்ஷன் சன்ஸ்தான் (JSS) | needs human check |
+| Low-cost job training close to home, with flexible timings. Mainly for women, rural youth and low-income families. For ages 15 to 45. | வீட்டுக்கு அருகில், வசதியான நேரத்தில், குறைந்த கட்டணத்தில் வேலைப் பயிற்சி. முக்கியமாகப் பெண்கள், கிராமப்புற இளைஞர்கள், குறைந்த வருமானக் குடும்பங்களுக்கானது. 15 முதல் 45 வயது வரை. | needs human check |
+| National Career Service (NCS) | தேசிய வேலைவாய்ப்புச் சேவை (NCS) | needs human check |
+| A free government service for job search, career advice and job fairs. NCS never charges a fee, so do not pay anyone who asks for one. | வேலை தேடல், தொழில் ஆலோசனை, வேலைவாய்ப்பு முகாம்களுக்கான இலவச அரசுச் சேவை. NCS ஒருபோதும் கட்டணம் வாங்காது. எனவே பணம் கேட்பவர்களுக்குக் கொடுக்காதீர்கள். | needs human check |
+| Krishi Vigyan Kendra (KVK) | கிரிஷி விக்யான் கேந்திரா (KVK) | needs human check |
+| Farm science centres that train farmers in better farming methods. Ask your agriculture office where the nearest one is. | சிறந்த விவசாய முறைகளை விவசாயிகளுக்குக் கற்றுத்தரும் வேளாண் அறிவியல் மையங்கள். அருகில் உள்ள மையம் எங்கே என்று வேளாண் அலுவலகத்தில் கேளுங்கள். | needs human check |
+| SWAYAM online courses | SWAYAM இணைய வகுப்புகள் | needs human check |
+| Free online courses from Class 9 to post-graduation. The course is free, but the certificate exam has a fee. | 9-ஆம் வகுப்பு முதல் முதுகலைப் படிப்பு வரை இலவச இணைய வகுப்புகள். வகுப்பு இலவசம், ஆனால் சான்றிதழ் தேர்வுக்குக் கட்டணம் உண்டு. | needs human check |
+
+## Hindi
+
+### Hindi: On every screen
+
+| English | Hindi | Status |
+|---|---|---|
+| Student project | विद्यार्थी प्रोजेक्ट | needs human check |
+| This is a student project. It gives suggestions, not decisions. The official portal or a local officer confirms eligibility. | यह विद्यार्थियों का प्रोजेक्ट है। यह सिर्फ़ सुझाव देता है, फ़ैसला नहीं। पात्रता की पुष्टि आधिकारिक वेबसाइट या स्थानीय अधिकारी ही करते हैं। | needs human check |
+| Not a government website. | यह सरकारी वेबसाइट नहीं है। | needs human check |
+| Skip to main content | मुख्य भाग पर जाएँ | needs human check |
+| opens in your browser | ब्राउज़र में खुलेगा | needs human check |
+| Last verified: {date} | आख़िरी बार जाँचा गया: {date} | needs human check |
+| Not yet verified | अभी जाँचा नहीं गया | needs human check |
+| Ready to use without internet. | अब बिना इंटरनेट के भी चलेगा। | needs human check |
+
+### Hindi: Links and menus
+
+| English | Hindi | Status |
+|---|---|---|
+| More pages | और पेज | needs human check |
+| Language | भाषा | needs human check |
+| Home | होम | needs human check |
+| How it works | यह कैसे काम करता है | needs human check |
+| Get help | मदद लें | needs human check |
+| About | हमारे बारे में | needs human check |
+| Back | पीछे | needs human check |
+| Back to my results | मेरे सुझावों पर वापस जाएँ | needs human check |
+| Start | शुरू करें | needs human check |
+
+### Hindi: Delete button
+
+| English | Hindi | Status |
+|---|---|---|
+| Delete my answers | मेरे जवाब मिटाएँ | needs human check |
+| Your answers, ticks and feedback are deleted. Nothing is saved on this device. | आपके जवाब, टिक और राय मिटा दिए गए हैं। इस डिवाइस पर कुछ भी सेव नहीं है। | needs human check |
+
+### Hindi: Welcome screen
+
+| English | Hindi | Status |
+|---|---|---|
+| Find schemes your family can check | अपने परिवार के लिए सही योजनाएँ खोजें | needs human check |
+| Answer five short questions. We suggest government schemes to check, say why, and list the papers to carry. | पाँच छोटे सवालों के जवाब दें। हम बताएँगे कि कौन-सी सरकारी योजनाएँ देखनी चाहिए, क्यों, और कौन-से काग़ज़ साथ ले जाने हैं। | needs human check |
+| Choose your language | अपनी भाषा चुनें | needs human check |
+| Your privacy | आपकी निजता | needs human check |
+| We never ask for your name, phone number, address, Aadhaar or any ID number. | हम कभी आपका नाम, फ़ोन नंबर, पता, आधार या कोई पहचान नंबर नहीं पूछते। | needs human check |
+| Your answers stay on this device. They are not sent to anyone. | आपके जवाब इसी डिवाइस पर रहते हैं। वे किसी को नहीं भेजे जाते। | needs human check |
+| You can delete everything at any time. | आप कभी भी सब कुछ मिटा सकते हैं। | needs human check |
+| I agree, start | मैं सहमत हूँ, शुरू करें | needs human check |
+| Continue | जारी रखें | needs human check |
+| No, thanks | नहीं, धन्यवाद | needs human check |
+| That is fine. We will not ask you anything. You can still read about the schemes on their official websites, or ask a volunteer or your local office. | कोई बात नहीं। हम आपसे कुछ नहीं पूछेंगे। आप योजनाओं के बारे में उनकी आधिकारिक वेबसाइट पर पढ़ सकते हैं, या किसी स्वयंसेवक या स्थानीय दफ़्तर से पूछ सकते हैं। | needs human check |
+
+### Hindi: Remember switch
+
+| English | Hindi | Status |
+|---|---|---|
+| Remember on this device | इस डिवाइस पर याद रखें | needs human check |
+| Leave this off if other people use this device. When it is off, your answers disappear when you close the page. | अगर दूसरे लोग भी यह डिवाइस इस्तेमाल करते हैं, तो इसे बंद रखें। बंद रहने पर, पेज बंद करते ही आपके जवाब मिट जाते हैं। | needs human check |
+
+### Hindi: Questions
+
+| English | Hindi | Status |
+|---|---|---|
+| Question {n} of {total} | सवाल {n} / {total} | needs human check |
+| You can skip this one. | आप यह सवाल छोड़ सकते हैं। | needs human check |
+| Skip | छोड़ें | needs human check |
+| your answer now | अभी आपका जवाब | needs human check |
+| Hello! There are no wrong answers. | नमस्ते! यहाँ कोई जवाब ग़लत नहीं है। | needs human check |
+| You said: | आपने कहा: | needs human check |
+| Which age group are you in? | आपकी उम्र कितनी है? | needs human check |
+| What work do you do? | आपका काम क्या है? | needs human check |
+| About how much does your whole family earn in a year? | आपके पूरे परिवार की साल भर की कमाई लगभग कितनी है? | needs human check |
+| What do you need help with most? | आपको सबसे ज़्यादा किस चीज़ में मदद चाहिए? | needs human check |
+| Do you live in a village or in a town? | आपका घर गाँव में है या शहर में? | needs human check |
+
+### Hindi: Results
+
+| English | Hindi | Status |
+|---|---|---|
+| Your suggestions | आपके लिए सुझाव | needs human check |
+| Suggested for you | आपके लिए सुझाई गई योजनाएँ | needs human check |
+| Chosen by the AI and passed by the rule check. The best match comes first. | इन्हें AI ने चुना है और ये नियमों की जाँच में भी सही निकलीं। सबसे अच्छा मेल सबसे ऊपर है। | needs human check |
+| Also worth checking | इन्हें भी देख सकते हैं | needs human check |
+| These come from the scheme rules, not from the AI. | ये योजना के नियमों से आई हैं, AI से नहीं। | needs human check |
+| Suggested because {reasons}. | सुझाव का कारण: {reasons}। | needs human check |
+| The basic rules fit because {reasons}. | बुनियादी नियम मेल खाने का कारण: {reasons}। | needs human check |
+| See details of {scheme} | {scheme} की जानकारी देखें | needs human check |
+| See details | जानकारी देखें | needs human check |
+| None of our four schemes helps with housing, so we will not force a match. Please ask your panchayat, municipal office or a volunteer about housing help. | हमारी चार योजनाओं में से कोई भी घर के लिए मदद नहीं देती, इसलिए हम ज़बरदस्ती कोई योजना नहीं दिखाएँगे। घर की मदद के बारे में अपनी पंचायत, नगरपालिका दफ़्तर या किसी स्वयंसेवक से पूछें। | needs human check |
+| The AI did not find a clear match, but the basic rules of the scheme below fit your answers. Please check it. | AI को कोई साफ़ मेल नहीं मिला, लेकिन नीचे दी गई योजना के बुनियादी नियम आपके जवाबों से मेल खाते हैं। इसे ज़रूर देखें। | needs human check |
+| We are sorry, none of our four schemes clearly fits your answers. This does not mean there is no help for you. A volunteer or your local office may know other schemes. | माफ़ कीजिए, हमारी चार योजनाओं में से कोई भी आपके जवाबों से साफ़ मेल नहीं खाती। इसका मतलब यह नहीं कि आपके लिए कोई मदद नहीं है। किसी स्वयंसेवक या स्थानीय दफ़्तर को दूसरी योजनाएँ पता हो सकती हैं। | needs human check |
+| Your answers | आपके जवाब | needs human check |
+| Change | बदलें | needs human check |
+| What next? | आगे क्या करें? | needs human check |
+| Training and job pathways | ट्रेनिंग और नौकरी के रास्ते | needs human check |
+| Get help from a volunteer | स्वयंसेवक से मदद लें | needs human check |
+| See how the AI decided | देखें कि AI ने कैसे तय किया | needs human check |
+| Tell us if this helped | बताएँ कि इससे मदद मिली या नहीं | needs human check |
+
+### Hindi: Scheme details: headings
+
+| English | Hindi | Status |
+|---|---|---|
+| What you get | आपको क्या मिलेगा | needs human check |
+| Who it is for | यह किसके लिए है | needs human check |
+| Basic conditions | बुनियादी शर्तें | needs human check |
+| Who may not get it, and limits | किसे शायद न मिले, और सीमाएँ | needs human check |
+| Difficult words | कठिन शब्द | needs human check |
+| Papers to carry | साथ ले जाने वाले काग़ज़ | needs human check |
+| Tick what you already have. | जो आपके पास पहले से है, उस पर टिक करें। | needs human check |
+| {done} of {total} ready | {total} में से {done} तैयार | needs human check |
+| Official helpline | आधिकारिक हेल्पलाइन | needs human check |
+| If you live in {state} | अगर आपका राज्य {state} है | needs human check |
+| Open the official website | आधिकारिक वेबसाइट खोलें | needs human check |
+| Where we checked these facts | हमने यह जानकारी यहाँ जाँची | needs human check |
+| Status | अभी की स्थिति | needs human check |
+
+### Hindi: Training and jobs: headings
+
+| English | Hindi | Status |
+|---|---|---|
+| Options linked to your need: {need}. | आपकी ज़रूरत से जुड़े रास्ते: {need}। | needs human check |
+| Answer the questions to see only the options for your need and age. | सिर्फ़ अपनी ज़रूरत और उम्र के रास्ते देखने के लिए, पहले सवालों के जवाब दें। | needs human check |
+| Training does not solve this need directly. These options may help someone in your family to earn more. | ट्रेनिंग से यह ज़रूरत सीधे पूरी नहीं होती। लेकिन ये रास्ते आपके परिवार में किसी को ज़्यादा कमाने में मदद कर सकते हैं। | needs human check |
+| We do not show live job openings. | हम अभी ख़ाली नौकरियों की सूची नहीं दिखाते। | needs human check |
+| Open {name} | {name} खोलें | needs human check |
+| Free helpline | मुफ़्त हेल्पलाइन | needs human check |
+| We have no verified training option for this need and age. A volunteer or your local office can help. | इस ज़रूरत और उम्र के लिए हमारे पास जाँची हुई कोई ट्रेनिंग नहीं है। कोई स्वयंसेवक या स्थानीय दफ़्तर मदद कर सकता है। | needs human check |
+
+### Hindi: Feedback
+
+| English | Hindi | Status |
+|---|---|---|
+| Did this help you? | क्या इससे आपको मदद मिली? | needs human check |
+| Yes, it helped | हाँ, मदद मिली | needs human check |
+| No, not really | नहीं, ज़्यादा नहीं | needs human check |
+| Thank you! We are glad it helped. | धन्यवाद! हमें ख़ुशी है कि मदद मिली। | needs human check |
+| Thank you for telling us. A volunteer may be able to help you better. | बताने के लिए धन्यवाद। कोई स्वयंसेवक शायद आपकी बेहतर मदद कर सके। | needs human check |
+| Your feedback stays on this device. Nobody else can see it, not even our team. | आपकी राय इसी डिवाइस पर रहती है। इसे कोई और नहीं देख सकता, हमारी टीम भी नहीं। | needs human check |
+
+### Hindi: Help from a volunteer
+
+| English | Hindi | Status |
+|---|---|---|
+| You can show this page to a volunteer, a teacher or an officer. They can help you check a scheme and fill in the form. | आप यह पेज किसी स्वयंसेवक, शिक्षक या अधिकारी को दिखा सकते हैं। वे योजना जाँचने और फ़ॉर्म भरने में मदद कर सकते हैं। | needs human check |
+| Where to ask | कहाँ पूछें | needs human check |
+| A teacher or a volunteer you trust | कोई शिक्षक या स्वयंसेवक जिन पर आपको भरोसा हो | needs human check |
+| Your panchayat, municipal or ward office | आपकी पंचायत, नगरपालिका या वार्ड का दफ़्तर | needs human check |
+| A Common Service Centre (CSC). They may charge a small fee, so ask first | कॉमन सर्विस सेंटर (CSC)। वहाँ थोड़ी फ़ीस लग सकती है, इसलिए पहले पूछ लें | needs human check |
+| For health cover: a hospital that is part of PM-JAY | स्वास्थ्य बीमा के लिए: PM-JAY से जुड़ा कोई अस्पताल | needs human check |
+| What to carry | साथ क्या ले जाएँ | needs human check |
+| For the schemes on your results page: | आपके सुझावों वाली योजनाओं के लिए: | needs human check |
+| Answer the questions first to see the exact papers for your schemes. Most schemes ask for Aadhaar and bank account details. | अपनी योजनाओं के सही काग़ज़ देखने के लिए पहले सवालों के जवाब दें। ज़्यादातर योजनाओं में आधार और बैंक खाते की जानकारी माँगी जाती है। | needs human check |
+| What to ask | क्या पूछें | needs human check |
+| Is this scheme open now, and what is the last date? | क्या यह योजना अभी चालू है? आख़िरी तारीख़ क्या है? | needs human check |
+| Does my family meet all the conditions? | क्या मेरा परिवार सभी शर्तें पूरी करता है? | needs human check |
+| Which papers are missing, and where do I get them? | कौन-से काग़ज़ कम हैं? वे कहाँ से मिलेंगे? | needs human check |
+| Is there any fee? Can I get a receipt or an application number? | क्या कोई फ़ीस है? क्या रसीद या आवेदन नंबर मिलेगा? | needs human check |
+| Official helplines | आधिकारिक हेल्पलाइन | needs human check |
+| We checked these numbers on official websites. | हमने ये नंबर आधिकारिक वेबसाइटों पर जाँचे हैं। | needs human check |
+| Stay safe | सुरक्षित रहें | needs human check |
+| Never share a one-time password (OTP), a PIN or a bank password with a caller. | फ़ोन करने वाले किसी भी व्यक्ति को वन-टाइम पासवर्ड (OTP), PIN या बैंक का पासवर्ड कभी न बताएँ। | needs human check |
+
+### Hindi: How it works
+
+| English | Hindi | Status |
+|---|---|---|
+| The problem | समस्या | needs human check |
+| Many families do not know which government schemes they can apply for. The rules are long, and the information is on many different websites. | कई परिवारों को पता नहीं होता कि वे किन सरकारी योजनाओं के लिए आवेदन कर सकते हैं। नियम लंबे हैं और जानकारी अलग-अलग वेबसाइटों पर बिखरी है। | needs human check |
+| How the AI decided | AI ने कैसे तय किया | needs human check |
+| Our AI is a decision tree. It is like a flowchart: it asks one yes-or-no question at a time until it reaches an end point. | हमारा AI एक डिसीज़न ट्री (decision tree) है। यह फ़्लोचार्ट जैसा है: यह एक-एक करके हाँ या नहीं वाले सवाल पूछता है, जब तक आख़िरी बिंदु न आ जाए। | needs human check |
+| You have not answered the questions yet, so this is an example: a farmer in a village with a low income who needs help with farming. | आपने अभी सवालों के जवाब नहीं दिए हैं, इसलिए यह एक उदाहरण है: गाँव का एक किसान, जिसकी कमाई कम है और जिसे खेती में मदद चाहिए। | needs human check |
+| This is the real path for your own answers. | यह आपके अपने जवाबों का असली रास्ता है। | needs human check |
+| Yes | हाँ | needs human check |
+| No | नहीं | needs human check |
+| End point | आख़िरी बिंदु | needs human check |
+| The tree learned from made-up families. In training, {samples} of them reached this same end point. This is how they were labelled: | इस ट्री ने काल्पनिक परिवारों से सीखा है। सीखते समय उनमें से {samples} परिवार इसी आख़िरी बिंदु पर पहुँचे। उन पर ये लेबल लगे थे: | needs human check |
+| This is not your chance of getting the scheme. | ये अंक यह नहीं बताते कि आपको योजना मिलने की कितनी संभावना है। | needs human check |
+| No clear match | कोई साफ़ मेल नहीं | needs human check |
+| Then the rule check | फिर नियमों की जाँच | needs human check |
+| The rules are checked after the AI. A scheme that clearly does not fit is removed, even if the AI picked it. | नियम AI के बाद जाँचे जाते हैं। जो योजना साफ़ तौर पर मेल नहीं खाती, वह हटा दी जाती है, चाहे AI ने उसे चुना हो। | needs human check |
+| Fits the rules | नियमों से मेल खाती है | needs human check |
+| Does not fit | मेल नहीं खाती | needs human check |
+| The rule check removed this AI suggestion | नियमों की जाँच ने AI का यह सुझाव हटा दिया | needs human check |
+| The real test score | टेस्ट का असली स्कोर | needs human check |
+| The tree gave the expected label for {score} of {tested} made-up families that it had never seen before. | ट्री ने {tested} ऐसे काल्पनिक परिवारों में से, जिन्हें उसने पहले कभी नहीं देखा था, {score} के लिए सही लेबल बताया। | needs human check |
+| We changed {noise} of the {profiles} labels to wrong ones on purpose, because real data has mistakes too. So a perfect score is not possible. | हमने {profiles} में से {noise} लेबल जान-बूझकर ग़लत कर दिए, क्योंकि असली डेटा में भी ग़लतियाँ होती हैं। इसलिए पूरा स्कोर मिलना संभव नहीं है। | needs human check |
+| Is it fair to different groups? | क्या यह सभी समूहों के लिए बराबर काम करता है? | needs human check |
+| Gender is never given to the AI. We use it only to check that the score is similar for everyone. | AI को लिंग (gender) कभी नहीं बताया जाता। हम इसे सिर्फ़ यह जाँचने के लिए इस्तेमाल करते हैं कि स्कोर सबके लिए लगभग एक जैसा है। | needs human check |
+| Families tested | जाँचे गए परिवार | needs human check |
+| Women | महिलाएँ | needs human check |
+| Men | पुरुष | needs human check |
+| Other gender | अन्य लिंग | needs human check |
+| Village | गाँव | needs human check |
+| Town or city | शहर | needs human check |
+| Place skipped | जगह नहीं बताई | needs human check |
+| The limits | सीमाएँ | needs human check |
+| The AI learned from made-up families, not real ones. The score shows it learned our rules well. It does not prove that the advice is right for every real family. | AI ने काल्पनिक परिवारों से सीखा है, असली परिवारों से नहीं। स्कोर दिखाता है कि उसने हमारे नियम अच्छी तरह सीखे। इससे यह साबित नहीं होता कि सलाह हर असली परिवार के लिए सही है। | needs human check |
+| It knows only four schemes. There are many more. | इसे सिर्फ़ चार योजनाएँ पता हैं। योजनाएँ और भी बहुत हैं। | needs human check |
+| It asks only five questions, so it cannot check every condition. | यह सिर्फ़ पाँच सवाल पूछता है, इसलिए हर शर्त नहीं जाँच सकता। | needs human check |
+| Scheme rules change. Always check the official website. | योजनाओं के नियम बदलते हैं। हमेशा आधिकारिक वेबसाइट देखें। | needs human check |
+
+### Hindi: About
+
+| English | Hindi | Status |
+|---|---|---|
+| About this project | इस प्रोजेक्ट के बारे में | needs human check |
+| An AI Approach to Poverty Reduction | ग़रीबी कम करने का एक AI तरीक़ा | needs human check |
+| A Class XII Artificial Intelligence practical project. | कक्षा XII के आर्टिफ़िशियल इंटेलिजेंस विषय का प्रैक्टिकल प्रोजेक्ट। | needs human check |
+| School | स्कूल | needs human check |
+| Maharishi Vidya Mandir, Avadi | महर्षि विद्या मंदिर, आवडी | needs human check |
+| Class | कक्षा | needs human check |
+| Guided by | मार्गदर्शक | needs human check |
+| Team | टीम | needs human check |
+| Scheme Helper is made by students. It is not linked to the Government of India or to any scheme. | Scheme Helper विद्यार्थियों ने बनाया है। इसका भारत सरकार या किसी योजना से कोई संबंध नहीं है। | needs human check |
+
+### Hindi: Home page
+
+| English | Hindi | Status |
+|---|---|---|
+| Your family may be able to get help. Find out what to check. | आपके परिवार को मदद मिल सकती है। जानिए कि क्या देखना चाहिए। | needs human check |
+| Five easy questions. No name, no login, no fee. Scheme Helper suggests government schemes, says why, and lists the papers to carry. | पाँच आसान सवाल। न नाम, न लॉगिन, न फ़ीस। Scheme Helper सरकारी योजनाएँ सुझाता है, कारण बताता है और ज़रूरी काग़ज़ों की सूची देता है। | needs human check |
+| Example of a chat | बातचीत का उदाहरण | needs human check |
+| Farming | खेती | needs human check |
+| You could check PM-KISAN. | आप PM-KISAN देख सकते हैं। | needs human check |
+| Suggested because you work in farming and you need help with farming. | सुझाव का कारण: आपका काम खेती है और आपको खेती में मदद चाहिए। | needs human check |
+| Poverty has fallen, but help must still reach each family | ग़रीबी घटी है, लेकिन मदद अब भी हर परिवार तक पहुँचनी चाहिए | needs human check |
+| The share of people living in poverty fell between 2015-16 and 2019-21. Still, a family can only use a scheme if it knows about it, understands the rules and has the right papers. | 2015-16 और 2019-21 के बीच ग़रीबी में रहने वाले लोगों का हिस्सा घटा। फिर भी कोई परिवार किसी योजना का फ़ायदा तभी ले सकता है जब उसे योजना का पता हो, नियम समझ में आएँ और सही काग़ज़ हों। | needs human check |
+| of people in India were living in poverty in {years} | भारत के लोग {years} में ग़रीबी में रह रहे थे | needs human check |
+| This counts health, education and living conditions together (multidimensional poverty). | इसमें स्वास्थ्य, शिक्षा और रहन-सहन को एक साथ गिना जाता है (बहुआयामी ग़रीबी)। | needs human check |
+| Source: NITI Aayog, in a PIB release of 17 July 2023 | स्रोत: नीति आयोग, 17 जुलाई 2023 की PIB विज्ञप्ति | needs human check |
+| Answer | जवाब दें | needs human check |
+| Tap your answers to five short questions. You can skip the last one. | पाँच छोटे सवालों के जवाब छूकर चुनें। आख़िरी सवाल छोड़ सकते हैं। | needs human check |
+| See why | कारण देखें | needs human check |
+| A small AI on your device suggests schemes, and a rule check removes wrong ones. | आपके डिवाइस पर चलने वाला छोटा AI योजनाएँ सुझाता है, और नियमों की जाँच ग़लत योजनाएँ हटा देती है। | needs human check |
+| Check | पक्का करें | needs human check |
+| Collect the papers and confirm on the official website or with a local officer. | काग़ज़ जमा करें और आधिकारिक वेबसाइट पर या स्थानीय अधिकारी से पुष्टि करें। | needs human check |
+| The four schemes we cover | हमारी चार योजनाएँ | needs human check |
+| What we promise | हमारे वादे | needs human check |
+| No name, phone number, address, Aadhaar or ID number | नाम, फ़ोन नंबर, पता, आधार या पहचान नंबर नहीं | needs human check |
+| No login, no ads and no tracking | न लॉगिन, न विज्ञापन, न ट्रैकिंग | needs human check |
+| Your answers stay on your device | आपके जवाब आपके डिवाइस पर ही रहते हैं | needs human check |
+| One button deletes everything | एक बटन सब कुछ मिटा देता है | needs human check |
+| Install it like an app | इसे ऐप की तरह इंस्टॉल करें | needs human check |
+| Once installed, it opens like an app and also works without internet. | इंस्टॉल करने के बाद यह ऐप की तरह खुलता है और बिना इंटरनेट के भी चलता है। | needs human check |
+| Your device looks like: {device} | आपका डिवाइस: {device} | needs human check |
+| Choose your device to see the steps. | तरीक़ा देखने के लिए अपना डिवाइस चुनें। | needs human check |
+| Choose a device | डिवाइस चुनें | needs human check |
+| iPhone or iPad | iPhone या iPad | needs human check |
+| Open this website in Microsoft Edge or Google Chrome. | यह वेबसाइट Microsoft Edge या Google Chrome में खोलें। | needs human check |
+| Click the install icon at the right end of the address bar. | एड्रेस बार के दाएँ सिरे पर इंस्टॉल के निशान पर क्लिक करें। | needs human check |
+| Click “Install”. You can then open Scheme Helper from the Start menu. | “Install” पर क्लिक करें। इसके बाद Scheme Helper को Start मेन्यू से खोल सकते हैं। | needs human check |
+| Open this website in Google Chrome. | यह वेबसाइट Google Chrome में खोलें। | needs human check |
+| Tap the menu with three dots near the address bar. | एड्रेस बार के पास तीन बिंदुओं वाला मेन्यू छुएँ। | needs human check |
+| Tap “Install and create shortcut”, then “Install”. Some phones say “Add to Home screen”. | “Install and create shortcut” छुएँ, फिर “Install” छुएँ। कुछ फ़ोन पर “Add to Home screen” लिखा होता है। | needs human check |
+| Open this website in Safari. | यह वेबसाइट Safari में खोलें। | needs human check |
+| Tap the “Share” button. If you do not see it, tap the “Page Menu” button first, then “Share”. | “Share” बटन छुएँ। अगर वह न दिखे, तो पहले “Page Menu” बटन छुएँ, फिर “Share” छुएँ। | needs human check |
+| Scroll down and tap “Add to Home Screen”. | नीचे जाकर “Add to Home Screen” छुएँ। | needs human check |
+| Keep “Open as Web App” on, then tap “Add”. | “Open as Web App” चालू रखें, फिर “Add” छुएँ। | needs human check |
+
+### Hindi: Reasons (they follow "Suggested because")
+
+| English | Hindi | Status |
+|---|---|---|
+| you are under 18 | आपकी उम्र 18 साल से कम है | needs human check |
+| you are 18 to 35 | आपकी उम्र 18 से 35 साल है | needs human check |
+| you are 36 to 59 | आपकी उम्र 36 से 59 साल है | needs human check |
+| you are 60 to 69 | आपकी उम्र 60 से 69 साल है | needs human check |
+| you are 70 or above | आपकी उम्र 70 साल या उससे ज़्यादा है | needs human check |
+| you work in farming | आपका काम खेती है | needs human check |
+| you do daily-wage work | आपका काम दिहाड़ी मज़दूरी है | needs human check |
+| you run a small business | आपका छोटा कारोबार है | needs human check |
+| you are a student | आप विद्यार्थी हैं | needs human check |
+| you are unemployed | आपके पास अभी काम नहीं है | needs human check |
+| you do other work | आपका काम दूसरी तरह का है | needs human check |
+| your family earns up to ₹1.2 lakh a year | आपके परिवार की कमाई साल में ₹1.2 लाख तक है | needs human check |
+| your family earns ₹1.2 lakh to ₹2.5 lakh a year | आपके परिवार की कमाई साल में ₹1.2 लाख से ₹2.5 लाख है | needs human check |
+| your family earns ₹2.5 lakh to ₹4.5 lakh a year | आपके परिवार की कमाई साल में ₹2.5 लाख से ₹4.5 लाख है | needs human check |
+| your family earns ₹4.5 lakh to ₹8 lakh a year | आपके परिवार की कमाई साल में ₹4.5 लाख से ₹8 लाख है | needs human check |
+| your family earns above ₹8 lakh a year | आपके परिवार की कमाई साल में ₹8 लाख से ज़्यादा है | needs human check |
+| you need help with farming | आपको खेती में मदद चाहिए | needs human check |
+| you need help with health | आपको इलाज में मदद चाहिए | needs human check |
+| you need help with education | आपको पढ़ाई में मदद चाहिए | needs human check |
+| you need help with finding work | आपको काम ढूँढने में मदद चाहिए | needs human check |
+| you need help with housing | आपको घर के लिए मदद चाहिए | needs human check |
+| you live in a village | आपका घर गाँव में है | needs human check |
+| you live in a town or city | आपका घर शहर में है | needs human check |
+| you skipped the village or town question | आपने गाँव या शहर वाला सवाल छोड़ दिया | needs human check |
+
+### Hindi: Questions the decision tree asks
+
+| English | Hindi | Status |
+|---|---|---|
+| Are you under 18? | क्या आपकी उम्र 18 साल से कम है? | needs human check |
+| Are you 35 or younger? | क्या आपकी उम्र 35 साल या उससे कम है? | needs human check |
+| Are you 59 or younger? | क्या आपकी उम्र 59 साल या उससे कम है? | needs human check |
+| Are you 69 or younger? | क्या आपकी उम्र 69 साल या उससे कम है? | needs human check |
+| Does your family earn ₹1.2 lakh a year or less? | क्या आपके परिवार की कमाई साल में ₹1.2 लाख या उससे कम है? | needs human check |
+| Does your family earn ₹2.5 lakh a year or less? | क्या आपके परिवार की कमाई साल में ₹2.5 लाख या उससे कम है? | needs human check |
+| Does your family earn ₹4.5 lakh a year or less? | क्या आपके परिवार की कमाई साल में ₹4.5 लाख या उससे कम है? | needs human check |
+| Does your family earn ₹8 lakh a year or less? | क्या आपके परिवार की कमाई साल में ₹8 लाख या उससे कम है? | needs human check |
+| Is your work farming? | क्या आपका काम खेती है? | needs human check |
+| Is your work daily-wage work? | क्या आपका काम दिहाड़ी मज़दूरी है? | needs human check |
+| Do you run a small business? | क्या आपका छोटा कारोबार है? | needs human check |
+| Are you a student? | क्या आप विद्यार्थी हैं? | needs human check |
+| Are you unemployed? | क्या आपके पास अभी काम नहीं है? | needs human check |
+| Did you choose “Other” as your work? | क्या आपने काम के लिए “अन्य” चुना? | needs human check |
+| Is farming your main need? | क्या खेती आपकी मुख्य ज़रूरत है? | needs human check |
+| Is health your main need? | क्या इलाज आपकी मुख्य ज़रूरत है? | needs human check |
+| Is education your main need? | क्या पढ़ाई आपकी मुख्य ज़रूरत है? | needs human check |
+| Is employment your main need? | क्या रोज़गार आपकी मुख्य ज़रूरत है? | needs human check |
+| Is housing your main need? | क्या घर आपकी मुख्य ज़रूरत है? | needs human check |
+| Do you live in a village? | क्या आपका घर गाँव में है? | needs human check |
+| Do you live in a town or city? | क्या आपका घर शहर में है? | needs human check |
+| Did you skip the village or town question? | क्या आपने गाँव या शहर वाला सवाल छोड़ दिया? | needs human check |
+
+### Hindi: Difficult words explained
+
+| English | Hindi | Status |
+|---|---|---|
+| An electronic identity check using Aadhaar, usually with a one-time password or a fingerprint. | आधार से होने वाली इलेक्ट्रॉनिक पहचान जाँच। यह आम तौर पर वन-टाइम पासवर्ड (OTP) या उँगली के निशान से होती है। | needs human check |
+| Land record | ज़मीन का रिकॉर्ड | needs human check |
+| The government paper that shows who owns the land. In Tamil Nadu it is called a patta. | वह सरकारी काग़ज़ जो बताता है कि ज़मीन किसकी है। तमिलनाडु में इसे पट्टा कहते हैं। | needs human check |
+| Farmer ID | Farmer ID (किसान पहचान नंबर) | needs human check |
+| A digital number for a farmer, linked to the land record. | किसान का डिजिटल नंबर, जो ज़मीन के रिकॉर्ड से जुड़ा होता है। | needs human check |
+| The 11-character code of your bank branch. It is printed in your passbook. | आपकी बैंक शाखा का 11 अक्षरों का कोड। यह आपकी पासबुक में छपा होता है। | needs human check |
+| Tenant farmer | बटाईदार या किराये पर खेती करने वाले किसान | needs human check |
+| Someone who farms land that belongs to another person. | जो किसी दूसरे की ज़मीन पर खेती करते हैं। | needs human check |
+| Class IV, Group D and multi-tasking staff | Class IV, Group D और मल्टी-टास्किंग स्टाफ़ | needs human check |
+| Support staff in government offices, such as office helpers. | सरकारी दफ़्तरों के सहायक कर्मचारी, जैसे दफ़्तर के सहायक। | needs human check |
+| ASHA worker | आशा (ASHA) कार्यकर्ता | needs human check |
+| A trained health volunteer in the village or town. | गाँव या शहर की प्रशिक्षित स्वास्थ्य स्वयंसेवक। | needs human check |
+| Anganwadi | आँगनवाड़ी | needs human check |
+| A government centre that cares for young children and mothers. | छोटे बच्चों और माँओं की देखभाल करने वाला सरकारी केंद्र। | needs human check |
+| The health scheme for central government employees and pensioners. | केंद्र सरकार के कर्मचारियों और पेंशन पाने वालों की स्वास्थ्य योजना। | needs human check |
+| Income certificate | आय प्रमाण पत्र | needs human check |
+| A government paper that states your family's yearly income. | वह सरकारी काग़ज़ जिसमें आपके परिवार की सालाना कमाई लिखी होती है। | needs human check |
+| Studies after Class 10. | कक्षा 10 के बाद की पढ़ाई। | needs human check |
+| OBC, EBC and DNT | OBC, EBC और DNT | needs human check |
+| Other Backward Classes, Economically Backward Classes and De-notified Tribes. These are groups named by the government. | अन्य पिछड़ा वर्ग, आर्थिक रूप से पिछड़ा वर्ग और विमुक्त जनजातियाँ। ये सरकार के बताए हुए समूह हैं। | needs human check |
+| Merit scholarship | Merit (योग्यता) छात्रवृत्ति | needs human check |
+| A scholarship given for good marks or a good test result. | अच्छे अंकों या परीक्षा के अच्छे नतीजे पर मिलने वाली छात्रवृत्ति। | needs human check |
+| Welfare scholarship | Welfare (कल्याण) छात्रवृत्ति | needs human check |
+| A scholarship for students from certain groups or low-income families. | कुछ ख़ास समूहों या कम कमाई वाले परिवारों के विद्यार्थियों के लिए छात्रवृत्ति। | needs human check |
+| Recognition of Prior Learning | पहले से सीखे हुनर की मान्यता (Recognition of Prior Learning) | needs human check |
+| A test and a certificate for a skill you already learned at work or at home. | जो हुनर आपने काम पर या घर पर पहले ही सीखा है, उसकी परीक्षा और प्रमाण पत्र। | needs human check |
+| Entry rule | प्रवेश नियम | needs human check |
+| What you need before you can join a course, such as passing Class 8. | कोर्स में शामिल होने से पहले क्या ज़रूरी है, जैसे कक्षा 8 पास होना। | needs human check |
+
+### Hindi: Answers to tap
+
+| English | Hindi | Status |
+|---|---|---|
+| Under 18 | 18 साल से कम | needs human check |
+| 18 to 35 | 18 से 35 | needs human check |
+| 36 to 59 | 36 से 59 | needs human check |
+| 60 to 69 | 60 से 69 | needs human check |
+| 70 or above | 70 या उससे ज़्यादा | needs human check |
+| Daily-wage work | दिहाड़ी मज़दूरी | needs human check |
+| Small business | छोटा कारोबार | needs human check |
+| Student | विद्यार्थी | needs human check |
+| Unemployed | काम नहीं है | needs human check |
+| Other | अन्य | needs human check |
+| Up to ₹1.2 lakh a year | साल में ₹1.2 लाख तक | needs human check |
+| about ₹10,000 a month or less | महीने में लगभग ₹10,000 या कम | needs human check |
+| ₹1.2 lakh to ₹2.5 lakh a year | साल में ₹1.2 लाख से ₹2.5 लाख | needs human check |
+| about ₹10,000 to ₹21,000 a month | महीने में लगभग ₹10,000 से ₹21,000 | needs human check |
+| ₹2.5 lakh to ₹4.5 lakh a year | साल में ₹2.5 लाख से ₹4.5 लाख | needs human check |
+| about ₹21,000 to ₹37,500 a month | महीने में लगभग ₹21,000 से ₹37,500 | needs human check |
+| ₹4.5 lakh to ₹8 lakh a year | साल में ₹4.5 लाख से ₹8 लाख | needs human check |
+| about ₹37,500 to ₹67,000 a month | महीने में लगभग ₹37,500 से ₹67,000 | needs human check |
+| Above ₹8 lakh a year | साल में ₹8 लाख से ज़्यादा | needs human check |
+| more than about ₹67,000 a month | महीने में लगभग ₹67,000 से ज़्यादा | needs human check |
+| Health | इलाज | needs human check |
+| Education | पढ़ाई | needs human check |
+| Employment | रोज़गार | needs human check |
+| Housing | घर | needs human check |
+| Rural (village) | गाँव | needs human check |
+| Urban (town or city) | शहर | needs human check |
+| Skipped | छोड़ दिया | needs human check |
+
+### Hindi: Scheme facts (most important to check)
+
+| English | Hindi | Status |
+|---|---|---|
+| Pradhan Mantri Kisan Samman Nidhi | प्रधानमंत्री किसान सम्मान निधि | needs human check |
+| Income support | आय में मदद | needs human check |
+| ₹6,000 a year for the family, paid into the bank in three parts of ₹2,000. | परिवार को साल में ₹6,000। यह ₹2,000 की तीन किस्तों में बैंक खाते में आता है। | needs human check |
+| Farming families who own farm land in their own name. | वे किसान परिवार जिनके अपने नाम पर खेती की ज़मीन है। | needs human check |
+| The family owns land that is used for farming, and the land record is in the applicant's own name. | परिवार के पास अपनी ज़मीन हो जिस पर खेती होती हो, और ज़मीन का रिकॉर्ड आवेदन करने वाले के अपने नाम पर हो। | needs human check |
+| 'Family' means husband, wife and children under 18. One family gets one payment. | 'परिवार' का मतलब है पति, पत्नी और 18 साल से कम उम्र के बच्चे। एक परिवार को एक ही लाभ मिलता है। | needs human check |
+| Village and town land both count, if it is really being farmed. | गाँव और शहर, दोनों की ज़मीन मानी जाती है, अगर उस पर सच में खेती हो रही हो। | needs human check |
+| e-KYC (an Aadhaar identity check) must be completed. | e-KYC (आधार से पहचान की जाँच) पूरी होनी चाहिए। | needs human check |
+| Tenant farmers and farm workers who do not own the land. | बटाईदार, किराये पर खेती करने वाले किसान और खेत मज़दूर, जिनकी अपनी ज़मीन नहीं है। | needs human check |
+| Families where someone paid income tax in the last assessment year. | वे परिवार जिनमें किसी ने पिछले निर्धारण वर्ष में आयकर दिया हो। | needs human check |
+| Families with a serving or retired government employee, except Class IV, Group D and multi-tasking staff. | वे परिवार जिनमें कोई सरकारी कर्मचारी है या सेवानिवृत्त हुआ है। Class IV, Group D और मल्टी-टास्किंग स्टाफ़ को छूट है। | needs human check |
+| Families with a pensioner who gets ₹10,000 or more a month, with the same exceptions. | वे परिवार जिनमें किसी को महीने में ₹10,000 या उससे ज़्यादा पेंशन मिलती है। ऊपर बताई गई छूट यहाँ भी लागू है। | needs human check |
+| Families of practising doctors, engineers, lawyers, chartered accountants and architects. | पेशे से काम कर रहे डॉक्टर, इंजीनियर, वकील, चार्टर्ड अकाउंटेंट और आर्किटेक्ट के परिवार। | needs human check |
+| Land bought or received after 1 February 2019, unless it was inherited after a death. | 1 फ़रवरी 2019 के बाद ख़रीदी या मिली ज़मीन। किसी की मृत्यु के बाद विरासत में मिली ज़मीन को छूट है। | needs human check |
+| Aadhaar card | आधार कार्ड | needs human check |
+| Bank account details (account number and IFSC), with the account linked to Aadhaar | बैंक खाते की जानकारी (खाता नंबर और IFSC)। खाता आधार से जुड़ा होना चाहिए | needs human check |
+| Land record in your own name | आपके अपने नाम पर ज़मीन का रिकॉर्ड | needs human check |
+| Farmer ID, needed for new applicants in many states. Ask if yours is one of them | Farmer ID (किसान पहचान नंबर)। कई राज्यों में नए आवेदन के लिए यह ज़रूरी है। पूछें कि आपके राज्य में चाहिए या नहीं | needs human check |
+| Mobile number (helpful, not compulsory) | मोबाइल नंबर (हो तो अच्छा, ज़रूरी नहीं) | needs human check |
+| Farmer helpline | किसान हेल्पलाइन | needs human check |
+| The Cabinet has continued the scheme up to 2030-31. | केंद्रीय मंत्रिमंडल ने इस योजना को 2030-31 तक जारी रखा है। | needs human check |
+| The scheme is only for farming families. | यह योजना सिर्फ़ किसान परिवारों के लिए है। | needs human check |
+| Ayushman Bharat PM-JAY | आयुष्मान भारत PM-JAY | needs human check |
+| Ayushman Bharat Pradhan Mantri Jan Arogya Yojana | आयुष्मान भारत प्रधानमंत्री जन आरोग्य योजना | needs human check |
+| Health cover | स्वास्थ्य बीमा | needs human check |
+| Free hospital treatment up to ₹5 lakh a year for the family, at hospitals that are part of the scheme. | परिवार के लिए साल में ₹5 लाख तक अस्पताल में मुफ़्त इलाज, योजना से जुड़े अस्पतालों में। | needs human check |
+| Low-income families on the government's list, and everyone aged 70 or above. | सरकार की सूची में शामिल कम कमाई वाले परिवार, और 70 साल या उससे ज़्यादा उम्र के सभी लोग। | needs human check |
+| Aged 70 or above: you can get the card whatever your income is. | 70 साल या उससे ज़्यादा उम्र: आपकी कमाई कितनी भी हो, कार्ड मिल सकता है। | needs human check |
+| Below 70: your family must be on the official list. It is based on a 2011 survey of living conditions and type of work, plus families added later. | 70 साल से कम उम्र: आपका परिवार आधिकारिक सूची में होना चाहिए। यह सूची रहन-सहन और काम के बारे में 2011 के सर्वे से बनी है। बाद में कुछ और परिवार भी जोड़े गए। | needs human check |
+| Families of ASHA and Anganwadi workers and helpers are also covered. | आशा और आँगनवाड़ी कार्यकर्ताओं और सहायिकाओं के परिवार भी शामिल हैं। | needs human check |
+| Aadhaar e-KYC (an identity check) is needed to get the card. | कार्ड पाने के लिए आधार e-KYC (पहचान की जाँच) ज़रूरी है। | needs human check |
+| Low income alone is not enough below age 70. If the family is not on the list, the card is not given. | 70 साल से कम उम्र में सिर्फ़ कम कमाई होना काफ़ी नहीं है। अगर परिवार सूची में नहीं है, तो कार्ड नहीं मिलता। | needs human check |
+| Treatment is free only at hospitals that have joined the scheme. | इलाज सिर्फ़ योजना से जुड़े अस्पतालों में मुफ़्त है। | needs human check |
+| People aged 70 or above with another government health scheme such as CGHS must choose one. The choice cannot be changed back. | 70 साल या उससे ज़्यादा उम्र के जिन लोगों के पास CGHS जैसी कोई दूसरी सरकारी स्वास्थ्य योजना है, उन्हें एक ही चुननी होगी। यह चुनाव बाद में बदला नहीं जा सकता। | needs human check |
+| Aadhaar card. For people aged 70 or above, this is the only document needed | आधार कार्ड। 70 साल या उससे ज़्यादा उम्र के लोगों के लिए बस यही एक काग़ज़ काफ़ी है | needs human check |
+| The mobile phone linked to your Aadhaar, for the one-time password | आधार से जुड़ा मोबाइल फ़ोन, वन-टाइम पासवर्ड (OTP) के लिए | needs human check |
+| Tamil Nadu | तमिलनाडु | needs human check |
+| Tamil Nadu also has the Chief Minister's Comprehensive Health Insurance Scheme (CMCHIS). Its website says the family income must be below ₹1.2 lakh a year, and asks for an income certificate, the family ration card and Aadhaar. | तमिलनाडु में मुख्यमंत्री व्यापक स्वास्थ्य बीमा योजना (CMCHIS) भी है। उसकी वेबसाइट के अनुसार परिवार की कमाई साल में ₹1.2 लाख से कम होनी चाहिए। उसके लिए आय प्रमाण पत्र, परिवार का राशन कार्ड और आधार माँगा जाता है। | needs human check |
+| PM-JAY helpline (free, 24 hours) | PM-JAY हेल्पलाइन (मुफ़्त, 24 घंटे) | needs human check |
+| Cards are being issued now. | कार्ड अभी बनाए जा रहे हैं। | needs human check |
+| People aged 70 or above qualify at any income (official). Below 70, the scheme is meant for poorer families, but there is no official income figure, so we use ₹2.5 lakh a year as our own cut-off. | 70 साल या उससे ज़्यादा उम्र के लोग किसी भी कमाई पर पात्र हैं (आधिकारिक नियम)। 70 से कम उम्र में यह योजना ग़रीब परिवारों के लिए है, लेकिन कमाई की कोई आधिकारिक सीमा नहीं है। इसलिए साल में ₹2.5 लाख की सीमा हमने ख़ुद रखी है। | needs human check |
+| Scholarships | छात्रवृत्ति | needs human check |
+| Scholarships on the National Scholarship Portal (NSP) | राष्ट्रीय छात्रवृत्ति पोर्टल (NSP) की छात्रवृत्तियाँ | needs human check |
+| Education | शिक्षा | needs human check |
+| Money for studies, paid into the student's bank account. For example, ₹12,000 a year for selected Class 9 to 12 students, or for the first three years of college. | पढ़ाई के लिए पैसे, जो विद्यार्थी के बैंक खाते में आते हैं। उदाहरण: चुने गए कक्षा 9 से 12 के विद्यार्थियों को, या कॉलेज के पहले तीन साल के लिए, साल में ₹12,000। | needs human check |
+| School and college students from families below the income limit of each scholarship. | स्कूल और कॉलेज के वे विद्यार्थी जिनके परिवार की कमाई हर छात्रवृत्ति की तय सीमा से कम है। | needs human check |
+| You are studying in a school, college or course that the scholarship accepts. | आप ऐसे स्कूल, कॉलेज या कोर्स में पढ़ रहे हों जिसे वह छात्रवृत्ति मानती है। | needs human check |
+| Family income is below the scholarship's limit. Examples: ₹2.5 lakh (post-matric, OBC/EBC/DNT), ₹3.5 lakh (NMMSS, Class 9 to 12), ₹4.5 lakh (PM-USP, college), ₹8 lakh (AICTE Pragati, for girls in technical degree courses). | परिवार की कमाई छात्रवृत्ति की सीमा से कम हो। उदाहरण: ₹2.5 लाख (post-matric, OBC/EBC/DNT), ₹3.5 लाख (NMMSS, कक्षा 9 से 12), ₹4.5 लाख (PM-USP, कॉलेज), ₹8 लाख (AICTE Pragati, तकनीकी डिग्री कोर्स की लड़कियों के लिए)। | needs human check |
+| Some scholarships also need good marks or a selection test. | कुछ छात्रवृत्तियों के लिए अच्छे अंक या चयन परीक्षा भी ज़रूरी है। | needs human check |
+| You need a One Time Registration (OTR) number from the portal before applying. | आवेदन से पहले पोर्टल से वन टाइम रजिस्ट्रेशन (OTR) नंबर लेना होता है। | needs human check |
+| You can take one merit scholarship at a time. You may also apply for welfare scholarships if you meet their rules. | एक समय में एक ही merit (योग्यता) छात्रवृत्ति ले सकते हैं। नियम पूरे करने पर welfare (कल्याण) छात्रवृत्तियों के लिए भी आवेदन कर सकते हैं। | needs human check |
+| The PM-USP college scholarship does not cover distance, correspondence or diploma courses. | PM-USP कॉलेज छात्रवृत्ति दूरस्थ शिक्षा, पत्राचार या डिप्लोमा कोर्स के लिए नहीं है। | needs human check |
+| Applications close on a fixed date. Each scholarship has its own last date. | आवेदन तय तारीख़ पर बंद हो जाते हैं। हर छात्रवृत्ति की अपनी आख़िरी तारीख़ होती है। | needs human check |
+| Aadhaar number, or Aadhaar enrolment number | आधार नंबर, या आधार नामांकन नंबर | needs human check |
+| A working mobile number, linked to Aadhaar | आधार से जुड़ा चालू मोबाइल नंबर | needs human check |
+| Bank account in the student's name, linked to Aadhaar | विद्यार्थी के नाम पर बैंक खाता, जो आधार से जुड़ा हो | needs human check |
+| Family income certificate | परिवार का आय प्रमाण पत्र | needs human check |
+| Mark sheet of the last exam passed | पिछली पास की हुई परीक्षा की अंक सूची | needs human check |
+| Caste or category certificate, only if it applies to you | जाति या वर्ग प्रमाण पत्र, सिर्फ़ अगर आप पर लागू हो | needs human check |
+| Disability certificate, only if it applies to you | दिव्यांगता प्रमाण पत्र, सिर्फ़ अगर आप पर लागू हो | needs human check |
+| NSP helpdesk (8 am to 8 pm, except government holidays) | NSP हेल्पडेस्क (सुबह 8 से रात 8 बजे तक, सरकारी छुट्टियों को छोड़कर) | needs human check |
+| NSP helpdesk email | NSP हेल्पडेस्क ईमेल | needs human check |
+| For 2026-27, many scholarships on the portal close on 31 December 2026. Some have already closed. | 2026-27 के लिए पोर्टल की कई छात्रवृत्तियाँ 31 दिसंबर 2026 को बंद हो रही हैं। कुछ पहले ही बंद हो चुकी हैं। | needs human check |
+| The 2026-27 dates have probably passed. The portal opened on 1 June in 2026, so check it for the new dates. | 2026-27 की तारीख़ें शायद निकल चुकी हैं। 2026 में पोर्टल 1 जून को खुला था, इसलिए नई तारीख़ें वहीं देखें। | needs human check |
+| Scholarships are only for students. A parent can choose education as the need for a child. | छात्रवृत्तियाँ सिर्फ़ विद्यार्थियों के लिए हैं। माता-पिता अपने बच्चे के लिए पढ़ाई को ज़रूरत चुन सकते हैं। | needs human check |
+| ₹8 lakh is the highest family income limit we found in the scholarship rules we read. | हमने जो छात्रवृत्ति नियम पढ़े, उनमें परिवार की कमाई की सबसे ऊँची सीमा ₹8 लाख है। | needs human check |
+| Pradhan Mantri Kaushal Vikas Yojana 4.0 | प्रधानमंत्री कौशल विकास योजना 4.0 | needs human check |
+| Skill training | हुनर की ट्रेनिंग | needs human check |
+| Free short training for a job skill, with a certificate. Courses usually last 300 to 600 hours. | किसी काम के हुनर की मुफ़्त छोटी ट्रेनिंग, प्रमाण पत्र के साथ। कोर्स आम तौर पर 300 से 600 घंटे के होते हैं। | needs human check |
+| Young people who have left school or college, or are out of work, and want to learn a job skill. | वे युवा जिन्होंने स्कूल या कॉलेज छोड़ दिया है, या जिनके पास काम नहीं है, और जो कोई हुनर सीखना चाहते हैं। | needs human check |
+| Age 15 to 45 for the short training courses. | छोटी ट्रेनिंग के लिए उम्र 15 से 45 साल। | needs human check |
+| Age 18 to 59 to get a certificate for a skill you already have (called Recognition of Prior Learning). | पहले से आने वाले हुनर का प्रमाण पत्र पाने के लिए उम्र 18 से 59 साल (इसे पहले से सीखे हुनर की मान्यता कहते हैं)। | needs human check |
+| Indian citizen with a valid Aadhaar. | भारतीय नागरिक, जिनके पास मान्य आधार हो। | needs human check |
+| You meet the entry rule of the course you choose, for example a school class passed. | आप चुने हुए कोर्स का प्रवेश नियम पूरा करते हों, जैसे कोई कक्षा पास होना। | needs human check |
+| People aged 60 or above. | 60 साल या उससे ज़्यादा उम्र के लोग। | needs human check |
+| A certificate does not promise a job. | प्रमाण पत्र नौकरी मिलने का वादा नहीं है। | needs human check |
+| School or college certificate, if the course asks for one | स्कूल या कॉलेज का प्रमाण पत्र, अगर कोर्स में माँगा जाए | needs human check |
+| This phase (4.0) was still running on 24 December 2026, but it may end soon. Ask the training centre if new courses are open before you travel. | यह चरण (4.0) 24 दिसंबर 2026 को भी चल रहा था, लेकिन जल्द ख़त्म हो सकता है। जाने से पहले ट्रेनिंग सेंटर से पूछ लें कि नए कोर्स खुले हैं या नहीं। | needs human check |
+| This phase (4.0) may have ended. Check the official site for a new phase before you travel. | यह चरण (4.0) शायद ख़त्म हो चुका है। जाने से पहले आधिकारिक वेबसाइट पर देखें कि नया चरण आया है या नहीं। | needs human check |
+| Short training is for ages 15 to 45, and skill certification for ages 18 to 59. | छोटी ट्रेनिंग 15 से 45 साल की उम्र के लिए है, और हुनर का प्रमाण पत्र 18 से 59 साल के लिए। | needs human check |
+| The scheme is for people who are out of work or want a job skill. | यह योजना उन लोगों के लिए है जिनके पास काम नहीं है या जो कोई हुनर सीखना चाहते हैं। | needs human check |
+
+### Hindi: Training and jobs: facts
+
+| English | Hindi | Status |
+|---|---|---|
+| Apprenticeship (PM-NAPS) | अप्रेंटिसशिप (PM-NAPS) | needs human check |
+| Learn a job at a real workplace and earn a monthly stipend while you learn. For ages 14 to 35. | असली काम की जगह पर काम सीखें और सीखते हुए हर महीने वज़ीफ़ा पाएँ। 14 से 35 साल की उम्र के लिए। | needs human check |
+| Jan Shikshan Sansthan (JSS) | जन शिक्षण संस्थान (JSS) | needs human check |
+| Low-cost job training close to home, with flexible timings. Mainly for women, rural youth and low-income families. For ages 15 to 45. | घर के पास, सुविधा के समय पर, कम फ़ीस में काम की ट्रेनिंग। ख़ासकर महिलाओं, गाँव के युवाओं और कम कमाई वाले परिवारों के लिए। 15 से 45 साल की उम्र के लिए। | needs human check |
+| National Career Service (NCS) | राष्ट्रीय करियर सेवा (NCS) | needs human check |
+| A free government service for job search, career advice and job fairs. NCS never charges a fee, so do not pay anyone who asks for one. | नौकरी खोजने, करियर की सलाह और रोज़गार मेलों के लिए मुफ़्त सरकारी सेवा। NCS कभी फ़ीस नहीं लेती, इसलिए पैसे माँगने वाले किसी को भी पैसे न दें। | needs human check |
+| Krishi Vigyan Kendra (KVK) | कृषि विज्ञान केंद्र (KVK) | needs human check |
+| Farm science centres that train farmers in better farming methods. Ask your agriculture office where the nearest one is. | खेती के विज्ञान केंद्र, जो किसानों को बेहतर खेती के तरीक़े सिखाते हैं। अपने कृषि दफ़्तर से पूछें कि सबसे पास का केंद्र कहाँ है। | needs human check |
+| SWAYAM online courses | SWAYAM ऑनलाइन कोर्स | needs human check |
+| Free online courses from Class 9 to post-graduation. The course is free, but the certificate exam has a fee. | कक्षा 9 से पोस्ट-ग्रेजुएशन तक मुफ़्त ऑनलाइन कोर्स। कोर्स मुफ़्त है, लेकिन प्रमाण पत्र की परीक्षा की फ़ीस लगती है। | needs human check |
