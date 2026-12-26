@@ -103,8 +103,8 @@ async function answer(language, picks, remember = false) {
   await tap(`main button[lang=${language}]`)
   await until('the language', () => run(`document.documentElement.lang === '${language}'`))
   if (remember) await tap('main input[type=checkbox]')
-  await tap('main .actions .button')
   let last = await run("document.querySelector('main h1').textContent")
+  await tap('main .actions .button')
   for (const [i, pick] of picks.entries()) {
     await at(`#/questions/${i + 1}`)
     // The address changes a moment before the words do. Without this line we could tap where the last question was.
