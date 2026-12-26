@@ -80,11 +80,11 @@ const at = (hash) => until(hash, () => run(`location.hash === '${hash}' && !!doc
 /** Taps the glass of the phone at the middle of an element, like a finger. */
 let corner // where our page starts on the screen (below the clock) and how many dots make one CSS pixel
 async function tap(selector, number = 0) {
-  corner ??= await (async () => {
+  corner ??= await until('the place of our page on the screen', async () => { // Android refuses while something still moves
     phone('uiautomator dump /sdcard/view.xml')
     const [, left, top] = phone('cat /sdcard/view.xml').match(/class="android\.webkit\.WebView"[^>]*bounds="\[(\d+),(\d+)\]/)
     return { left: Number(left), top: Number(top), dots: await run('devicePixelRatio') }
-  })()
+  })
   const [x, y] = await run(`(async () => {
     const element = document.querySelectorAll(${JSON.stringify(selector)})[${number}]
     element.scrollIntoView({ block: 'center', behavior: 'instant' })
@@ -227,7 +227,10 @@ await part('Remember and Delete', async () => {
 
 await part('Links', async () => {
   await run("document.querySelector('main button[lang=en]').click()")
-  const started = () => phone('logcat -d -s ActivityTaskManager:I').split('\n').filter((line) => line.includes('START') && line.includes('act=android.intent.action.VIEW'))
+  // Android writes down who starts what. A browser often starts a second screen of its own, so we count only our app.
+  const us = phone(`dumpsys package ${APP}`).match(/(?:userId|appId)=(\d+)/)[1]
+  const all = () => phone('logcat -d -s ActivityTaskManager:I').split('\n').filter((line) => line.includes('START') && line.includes('act=android.intent.action.VIEW'))
+  const started = () => all().filter((line) => new RegExp(`from uid ${us}\\b`).test(line))
   for (const [screen, start] of [['scheme/pm_kisan', 'https://pmkisan.gov.in'], ['scheme/pm_jay', 'https://'], ['help', 'tel:'], ['help', 'mailto:']]) {
     phone('logcat -c')
     await run(`location.hash = '#/${screen}'`)
@@ -236,7 +239,7 @@ await part('Links', async () => {
     if (there) await tap(`main a[href^="${start}"]`)
     await sleep(1500)
     const lines = started()
-    check(`a ${start} link leaves the app`, there && lines.length === 1 && lines[0].includes(start.split(':')[0]), lines[0]?.match(/dat=\S+/)?.[0] ?? 'nothing opened')
+    check(`a ${start} link leaves the app`, there && lines.length === 1 && lines[0].includes(start.split(':')[0]), `${lines[0]?.match(/dat=\S+/)?.[0] ?? 'nothing opened'} (started by us: ${lines.length}, by the browser: ${all().length - lines.length})`)
     if (start.endsWith('.in')) picture('6-official-link')
     phone(`am start -W -n ${APP}/school.schemehelper.MainActivity`)
     await sleep(500)
@@ -246,7 +249,7 @@ await part('Links', async () => {
   await run(`for (const bad of ['https://example.com/', 'http://pmkisan.gov.in/', 'intent://x#Intent;scheme=https;end', 'market://details?id=x', 'tel:*21*1#']) {
     const link = document.body.appendChild(document.createElement('a')); link.href = bad; link.target = '_blank'; link.click(); link.remove() }`)
   await sleep(1500)
-  check('other links are refused', started().length === 0 && await run("location.origin === 'https://localhost'"), started().join(' '))
+  check('other links are refused', all().length === 0 && await run("location.origin === 'https://localhost'"), all().join(' '))
 })
 
 await part('The smallest phone, and large letters', async () => {
