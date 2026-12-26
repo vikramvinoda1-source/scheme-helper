@@ -29,7 +29,7 @@ The words differ a little from phone to phone.
 
 ## What was tested
 
-On 26 December 2026, GitHub installed the finished `.apk` on two **simulated** phones, Android 12 and Android 17, and used it with real taps. Every check that we had then passed on both. A later check for used data fails on Android 17, see "A download that we cannot stop" below.
+On 27 December 2026, GitHub installed the finished `.apk` on two **simulated** phones, Android 12 and Android 17, and used it with real taps. Every check passed on both (build 13):
 
 - In aeroplane mode, all five questions and the suggestions work in English, Tamil and Hindi.
 - Turning the phone keeps the answers. Back goes one screen back, and on the first screen it closes the app.
@@ -38,20 +38,20 @@ On 26 December 2026, GitHub installed the finished `.apk` on two **simulated** p
 - With the internet on, Android still blocks the app's own connections.
 - On a screen 320 pixels wide, every screen fits, even with letters twice as large.
 
-We also looked at the pictures from both phones. The clock and battery are easy to read, and the round icon is clear. The pictures showed one mistake that the checks had missed: on Android 12, one Tamil sentence contained the English word "and". That phone does not know how to join a list in Tamil. Now the app brings these words itself, and the tests look for English words on Tamil and Hindi screens. **Use build 5 or newer.** Older builds have this mistake, and build 4 stops at the suggestions on Android 12.
+We also looked at the pictures from both phones. The clock and battery are easy to read, and the round icon is clear. The pictures showed one mistake that the checks had missed: on Android 12, one Tamil sentence contained the English word "and". That phone does not know how to join a list in Tamil. Now the app brings these words itself, and the tests look for English words on Tamil and Hindi screens. **Use build 13.** Builds before 5 have this mistake, and build 4 stops at the suggestions on Android 12.
 
 With letters 1.3 times as large on a screen 320 pixels wide, some long Tamil words break in the middle. They stay readable.
 
 **A download that we cannot stop.** On Android 17, opening the app with the internet on adds about 3 MB of data to our app, although it has no internet permission. We measured it step by step:
 
-- With the app closed: 0 bytes. After opening and using it online: about 3 million bytes. On Android 12: 0 bytes.
+- With the app closed: 0 bytes. After the first opening online: about 3 million bytes. After the second opening: nothing more, because the phone keeps the font. On Android 12: always 0 bytes.
 - Android's diary shows what it is. Google Play services downloads an emoji font from `fonts.gstatic.com` for our app.
 - Two parts asked for this font. One was a ready-made part of our app. We took it out in build 12, but the data stayed the same.
 - The other one is Android's own WebView, which shows our pages. Its public source code asks for a fixed list of Google fonts when it starts. We found no setting with which an app can stop that.
 - The request names a font. It contains no answers. Google can still see that a phone asked for the font.
 - Three attempts to connect with the app's own rights failed, so the app itself cannot send anything.
 
-In aeroplane mode nothing is downloaded, and the app works the same. We have not measured whether the font is downloaded again at the next start.
+In aeroplane mode nothing is downloaded, and the app works the same. The test accepts only files from Google's font server, and only as much data as they need. Any other data makes it fail.
 
 Not tested yet: a real phone, Android 8 to 11, and TalkBack (the screen reader).
 
