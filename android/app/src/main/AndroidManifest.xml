@@ -5,7 +5,8 @@
   There is no "uses-permission" line on purpose. Without the INTERNET permission, Android itself makes sure that
   this app cannot send anything. Official links still work, because the phone's own browser opens them.
 -->
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <!-- allowBackup and dataExtractionRules: saved answers are never copied to a Google account or to a new phone. -->
     <application
@@ -28,6 +29,19 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!--
+          A ready-made part of AndroidX asks Google Play services for the newest emoji font at every start. Play services
+          then downloads it for us (2.8 MB from fonts.gstatic.com), although our app has no internet permission.
+          We promise "no outside requests", and our pages bring their own fonts, so this part is taken out.
+        -->
+        <provider
+            android:name="androidx.startup.InitializationProvider"
+            android:authorities="${applicationId}.androidx-startup"
+            android:exported="false"
+            tools:node="merge">
+            <meta-data android:name="androidx.emoji2.text.EmojiCompatInitializer" tools:node="remove" />
+        </provider>
 
         <!-- Android's WebView (the part that shows our pages) must not send usage reports to Google. -->
         <meta-data android:name="android.webkit.WebView.MetricsOptOut" android:value="true" />

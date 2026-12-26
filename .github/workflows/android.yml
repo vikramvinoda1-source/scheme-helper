@@ -29,7 +29,7 @@ jobs:
       - name: Test the link rule, look for mistakes and build the .apk
         working-directory: android
         run: JAVA_HOME="$JAVA_HOME_21_X64" sh ./gradlew --no-daemon --console=plain :app:testDebugUnitTest :app:lintDebug :app:assembleDebug
-      - name: Name the file, and stop if the app asks for any permission
+      - name: Name the file, and stop if the app asks for any permission or for an emoji font
         run: |
           file="SchemeHelper-$(node -p 'require("./package.json").version')-Android.apk"
           mkdir finished
@@ -39,6 +39,11 @@ jobs:
           # AndroidX adds one private permission that only our own app can use. Any other one is a mistake.
           if "$tool" dump permissions "finished/$file" | grep "uses-permission" | grep -v "schemehelper.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"; then
             echo "The app asks for a permission. We promise that it needs none."; exit 1
+          fi
+          "$tool" dump xmltree --file AndroidManifest.xml "finished/$file" > manifest.txt
+          grep -q "MainActivity" manifest.txt # so an empty answer cannot pass
+          if grep "EmojiCompatInitializer" manifest.txt; then
+            echo "The app would let Google Play services download an emoji font. See AndroidManifest.xml."; exit 1
           fi
           cd finished
           { echo "**$file**"; echo; echo "Fingerprint (SHA-256): \`$(sha256sum "$file" | cut -d' ' -f1)\`"; } >> "$GITHUB_STEP_SUMMARY"

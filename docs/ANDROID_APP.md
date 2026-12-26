@@ -42,7 +42,13 @@ We also looked at the pictures from both phones. The clock and battery are easy 
 
 With letters 1.3 times as large on a screen 320 pixels wide, some long Tamil words break in the middle. They stay readable.
 
-**One open question.** In build 5, Android 17's own page about our app said "Mobile data usage: 2.81 MB". Android 12 said "No data used". Our app has no internet permission, so it should not be able to use any data itself. We do not know yet who used it. `scripts/try_android.mjs` has a new check that measures this step by step, but it has not run yet.
+**A download that we did not want.** After build 5, Android 17's own page about our app said "Mobile data usage: 2.81 MB", although the app has no internet permission. We measured it step by step:
+
+- With the app closed: 0 bytes. After opening and using it online: about 2.95 million bytes. On Android 12: 0 bytes.
+- Android's diary showed why. A ready-made part of our app asked Google Play services for the newest emoji font, and Play services downloaded it from `fonts.gstatic.com`.
+- Three attempts to connect with the app's own rights failed, so the app itself cannot send anything.
+
+We took that part out in `AndroidManifest.xml`. The build stops if it comes back. **This fix has not been measured on a phone yet. Builds 1 to 10 still load the font.**
 
 Not tested yet: a real phone, Android 8 to 11, and TalkBack (the screen reader).
 
