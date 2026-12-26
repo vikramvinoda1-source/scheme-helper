@@ -104,8 +104,12 @@ async function answer(language, picks, remember = false) {
   await until('the language', () => run(`document.documentElement.lang === '${language}'`))
   if (remember) await tap('main input[type=checkbox]')
   await tap('main .actions .button')
+  let last = await run("document.querySelector('main h1').textContent")
   for (const [i, pick] of picks.entries()) {
     await at(`#/questions/${i + 1}`)
+    // The address changes a moment before the words do. Without this line we could tap where the last question was.
+    last = await until('the next question', () => run(`((now) => now !== ${JSON.stringify(last)} && now)(document.querySelector('main h1').textContent)`))
+    await sleep(100)
     await until('the answers', () => run("document.querySelectorAll('.options .choice').length > 1"))
     await tap('.options .choice', pick)
   }
@@ -318,10 +322,14 @@ await part('With internet: the app still cannot reach it', async () => {
   const online = await until('the internet', async () => phone('dumpsys connectivity').includes('&VALIDATED') && 'yes', 40).catch(() => 'no')
   await sleep(10_000)
   const closed = measure('online, with the app closed')
+  phone('logcat -c')
   await openApp()
   await answer('ta', [2, 0, 0, 0, 0])
   await sleep(10_000)
   const used = measure('online, after using the app')
+  // Another program could load something for us, for example Google Play services. Android's diary shows who did what.
+  const diary = phone('logcat -d').split('\n').filter((line) => /FontLog|emoji|safe.?browsing|safetynet/i.test(line) || (line.includes(APP) && /font|download|http|network/i.test(line)))
+  console.log(`     ${diary.length} lines about fonts, emoji and safe browsing${diary.slice(0, 30).map((line) => `\n       ${line.slice(0, 260)}`).join('')}`)
   console.log(`     other apps with our number ${ourNumber}: ${phone(`pm list packages --uid ${ourNumber}`).split('\n').filter((line) => !line.includes(APP)).join(' ') || 'none'}`)
   check('using the app with internet adds no data', used.ours === closed.ours && used.all > 0, `${used.ours - closed.ours} bytes`)
   // We also knock on the door ourselves: once with the rights of our app, once with those of the test tool.
