@@ -98,13 +98,25 @@ final class IPhoneTest: XCTestCase {
             .matching(NSPredicate(format: "elementType IN %@ AND label BEGINSWITH %@", kinds, text)).firstMatch
     }
     func isChosen(_ button: XCUIElement) -> Bool { button.exists && "\(button.value ?? "")" == "1" }
+    /** While a page is still moving, iOS uses a tap only to stop it. */
+    func waitUntilStill(_ button: XCUIElement) {
+        var last = button.frame
+        for _ in 0..<20 {
+            pause(0.3)
+            let now = button.frame
+            if now == last { return }
+            last = now
+        }
+    }
     @discardableResult
     func press(_ text: String) -> Bool {
         let button = control(text)
         guard button.waitForExistence(timeout: 15) else { note("     not found: \(text)"); return false }
         for _ in 0..<10 {
-            if button.isHittable { break }
-            if button.frame.midY > home.frame.height / 2 { page.swipeUp(velocity: .slow) } else { page.swipeDown(velocity: .slow) }
+            waitUntilStill(button)
+            let middle = button.frame.midY
+            if middle > 0 && middle < home.frame.height && button.isHittable { break }
+            if middle > home.frame.height / 2 { page.swipeUp(velocity: .slow) } else { page.swipeDown(velocity: .slow) }
         }
         button.tap()
         return true
@@ -160,7 +172,9 @@ final class IPhoneTest: XCTestCase {
         XCUIDevice.shared.press(.home)
         let icon = home.icons.matching(NSPredicate(format: "label == 'Scheme Helper'")).firstMatch
         guard icon.waitForExistence(timeout: 10) else { check("the icon is on the Home Screen", false); tree(home); return false }
-        for _ in 0..<4 where !icon.isHittable { home.swipeLeft() }
+        pause(2)
+        if !icon.isHittable { XCUIDevice.shared.press(.home); pause(2) } // back to the first page of the Home Screen
+        for _ in 0..<4 where !icon.isHittable { home.swipeLeft(); pause(1) }
         icon.tap()
         pause(3)
         if Self.installed == nil {
@@ -231,13 +245,16 @@ final class IPhoneTest: XCTestCase {
             pause(1)
         }
         pause(2)
+        if UIDevice.current.userInterfaceIdiom == .phone { // on an iPad, the list is a small window that cannot be moved like this
+            for _ in 0..<4 where !(add.exists && add.isHittable) { safari.swipeUp(); pause(1) }
+        }
         if !add.exists && more.exists { note("     tapped \"View More\" first"); more.tap(); pause(2); picture("2-share-more") }
         for _ in 0..<6 where !(add.exists && add.isHittable) { safari.swipeUp(); pause(1) }
         guard check("\"Add to Home Screen\" is in the list", add.exists && add.isHittable) else { picture("failed-list"); return tree(safari, pages: false) }
         add.tap()
         let asApp = safari.switches.matching(NSPredicate(format: "label BEGINSWITH 'Open as Web App'")).firstMatch
-        _ = asApp.waitForExistence(timeout: 10)
-        check("\"Open as Web App\" is already on", asApp.exists && "\(asApp.value ?? "")" == "1")
+        let shown = asApp.waitForExistence(timeout: 40)
+        check("\"Open as Web App\" is already on", isChosen(asApp), shown ? "" : "not shown")
         picture("3-add")
         let name = safari.textFields.matching(NSPredicate(format: "value == 'Scheme Helper'")).firstMatch
         check("the suggested name is \"Scheme Helper\"", name.waitForExistence(timeout: 5))
@@ -296,7 +313,7 @@ final class IPhoneTest: XCTestCase {
             press(en.agree)
             press(en.answers["age_group"]!["36_59"]!)
             press(en.answers["occupation"]!["farming"]!)
-            _ = one(en.questions["income_range"]!).waitForExistence(timeout: 10)
+            check("two questions answered", one(en.questions["income_range"]!).waitForExistence(timeout: 10))
         }
         guard openInstalled() else { return }
         guard check("it opens", one(en.agree).waitForExistence(timeout: 30)) else { return tree(page) }
@@ -310,8 +327,10 @@ final class IPhoneTest: XCTestCase {
         closeInstalled()
         openInstalled()
         let kept = one(en.goOn).waitForExistence(timeout: 30)
-        if kept { press(en.goOn) }
-        check("\"Remember\" on: after closing, the answers are still there", kept && one(en.questions["income_range"]!).waitForExistence(timeout: 10))
+        check("\"Remember\" on: after closing, it offers \"\(en.goOn)\"", kept)
+        if !kept { tree(page) }
+        press(en.goOn)
+        check("and it goes on with the third question", one(en.questions["income_range"]!).waitForExistence(timeout: 10))
         press(en.remove)
         check("\"Delete my answers\" says that nothing is saved", one(en.removed).waitForExistence(timeout: 10))
         closeInstalled()
@@ -340,28 +359,28 @@ final class IPhoneTest: XCTestCase {
         pause(2)
         press(en.details["pm_kisan"]!)
         guard check("the details open", control(en.official).waitForExistence(timeout: 10)) else { return tree(page) }
-        let before = Set(ask("apps").components(separatedBy: " "))
-        press(en.official)
         let viewer = XCUIApplication(bundleIdentifier: "com.apple.SafariViewService") // Safari's window inside other apps
-        let names = NSPredicate(format: "label IN {'Done', 'Close'}")
-        let close = [page, viewer].map { $0.buttons.matching(names).firstMatch }
-        var inSafari = false
-        for _ in 0..<20 {
-            inSafari = safari.state == .runningForeground
-            if inSafari || close.contains(where: { $0.exists }) { break }
+        let wasOpen = viewer.state == .runningForeground
+        press(en.official)
+        var inSafari = false, inWindow = false
+        for _ in 0..<20 where !inSafari && !inWindow {
             pause(1)
+            inSafari = safari.state == .runningForeground
+            inWindow = !wasOpen && viewer.state == .runningForeground
         }
+        check("the official link opens outside our pages", inSafari || inWindow, inSafari ? "in Safari" : inWindow ? "in Safari's window inside our app" : "was open before: \(wasOpen)")
+        pause(5)
         picture("8-link")
-        let inside = close.first { $0.exists }
-        check("the official link opens outside our pages", inside != nil || inSafari, inSafari ? "in Safari" : inside != nil ? "in a window with \"\(inside!.label)\"" : "")
-        if inside == nil && !inSafari {
-            note("     new apps after the tap: \(Set(ask("apps").components(separatedBy: " ")).subtracting(before).sorted())")
-            note("     our app \(page.state.rawValue), Safari \(safari.state.rawValue), its window \(viewer.state.rawValue) (4 = in front)")
-            note("     the link: \(control(en.official).frame), can be tapped: \(control(en.official).isHittable)")
-            tree(page, pages: false)
-            tree(home)
+        if inSafari {
+            page.activate()
+        } else {
+            let names = NSPredicate(format: "label CONTAINS[c] 'close' OR label CONTAINS[c] 'done' OR identifier CONTAINS[c] 'close' OR identifier CONTAINS[c] 'done'")
+            let close = [viewer, page].map { $0.buttons.matching(names).firstMatch }.first { $0.exists }
+            check("there is a button to come back", close != nil, close.map { "\"\($0.label)\"" } ?? "")
+            if let close { close.tap() } else { tree(viewer, pages: false); tree(page, pages: false) }
+            pause(2)
+            check("the window is closed again", viewer.state != .runningForeground)
         }
-        if inSafari { page.activate() } else { inside?.tap() }
         check("and afterwards the details are still there", control(en.official).waitForExistence(timeout: 10))
     }
 }
