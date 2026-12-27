@@ -1,4 +1,5 @@
 import react from '@vitejs/plugin-react'
+import { createHash } from 'node:crypto'
 import type { Plugin } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 import { defineConfig } from 'vitest/config'
@@ -6,10 +7,22 @@ import en from './src/i18n/en.json'
 import hi from './src/i18n/hi.json'
 import ta from './src/i18n/ta.json'
 
+// The look of the message below. It is written into the start page, because the style file may not arrive either.
+const WAITING_STYLE = `
+:where(body) { margin: 0; font: 18px/1.5 system-ui, sans-serif; color: #1f2933; background: #eaf4f1; }
+.waiting { max-width: 34rem; margin: auto; padding: 1.5rem 1rem; text-align: center; animation: appear 1ms 1s backwards; }
+.waiting div { padding: 0.8rem 0; }
+.waiting p { margin: 0 0 0.6rem; }
+.waiting a { display: inline-block; padding: 0.8rem 1.4rem; font-weight: 700; text-decoration: none; color: #fff; background: #0f4c4a; border-radius: 14px; }
+.waiting .stuck { animation: appear 1ms 8s backwards; }
+@keyframes appear { from { visibility: hidden; } }
+`
+
 // Our promise is "no outside requests". This rule makes the browser itself enforce it:
 // scripts, styles, fonts, images and connections may only come from our own files.
+// The "sha256" is the fingerprint of the style above: the browser accepts this one text inside the page and no other.
 const CONTENT_RULE = [
-  "default-src 'none'", "script-src 'self'", "style-src 'self'", "img-src 'self' data:",
+  "default-src 'none'", "script-src 'self'", `style-src 'self' 'sha256-${createHash('sha256').update(WAITING_STYLE).digest('base64')}'`, "img-src 'self' data:",
   "font-src 'self'", "connect-src 'self'", "manifest-src 'self'", "worker-src 'self'",
   "base-uri 'none'", "form-action 'none'",
 ].join('; ')
@@ -29,10 +42,17 @@ const addContentRule: Plugin = {
  */
 const waitingMessage: Plugin = {
   name: 'waiting-message',
-  transformIndexHtml: (page) => page.replace('<div id="root"></div>', `<div id="root"><div class="waiting">${
-    Object.entries({ en, ta, hi }).map(([lang, { app }]) =>
-      `<div lang="${lang}"><p>${app.opening}</p><p class="stuck">${app.stuck}</p><a class="button stuck" href="./">${app.tryAgain}</a></div>`).join('')
-  }</div></div>`),
+  transformIndexHtml(page) {
+    const message = Object.entries({ en, ta, hi }).map(([lang, { app }]) =>
+      `<div lang="${lang}"><p>${app.opening}</p><p class="stuck">${app.stuck}</p><a class="stuck" href="./">${app.tryAgain}</a></div>`).join('')
+    // A browser shows nothing of what follows a style file until that file is here. So ours comes after the message.
+    // The app itself still waits for it.
+    const styleFile = page.match(/<link rel="stylesheet"[^>]*>/)?.[0] ?? ''
+    return {
+      html: page.replace(styleFile, '').replace('<div id="root"></div>', `<div id="root"><div class="waiting">${message}</div></div>${styleFile}`),
+      tags: [{ tag: 'style', children: WAITING_STYLE, injectTo: 'head' }], // after the content rule, so that the rule checks it
+    }
+  },
 }
 
 /**
