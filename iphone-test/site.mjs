@@ -5,7 +5,7 @@
  * It can also send only the start page and break off all other files, like a very bad connection.
  * The test inside the iPhone and this program talk through files in the shared folder:
  *   words.json  the texts of our buttons in all three languages, so the test always knows the newest words
- *   wish        written by the test: a number and "on", "off" or "half"
+ *   wish        written by the test: a number and "on", "off", "half" or "log"
  *   answer      written by this program when the wish is done: the same number and the result
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
@@ -38,7 +38,12 @@ const TYPES = {
   '.png': 'image/png', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json',
 }
 let half = false
+let log = []
+let since = Date.now()
+const write = (line) => log.push(`${((Date.now() - since) / 1000).toFixed(1)} ${line}`) // seconds since the last "log"
 const site = createServer((request, response) => {
+  write(`asks ${request.url.split('/').pop() || 'start page'}`)
+  response.on('close', () => write(`${response.writableFinished ? 'got' : 'BROKEN OFF'} ${request.url.split('/').pop() || 'start page'}`))
   const path = normalize(new URL(request.url, 'http://localhost').pathname).replaceAll('\\', '/')
   const file = join(folder, path.replace(/^\/scheme-helper\//, '').replace(/^$/, 'index.html'))
   if (!path.startsWith('/scheme-helper/') || !existsSync(file) || !extname(file)) return response.writeHead(404).end('Not here')
@@ -46,9 +51,15 @@ const site = createServer((request, response) => {
   // "no-store": Safari itself may keep nothing. So without the server, only our own offline part can answer.
   response.writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream', 'cache-control': 'no-store' }).end(readFileSync(file))
 })
+site.on('connection', () => write('connects'))
 const answersNow = () => fetch(`http://localhost:${PORT}/scheme-helper/`).then((r) => r.status === 200, () => false)
 
 async function fulfil(wish) {
+  if (wish === 'log') { // what the phone asked for since the last "log"
+    const lines = log.splice(0).join('; ')
+    since = Date.now()
+    return lines || 'nothing'
+  }
   half = wish === 'half'
   if (wish !== 'off' && !site.listening) await new Promise((done) => site.listen(PORT, done))
   if (wish === 'off' && site.listening) await new Promise((done) => { site.close(done); site.closeAllConnections() })

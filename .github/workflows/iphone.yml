@@ -58,7 +58,7 @@ jobs:
           xcodebuild test -project iphone-test/IPhoneTest.xcodeproj -scheme IPhoneTest -destination "id=$PHONE_ID" \
             -parallel-testing-enabled NO -collect-test-diagnostics never > xcodebuild.log 2>&1 && result=0 || result=$?
           cat "$TEST_RUNNER_SHARED/report.txt" || echo "The test did not start."
-          if [ $result != 0 ]; then echo; echo "From Apple's test tool:"; grep -E "error:|warning: .*iphone-test|\*\* TEST" xcodebuild.log | sort -u | head -40; tail -15 xcodebuild.log; fi
+          if [ $result != 0 ]; then echo; echo "From Apple's test tool:"; grep -E "error:|warning: .*iphone-test|\*\* TEST" xcodebuild.log | sort -u | head -40; tail -15 xcodebuild.log; echo "Programs that crashed:"; ls -t ~/Library/Logs/DiagnosticReports | head; fi
           exit $result
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()

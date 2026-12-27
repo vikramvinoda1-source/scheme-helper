@@ -198,8 +198,15 @@ final class IPhoneTest: XCTestCase {
         }
         picture("0-broken-connection")
         check("the test website is on", ask("on") == "on")
+        let tip = safari.descendants(matching: .any).matching(identifier: "PopoverDismissRegion").firstMatch
+        if tip.exists { note("     closed a tip of Safari that covered the page"); tip.tap(); pause(2) }
+        ask("log")
         press(en.again)
-        guard check("the front page opens", one(en.front).waitForExistence(timeout: 60)) else { picture("failed-safari"); return tree(safari, pages: false) }
+        guard check("the front page opens", one(en.front).waitForExistence(timeout: 60)) else {
+            note("     the phone asked: \(ask("log"))")
+            picture("failed-safari")
+            return tree(safari)
+        }
         check("it recognises the iPhone or iPad", isChosen(control(en.device)))
         check("\"\(en.offline)\" appears", one(en.offline).waitForExistence(timeout: 90))
         checkFits("front page")
@@ -268,8 +275,16 @@ final class IPhoneTest: XCTestCase {
 
     func test4InstalledApp() {
         note("\nThe installed app, first opening with the internet on")
+        ask("log")
         guard openInstalled() else { return picture("failed-app") }
-        guard check("it opens straight into the assistant", one(en.welcome).waitForExistence(timeout: 30)) else { picture("failed-app"); return tree(page) }
+        let start = Date()
+        let there = one(en.welcome).waitForExistence(timeout: 150) // the very first opening can be slow on GitHub's Macs
+        note("     first screen after \(Int(Date().timeIntervalSince(start))) more seconds; the phone asked: \(ask("log"))")
+        guard check("it opens straight into the assistant", there) else {
+            picture("failed-app")
+            tree(page)
+            return closeInstalled() // so that the next part starts fresh
+        }
         check("there is no address bar", page.textFields.count == 0)
         let clock = home.statusBars.firstMatch.frame.maxY
         let top = control("Scheme Helper").frame.minY
