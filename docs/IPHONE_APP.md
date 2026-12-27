@@ -99,21 +99,27 @@ VoiceOver changes how the phone is used: one tap reads, a double tap presses. Be
 
 | What passed | iPhone 17e, iOS 27.2 | iPhone 17e, iOS 26.5 | iPad (A16), iPadOS 27.2 |
 |---|---|---|---|
-| Safari: if the connection breaks off, a message in three languages explains it, and "Try again" works | yes | yes | yes |
+| Safari: if files hang or break off, a message in three languages explains it, and "Try again" works | yes | yes | yes |
 | Safari: the front page fits, the device is recognised, all files are stored | yes | yes | yes |
 | Safari: the farmer example without internet | yes | yes | yes |
-| Installing with the steps above | yes | yes | yes |
+| Installing with the steps above; the icon on the Home Screen shows our picture | yes | yes | yes |
 | The app opens without an address bar, and the clock covers nothing | yes | yes | yes |
 | Without internet: farmer in English, Tamil and Hindi, student and housing in English | yes | yes | yes |
 | "Remember" off and on, "Delete my answers", each after closing the app | yes | yes | yes |
 | Turned sideways: the answers stay, normal letters keep their size, everything fits | yes | yes | yes |
 | An official link opens, and "Close" leads back to the same screen | yes | yes | yes |
 
-- **All checks in one run:** all three devices passed every check in [run 11](https://github.com/vikramvinoda1-source/scheme-helper/actions/runs/52082485968) (61 checks on each iPhone, 60 on the iPad).
-- **Earlier runs failed.** Some failures were flaws in our website (see the next point), others were mistakes in our test or slow Macs at GitHub. In run 10, the simulated iPhone with iOS 27 stayed empty for over six minutes and never asked for our website, so our code had not even started. In run 11, it needed about 80 seconds before it asked, and our app appeared a few seconds later. We do not know if a real iPhone ever does this.
+- **All checks passed with the same version** in [run 15](https://github.com/vikramvinoda1-source/scheme-helper/actions/runs/52115120214): 67 checks on each iPhone, 66 on the iPad. It took three attempts, without any change in between. First GitHub had no Mac for two of the devices, and Apple's test tool lost its connection to the third. Then one tap on the icon did not open the app on the iPad. We do not know why.
+- **Many runs failed.** Some failures were flaws in our website (see the next points), others were mistakes in our test or slow Macs at GitHub. In run 10, the simulated iPhone with iOS 27 stayed empty for over six minutes and never asked for our website, so our code had not even started. In run 11, it needed about 80 seconds before it asked, and our app appeared a few seconds later. In run 12, it connected but asked for nothing for almost two minutes. We do not know if a real iPhone ever does this.
 - **What the test found in our website.** Version 0.5.0 of the live website does not have these two repairs yet:
   - On an iPhone held sideways, iOS made some letters a third bigger (25 to 33 points) and left others alone. One rule in `src/styles.css` stops that.
-  - If the internet broke off during the very first loading, the page stayed empty. Now the start page itself carries a message and a "Try again" button (`vite.config.ts`).
+  - If the internet broke off or became very slow during the very first loading, the page stayed empty. Now the start page itself carries a message and a "Try again" button (`vite.config.ts`). A tiny first file (`src/main.tsx`) fetches the app.
+- **That second repair needed four tries.** The tests showed each time what was still wrong:
+  1. Without the style file, "Try again" was only a tiny link. We saw it in the pictures of run 11. Now the start page carries the style of the message itself.
+  2. That style gave the whole app the letters of the phone instead of ours, and Safari still waited for the big style file. Now it can only change the message, and the start page asks for no other style file.
+  3. Safari on iOS 26 still showed an empty page while everything hung. We thought that it waited for our scripts. Now the page waits for none, but that was not the reason.
+  4. Our message was hidden for its first second. Since it is visible from the first moment, Safari on iOS 26 shows it too. We think that Safari draws nothing before something can be seen, but we have no proof of that.
+- **What the pictures showed.** The test takes pictures, and Claude, the AI that helped us, looked at the 37 of run 11. Tamil and Hindi were complete on all three devices: no empty boxes, nothing cut off. On iOS 27, the icon on the Home Screen was still an empty square, because the picture was taken too early. The test now measures the colours of the icon instead: our green is there on all three devices. Nobody has looked at a newer picture of it.
 
 **On our laptop:**
 
@@ -123,7 +129,7 @@ VoiceOver changes how the phone is used: one tap reads, a double tap presses. Be
 - The steps above agree with Apple's current guides for iOS 27 and iPadOS 27.
 - Use without internet passed all checks on our laptop in Chrome and Edge, with a local copy of the website.
 
-**Not tested:** a real iPhone or iPad, aeroplane mode, use without internet from the live address in Safari, VoiceOver, Page Zoom, helpline numbers, and iOS versions before 26. Nobody has looked at the icon and at the Tamil and Hindi letters on an iPhone screen either: the test reads words, it does not judge how they look.
+**Not tested:** a real iPhone or iPad, aeroplane mode, use without internet from the live address in Safari, VoiceOver, Page Zoom, helpline numbers, and iOS versions before 26. No person has checked the meaning of the Tamil and Hindi words yet (`docs/TRANSLATION_REVIEW.md`).
 
 ## How it works
 
@@ -131,6 +137,7 @@ VoiceOver changes how the phone is used: one tap reads, a double tap presses. Be
 |---|---|
 | `vite.config.ts` | The name, colours and icon of the installed app, the list of files stored for use without internet, and the message for a broken connection |
 | `index.html` | Tells the iPhone which icon and which name to use |
+| `src/main.tsx` | The tiny first file. It fetches the app (`src/start.tsx`) and starts it when everything is here |
 | `public/apple-touch-icon.png` | The icon (`npm.cmd run icons` draws it) |
 | `src/platform.ts` | Recognises the device and knows when all files are stored |
 | `src/screens/Home.tsx` | Shows the installation steps on the website |
