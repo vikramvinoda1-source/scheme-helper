@@ -46,6 +46,7 @@ jobs:
           echo "PHONE_ID=$id" >> "$GITHUB_ENV"
           xcrun simctl boot "$id"
           xcrun simctl bootstatus "$id"
+          xcrun simctl launch "$id" com.apple.mobilesafari || true # Safari's very first start is slow
       - name: Use the website like a person would
         env:
           TEST_RUNNER_SHARED: ${{ runner.temp }}/shared # Xcode gives this to the test as "SHARED"

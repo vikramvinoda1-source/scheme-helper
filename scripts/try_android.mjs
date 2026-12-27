@@ -171,6 +171,9 @@ async function onlyFonts(bytes, diary) {
   return { fine: bytes === 0 || (known && bytes > 0 && bytes <= size * 1.1), files, size }
 }
 
+/** What Android wrote down about our app: windows made, restarted or closed, and changed settings of the phone. */
+const diary = () => phone(`logcat -b events -d | grep -E 'configuration_changed|${APP}' | grep -E 'configuration_changed|wm_(create|relaunch|destroy)|am_(proc_start|proc_died|kill|crash)' | tail -25 || true`)
+
 /** One part of the test. If something goes wrong in it, the other parts still run. */
 async function part(name, test) {
   console.log(`\n${name}`)
@@ -184,6 +187,7 @@ async function part(name, test) {
     try { picture(`stopped-in-${name.replace(/\W+/g, '-')}`) } catch { /* the phone is gone */ }
     if (page?.errors.length) console.log(`     errors in the page: ${page.errors.join(' | ').slice(0, 600)}`)
     console.log(`     crashes that Android wrote down: ${phone('logcat -b crash -d -t 25 || true') || 'none'}`)
+    console.log(`     what Android did:\n${diary()}`)
     phone(`am force-stop ${APP} || true`) // so the next part does not start with a broken page
   }
 }
@@ -194,6 +198,9 @@ await part('Install and first start, without internet', async () => {
   const info = phone(`dumpsys package ${APP}`)
   check('the app does not ask for the internet permission', !info.includes('android.permission.INTERNET'))
   check('Android may not copy the saved answers to a backup', !/ALLOW_BACKUP/.test(info.match(/\bflags=\[[^\]]*\]/)?.[0] ?? 'ALLOW_BACKUP'))
+  phone(`am start -W -n ${APP}/school.schemehelper.MainActivity`)
+  await sleep(20_000) // a phone that has just started still changes its own settings
+  console.log(`     what Android did in the first 20 seconds:\n${diary()}`)
   await openApp()
   console.log(`     Android ${phone('getprop ro.build.version.release')}, ${await run("navigator.userAgent.match(/Chrome.[0-9.]+/)[0].replace('Chrome', 'WebView')")}, ` +
     `${await run('`${innerWidth} x ${innerHeight}`')}, airplane mode ${phone('settings get global airplane_mode_on') === '1' ? 'on' : 'OFF'}`)
