@@ -56,6 +56,10 @@ jobs:
           cat "$TEST_RUNNER_SHARED/report.txt" || echo "The test did not start."
           if [ $result != 0 ]; then echo; echo "From Apple's test tool:"; grep -E "error:|warning: .*iphone-test|\*\* TEST" xcodebuild.log | sort -u | head -40; tail -15 xcodebuild.log; fi
           exit $result
+      - name: Words that can be seen in the pictures
+        if: always()
+        continue-on-error: true
+        run: xcrun --sdk macosx swift iphone-test/read.swift "$RUNNER_TEMP"/shared/pictures/*.png
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:

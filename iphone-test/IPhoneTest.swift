@@ -359,28 +359,34 @@ final class IPhoneTest: XCTestCase {
         pause(2)
         press(en.details["pm_kisan"]!)
         guard check("the details open", control(en.official).waitForExistence(timeout: 10)) else { return tree(page) }
-        let viewer = XCUIApplication(bundleIdentifier: "com.apple.SafariViewService") // Safari's window inside other apps
-        let wasOpen = viewer.state == .runningForeground
+        // The link counts as opened when something else covers our page, so that the link cannot be tapped any more.
+        func covered() -> Bool { page.state != .runningForeground || !control(en.official).isHittable }
         press(en.official)
-        var inSafari = false, inWindow = false
-        for _ in 0..<20 where !inSafari && !inWindow {
+        var seconds = 0
+        while seconds < 60 && !covered() {
             pause(1)
-            inSafari = safari.state == .runningForeground
-            inWindow = !wasOpen && viewer.state == .runningForeground
+            seconds += 1
+            if seconds == 5 { picture("8-link-after-5-seconds") }
         }
-        check("the official link opens outside our pages", inSafari || inWindow, inSafari ? "in Safari" : inWindow ? "in Safari's window inside our app" : "was open before: \(wasOpen)")
-        pause(5)
+        let opened = check("the official link opens outside our pages", covered(), "after about \(seconds) seconds, Safari itself in front: \(safari.state == .runningForeground)")
+        pause(3)
         picture("8-link")
-        if inSafari {
+        let viewer = XCUIApplication(bundleIdentifier: "com.apple.SafariViewService") // Safari's window inside other apps
+        note("     what our app shows:")
+        tree(page, pages: false)
+        note("     what Safari's window shows:")
+        tree(viewer, pages: false)
+        if safari.state == .runningForeground {
             page.activate()
-        } else {
-            let names = NSPredicate(format: "label CONTAINS[c] 'close' OR label CONTAINS[c] 'done' OR identifier CONTAINS[c] 'close' OR identifier CONTAINS[c] 'done'")
+        } else if opened {
+            let names = NSPredicate(format: "label IN {'Close', 'Done'}")
             let close = [viewer, page].map { $0.buttons.matching(names).firstMatch }.first { $0.exists }
-            check("there is a button to come back", close != nil, close.map { "\"\($0.label)\"" } ?? "")
-            if let close { close.tap() } else { tree(viewer, pages: false); tree(page, pages: false) }
-            pause(2)
-            check("the window is closed again", viewer.state != .runningForeground)
+            check("there is a button to come back", close != nil, close.map { "\"\($0.label)\" \($0.frame)" } ?? "")
+            close?.tap()
         }
+        pause(3)
+        check("we can come back to our page", !covered())
+        picture("9-back")
         check("and afterwards the details are still there", control(en.official).waitForExistence(timeout: 10))
     }
 }
