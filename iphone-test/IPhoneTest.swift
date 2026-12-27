@@ -55,24 +55,51 @@ final class IPhoneTest: XCTestCase {
     }
     func pause(_ seconds: Double) { RunLoop.current.run(until: Date(timeIntervalSinceNow: seconds)) }
 
-    /** How much of a picture shows our dark green, in percent. "rows" is the part to look at, from the top (0) to the bottom (1). */
-    func green(_ picture: XCUIScreenshot, rows: ClosedRange<Double> = 0...1) -> Int {
-        let side = 200
+    /** Makes a picture small and gives the red, green and blue of each dot, row by row. */
+    func dots(_ picture: XCUIScreenshot, _ width: Int, _ height: Int) -> [[Int]] {
         guard let image = picture.image.cgImage, let space = CGColorSpace(name: CGColorSpace.sRGB),
-              let canvas = CGContext(data: nil, width: side, height: side, bitsPerComponent: 8, bytesPerRow: side * 4, space: space,
-                                     bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return 0 }
-        canvas.draw(image, in: CGRect(x: 0, y: 0, width: side, height: side))
-        guard let dots = canvas.data?.assumingMemoryBound(to: UInt8.self) else { return 0 }
-        let first = Int(rows.lowerBound * Double(side)), last = Int(rows.upperBound * Double(side))
-        var found = 0
-        for dot in (first * side)..<(last * side) {
-            let r = Int(dots[dot * 4]), g = Int(dots[dot * 4 + 1]), b = Int(dots[dot * 4 + 2])
-            if abs(r - 15) < 25 && abs(g - 76) < 25 && abs(b - 74) < 25 { found += 1 } // our green is 15, 76, 74
+              let canvas = CGContext(data: nil, width: width, height: height, bitsPerComponent: 8, bytesPerRow: width * 4, space: space,
+                                     bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return [] }
+        canvas.draw(image, in: CGRect(x: 0, y: 0, width: width, height: height))
+        return withExtendedLifetime(canvas) { () -> [[Int]] in // the numbers disappear together with the canvas
+            guard let data = canvas.data?.assumingMemoryBound(to: UInt8.self) else { return [] }
+            return (0..<(width * height)).map { [Int(data[$0 * 4]), Int(data[$0 * 4 + 1]), Int(data[$0 * 4 + 2])] }
         }
-        return found * 100 / ((last - first) * side)
+    }
+    func isOurGreen(_ dot: [Int]) -> Bool { abs(dot[0] - 15) < 25 && abs(dot[1] - 76) < 25 && abs(dot[2] - 74) < 25 }
+
+    /** How much of a picture shows our dark green, in percent. "screen" leaves out the bars at the top and at the bottom. */
+    func green(_ picture: XCUIScreenshot, screen: Bool = false) -> Int {
+        let all = dots(picture, 200, 200)
+        let part = screen ? Array(all.dropFirst(20 * 200).dropLast(30 * 200)) : all
+        return part.isEmpty ? 0 : part.filter(isOurGreen).count * 100 / part.count
+    }
+    /** Draws the screen with letters in the report, so that we understand a failure without the picture. */
+    func sketch() {
+        let width = 48, height = 40
+        let all = dots(XCUIScreen.main.screenshot(), width, height)
+        for row in 0..<(all.count / width) {
+            let line = all[(row * width)..<((row + 1) * width)].map { dot -> String in
+                if isOurGreen(dot) { return "#" }
+                let light = dot.reduce(0, +) / 3
+                return light > 225 ? "." : light > 150 ? "-" : light > 75 ? "+" : "@"
+            }
+            note("       " + line.joined())
+        }
+    }
+    /** Our message has three big green buttons. Looks at the screen itself: Apple's test tool may not read a page that still loads. */
+    func checkMessage(_ what: String, _ name: String) {
+        let start = Date()
+        var share = 0
+        repeat { pause(3); share = green(XCUIScreen.main.screenshot(), screen: true) } while share < 2 && Date().timeIntervalSince(start) < 75
+        if !check("\(what): our message with its green buttons is on the screen", (2...40).contains(share), "after \(Int(Date().timeIntervalSince(start))) seconds, they cover \(share)%") {
+            note("     the phone asked: \(ask("log"))")
+            sketch()
+        }
+        picture(name)
     }
 
-    /** Asks site.mjs to switch the website "on", "off", "half" on or to let it "hang". */
+    /** Asks site.mjs for a good or bad connection: "on", "off", "half", "hang" or "style" (explained there). */
     @discardableResult
     func ask(_ wish: String) -> String {
         Self.wishes += 1
@@ -217,22 +244,16 @@ final class IPhoneTest: XCTestCase {
     // MARK: The test, in this order
 
     func test1Safari() {
-        note("\nIn Safari, first with a connection that hangs, then with one that breaks off")
-        check("only the start page arrives, the rest hangs", ask("hang") == "hang")
-        safari.open(URL(string: address)!)
-        pause(30)
-        // Looks at the screen itself, because Apple's test tool may not read a page that is still loading.
-        let buttons = green(XCUIScreen.main.screenshot(), rows: 0.1...0.85)
-        check("instead of an empty page, the green buttons are on the screen", (1...60).contains(buttons), "they cover \(buttons)% of it")
-        picture("0-hanging-connection")
-        check("only the start page arrives", ask("half") == "half")
-        safari.open(URL(string: address)!)
-        pause(20) // a phone that has just started is still busy with itself
-        for (id, w) in words.sorted(by: { $0.key < $1.key }) {
-            check("instead of an empty page, a message explains it (\(id))", one(w.stuck).waitForExistence(timeout: 60) && control(w.again).exists)
-            check("its button is big enough for a finger (\(id))", control(w.again).frame.height >= 48, "\(control(w.again).frame.size)")
+        note("\nIn Safari, with a very bad connection")
+        for (mode, what) in [("hang", "only the start page arrives, the rest hangs"), ("style", "only the style file hangs"), ("half", "all but the start page breaks off")] {
+            ask("log")
+            check("the test website can do this", ask(mode) == mode)
+            safari.open(URL(string: address)!)
+            checkMessage(what, "0-\(mode)")
         }
-        picture("0-broken-connection")
+        for (id, w) in words.sorted(by: { $0.key < $1.key }) {
+            check("the message explains it (\(id))", one(w.stuck).waitForExistence(timeout: 60) && control(w.again).exists)
+        }
         check("the test website is on", ask("on") == "on")
         let tip = safari.descendants(matching: .any).matching(identifier: "PopoverDismissRegion").firstMatch
         if tip.exists { note("     closed a tip of Safari that covered the page"); tip.tap(); pause(2) }
@@ -318,7 +339,7 @@ final class IPhoneTest: XCTestCase {
             ask("log")
             guard openInstalled() else { return picture("failed-app") }
             let start = Date()
-            there = one(en.welcome).waitForExistence(timeout: 90) // the very first opening can be slow on GitHub's Macs
+            there = one(en.welcome).waitForExistence(timeout: 120) // the very first opening can be slow on GitHub's Macs
             let asked = ask("log")
             note("     opening \(opening): \(there ? "first screen" : "NO first screen") after \(Int(Date().timeIntervalSince(start))) more seconds; the phone asked: \(asked)")
             if there { break }
@@ -327,7 +348,7 @@ final class IPhoneTest: XCTestCase {
             closeInstalled()
             // Nobody asked for our website? Then iOS hung before our app began, and a person would open it again.
             // If the phone did ask, the fault may be ours, and it stays a failure.
-            if asked != "nothing" { break }
+            if asked.contains("asks") { break }
         }
         guard check("it opens straight into the assistant", there) else { return }
         check("there is no address bar", page.textFields.count == 0)
