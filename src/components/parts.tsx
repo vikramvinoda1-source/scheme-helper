@@ -5,6 +5,7 @@ import { LANGUAGES } from '../languages'
 import { useStore } from '../store'
 import { Icon } from './Icon'
 
+// When the app opens, nothing is moved: the browser is already at the top of the page.
 let firstScreen = true
 
 /** A screen with one main heading. Moving to a new screen puts the keyboard and screen reader there. */

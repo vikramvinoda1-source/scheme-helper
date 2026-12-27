@@ -10,7 +10,7 @@ GitHub Pages is free for **public** repositories. A repository is an online proj
 |---|---|
 | The website and all of its code | The logbook PDF and the slides |
 | The made-up family profiles and the trained tree | Python and Node folders, and the finished `dist` folder |
-| `SCHEME_SOURCES.md`, `TRANSLATION_REVIEW.md` and this guide | Your real email address, if you do step 2.2 |
+| `README.md` with the names of the team, `SCHEME_SOURCES.md`, `TRANSLATION_REVIEW.md`, the guides for the apps and this guide | Your real email address, if you do step 2.2 |
 | On the About page: the school, the class, Mrs. Bhuvanalakshmi and the four team members | |
 
 - **Ask first.** Ask the three teammates and Mrs. Bhuvanalakshmi if their names may be on a public website.

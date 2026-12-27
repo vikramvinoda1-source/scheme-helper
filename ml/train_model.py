@@ -53,9 +53,13 @@ def to_columns(rows, data, ordered=ORDERED):
 
 
 def group_scores(test, column):
-    """Accuracy inside each group, to see if the model treats groups equally."""
+    """Accuracy inside each group, to see if the model treats groups equally.
+
+    Kept with 6 decimals, because the app rounds it again to show one. With only 4, 85.2459% became
+    85.25% here and then 85.3% in the app.
+    """
     return {
-        group: {"accuracy": round(float(part["correct"].mean()), 4), "profiles": len(part)}
+        group: {"accuracy": round(float(part["correct"].mean()), 6), "profiles": len(part)}
         for group, part in test.groupby(column)
     }
 

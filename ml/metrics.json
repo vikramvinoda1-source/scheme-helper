@@ -93,29 +93,29 @@
   },
   "accuracyByGender": {
     "man": {
-      "accuracy": 0.8525,
+      "accuracy": 0.852459,
       "profiles": 122
     },
     "other": {
-      "accuracy": 0.8779,
+      "accuracy": 0.877863,
       "profiles": 131
     },
     "woman": {
-      "accuracy": 0.8843,
+      "accuracy": 0.884298,
       "profiles": 121
     }
   },
   "accuracyBySetting": {
     "rural": {
-      "accuracy": 0.8655,
+      "accuracy": 0.865546,
       "profiles": 119
     },
     "unspecified": {
-      "accuracy": 0.8707,
+      "accuracy": 0.87069,
       "profiles": 116
     },
     "urban": {
-      "accuracy": 0.8777,
+      "accuracy": 0.877698,
       "profiles": 139
     }
   },

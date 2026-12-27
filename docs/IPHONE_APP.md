@@ -111,7 +111,7 @@ VoiceOver changes how the phone is used: one tap reads, a double tap presses. Be
 
 - **All checks passed with the same version** in [run 15](https://github.com/vikramvinoda1-source/scheme-helper/actions/runs/52115120214): 67 checks on each iPhone, 66 on the iPad. It took three attempts, without any change in between. First GitHub had no Mac for two of the devices, and Apple's test tool lost its connection to the third. Then one tap on the icon did not open the app on the iPad. We do not know why.
 - **Many runs failed.** Some failures were flaws in our website (see the next points), others were mistakes in our test or slow Macs at GitHub. In run 10, the simulated iPhone with iOS 27 stayed empty for over six minutes and never asked for our website, so our code had not even started. In run 11, it needed about 80 seconds before it asked, and our app appeared a few seconds later. In run 12, it connected but asked for nothing for almost two minutes. We do not know if a real iPhone ever does this.
-- **What the test found in our website.** Version 0.5.0 of the live website does not have these two repairs yet:
+- **What the test found in our website.** Version 0.5.0 of the live website did not have these two repairs. Version 0.7.0 has them:
   - On an iPhone held sideways, iOS made some letters a third bigger (25 to 33 points) and left others alone. One rule in `src/styles.css` stops that.
   - If the internet broke off or became very slow during the very first loading, the page stayed empty. Now the start page itself carries a message and a "Try again" button (`vite.config.ts`). A tiny first file (`src/main.tsx`) fetches the app.
 - **That second repair needed four tries.** The tests showed each time what was still wrong:

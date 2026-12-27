@@ -23,6 +23,14 @@ test('the score table has a name for every group in metrics.json', () => {
   }
 })
 
+test('the group scores on the screen are not rounded twice', () => {
+  const shown = (value: number) => (value * 100).toFixed(1)
+  for (const { accuracy, profiles } of Object.values({ ...metrics.accuracyByGender, ...metrics.accuracyBySetting })) {
+    const right = Math.round(accuracy * profiles) // the number of families with the right answer
+    expect(shown(accuracy)).toBe(shown(right / profiles))
+  }
+})
+
 test('pathways use known needs and ages, have sources, and never list a scheme we do not have', () => {
   const ids = (field: 'need' | 'age_group') => options[field].map((o) => o.id)
   for (const p of file.pathways) {
