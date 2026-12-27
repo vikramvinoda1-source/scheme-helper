@@ -167,6 +167,8 @@ final class IPhoneTest: XCTestCase {
     @discardableResult
     func openInstalled() -> Bool {
         guard Self.hasIcon else { check("it is installed", false); return false }
+        let left = XCUIApplication(bundleIdentifier: "com.apple.webapp")
+        if left.state != .notRunning { left.terminate(); pause(1) } // still open after a failure in an earlier part
         XCUIDevice.shared.press(.home)
         let icon = home.icons.matching(NSPredicate(format: "label == 'Scheme Helper'")).firstMatch
         guard icon.waitForExistence(timeout: 10) else { check("the icon is on the Home Screen", false); tree(home); return false }
@@ -275,16 +277,23 @@ final class IPhoneTest: XCTestCase {
 
     func test4InstalledApp() {
         note("\nThe installed app, first opening with the internet on")
-        ask("log")
-        guard openInstalled() else { return picture("failed-app") }
-        let start = Date()
-        let there = one(en.welcome).waitForExistence(timeout: 150) // the very first opening can be slow on GitHub's Macs
-        note("     first screen after \(Int(Date().timeIntervalSince(start))) more seconds; the phone asked: \(ask("log"))")
-        guard check("it opens straight into the assistant", there) else {
-            picture("failed-app")
+        var there = false
+        for opening in 1...2 {
+            ask("log")
+            guard openInstalled() else { return picture("failed-app") }
+            let start = Date()
+            there = one(en.welcome).waitForExistence(timeout: 90) // the very first opening can be slow on GitHub's Macs
+            let asked = ask("log")
+            note("     opening \(opening): \(there ? "first screen" : "NO first screen") after \(Int(Date().timeIntervalSince(start))) more seconds; the phone asked: \(asked)")
+            if there { break }
+            picture("failed-app-\(opening)")
             tree(page)
-            return closeInstalled() // so that the next part starts fresh
+            closeInstalled()
+            // Nobody asked for our website? Then iOS hung before our app began, and a person would open it again.
+            // If the phone did ask, the fault may be ours, and it stays a failure.
+            if asked != "nothing" { break }
         }
+        guard check("it opens straight into the assistant", there) else { return }
         check("there is no address bar", page.textFields.count == 0)
         let clock = home.statusBars.firstMatch.frame.maxY
         let top = control("Scheme Helper").frame.minY
