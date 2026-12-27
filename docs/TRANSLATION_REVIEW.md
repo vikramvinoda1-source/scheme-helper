@@ -292,7 +292,7 @@ Words in curly brackets, such as `{date}` or `{scheme}`, are filled in by the ap
 | Tap the menu with three dots near the address bar. | முகவரிப் பட்டைக்கு அருகில் உள்ள மூன்று புள்ளி மெனுவைத் தொடவும். | needs human check |
 | Tap “Install and create shortcut”, then “Install”. Some phones say “Add to Home screen”. | “Install and create shortcut” என்பதைத் தொட்டு, பிறகு “Install” என்பதைத் தொடவும். சில தொலைபேசிகளில் “Add to Home screen” என்று இருக்கும். | needs human check |
 | Open this website in Safari. | இந்த இணையதளத்தை Safari உலாவியில் திறக்கவும். | needs human check |
-| Tap the “Share” button. If you do not see it, tap the “Page Menu” button first, then “Share”. | “Share” பொத்தானைத் தொடவும். அது தெரியவில்லை என்றால், முதலில் “Page Menu” பொத்தானைத் தொட்டு, பிறகு “Share” என்பதைத் தொடவும். | needs human check |
+| Tap the “Share” button. If you do not see it, first tap the “Page Menu” or “More” button next to the address, then “Share”. | “Share” பொத்தானைத் தொடவும். அது தெரியவில்லை என்றால், முதலில் முகவரிக்கு அருகில் உள்ள “Page Menu” அல்லது “More” பொத்தானைத் தொட்டு, பிறகு “Share” என்பதைத் தொடவும். | needs human check |
 | Scroll down and tap “Add to Home Screen”. If you do not see it, tap “View More” first. | கீழே நகர்த்தி “Add to Home Screen” என்பதைத் தொடவும். அது தெரியவில்லை என்றால், முதலில் “View More” என்பதைத் தொடவும். | needs human check |
 | Keep “Open as Web App” on, then tap “Add”. | “Open as Web App” இயக்கத்தில் இருக்கட்டும். பிறகு “Add” என்பதைத் தொடவும். | needs human check |
 
@@ -786,7 +786,7 @@ Words in curly brackets, such as `{date}` or `{scheme}`, are filled in by the ap
 | Tap the menu with three dots near the address bar. | एड्रेस बार के पास तीन बिंदुओं वाला मेन्यू छुएँ। | needs human check |
 | Tap “Install and create shortcut”, then “Install”. Some phones say “Add to Home screen”. | “Install and create shortcut” छुएँ, फिर “Install” छुएँ। कुछ फ़ोन पर “Add to Home screen” लिखा होता है। | needs human check |
 | Open this website in Safari. | यह वेबसाइट Safari में खोलें। | needs human check |
-| Tap the “Share” button. If you do not see it, tap the “Page Menu” button first, then “Share”. | “Share” बटन छुएँ। अगर वह न दिखे, तो पहले “Page Menu” बटन छुएँ, फिर “Share” छुएँ। | needs human check |
+| Tap the “Share” button. If you do not see it, first tap the “Page Menu” or “More” button next to the address, then “Share”. | “Share” बटन छुएँ। अगर वह न दिखे, तो पहले पते के पास वाला “Page Menu” या “More” बटन छुएँ, फिर “Share” छुएँ। | needs human check |
 | Scroll down and tap “Add to Home Screen”. If you do not see it, tap “View More” first. | नीचे जाकर “Add to Home Screen” छुएँ। अगर वह न दिखे, तो पहले “View More” छुएँ। | needs human check |
 | Keep “Open as Web App” on, then tap “Add”. | “Open as Web App” चालू रखें, फिर “Add” छुएँ। | needs human check |
 

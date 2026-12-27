@@ -21,7 +21,7 @@ Address: https://vikramvinoda1-source.github.io/scheme-helper/
 
 1. Open **Safari** and type the address. If you got the link in WhatsApp or another app, copy it into Safari first. Use a normal tab, not a private one.
 2. Scroll to the very bottom. Wait until it says **"Ready to use without internet."**
-3. Tap the **Share** button (a square with an arrow pointing up). If you do not see it, tap the **Page Menu** button beside the address first, then **Share**.
+3. Tap the **Share** button (a square with an arrow pointing up). If you do not see it, first tap the **Page Menu** button (iOS 26: **More**, three dots) beside the address, then **Share**.
 4. Scroll down and tap **Add to Home Screen**. If you do not see it, tap **View More** first.
 5. Keep **Open as Web App** switched on and tap **Add**.
 6. **Do not skip this:** with the internet still on, tap the new icon, scroll to the bottom and wait again for **"Ready to use without internet."**
