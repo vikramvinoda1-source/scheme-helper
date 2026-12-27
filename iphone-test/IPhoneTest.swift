@@ -55,7 +55,24 @@ final class IPhoneTest: XCTestCase {
     }
     func pause(_ seconds: Double) { RunLoop.current.run(until: Date(timeIntervalSinceNow: seconds)) }
 
-    /** Asks site.mjs to switch the website "on", "off" or "half" on. */
+    /** How much of a picture shows our dark green, in percent. "rows" is the part to look at, from the top (0) to the bottom (1). */
+    func green(_ picture: XCUIScreenshot, rows: ClosedRange<Double> = 0...1) -> Int {
+        let side = 200
+        guard let image = picture.image.cgImage, let space = CGColorSpace(name: CGColorSpace.sRGB),
+              let canvas = CGContext(data: nil, width: side, height: side, bitsPerComponent: 8, bytesPerRow: side * 4, space: space,
+                                     bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return 0 }
+        canvas.draw(image, in: CGRect(x: 0, y: 0, width: side, height: side))
+        guard let dots = canvas.data?.assumingMemoryBound(to: UInt8.self) else { return 0 }
+        let first = Int(rows.lowerBound * Double(side)), last = Int(rows.upperBound * Double(side))
+        var found = 0
+        for dot in (first * side)..<(last * side) {
+            let r = Int(dots[dot * 4]), g = Int(dots[dot * 4 + 1]), b = Int(dots[dot * 4 + 2])
+            if abs(r - 15) < 25 && abs(g - 76) < 25 && abs(b - 74) < 25 { found += 1 } // our green is 15, 76, 74
+        }
+        return found * 100 / ((last - first) * side)
+    }
+
+    /** Asks site.mjs to switch the website "on", "off", "half" on or to let it "hang". */
     @discardableResult
     func ask(_ wish: String) -> String {
         Self.wishes += 1
@@ -163,19 +180,28 @@ final class IPhoneTest: XCTestCase {
 
     // MARK: The installed app
 
+    var icon: XCUIElement { home.icons.matching(NSPredicate(format: "label == 'Scheme Helper'")).firstMatch }
+
+    /** Shows the page of the Home Screen that has our icon. */
+    func goToIcon() -> Bool {
+        XCUIDevice.shared.press(.home)
+        guard icon.waitForExistence(timeout: 10) else { check("the icon is on the Home Screen", false); tree(home); return false }
+        pause(2)
+        if !icon.isHittable { XCUIDevice.shared.press(.home); pause(2) } // back to the first page of the Home Screen
+        for _ in 0..<4 where !icon.isHittable { home.swipeLeft(); pause(1) }
+        waitUntilStill(icon)
+        return true
+    }
+    /** An empty grey square has no green, our picture has much of it. */
+    func greenInIcon() -> Int { icon.isHittable ? green(icon.screenshot()) : 0 }
+
     /** Taps the icon on the Home Screen. */
     @discardableResult
     func openInstalled() -> Bool {
         guard Self.hasIcon else { check("it is installed", false); return false }
         let left = XCUIApplication(bundleIdentifier: "com.apple.webapp")
         if left.state != .notRunning { left.terminate(); pause(1) } // still open after a failure in an earlier part
-        XCUIDevice.shared.press(.home)
-        let icon = home.icons.matching(NSPredicate(format: "label == 'Scheme Helper'")).firstMatch
-        guard icon.waitForExistence(timeout: 10) else { check("the icon is on the Home Screen", false); tree(home); return false }
-        pause(2)
-        if !icon.isHittable { XCUIDevice.shared.press(.home); pause(2) } // back to the first page of the Home Screen
-        for _ in 0..<4 where !icon.isHittable { home.swipeLeft(); pause(1) }
-        waitUntilStill(icon)
+        guard goToIcon() else { return false }
         icon.tap()
         pause(3)
         page = XCUIApplication(bundleIdentifier: "com.apple.webapp") // how iOS calls an installed website
@@ -191,12 +217,20 @@ final class IPhoneTest: XCTestCase {
     // MARK: The test, in this order
 
     func test1Safari() {
-        note("\nIn Safari, first with a connection that breaks off")
+        note("\nIn Safari, first with a connection that hangs, then with one that breaks off")
+        check("only the start page arrives, the rest hangs", ask("hang") == "hang")
+        safari.open(URL(string: address)!)
+        pause(30)
+        // Looks at the screen itself, because Apple's test tool may not read a page that is still loading.
+        let buttons = green(XCUIScreen.main.screenshot(), rows: 0.1...0.85)
+        check("instead of an empty page, the green buttons are on the screen", (1...60).contains(buttons), "they cover \(buttons)% of it")
+        picture("0-hanging-connection")
         check("only the start page arrives", ask("half") == "half")
         safari.open(URL(string: address)!)
         pause(20) // a phone that has just started is still busy with itself
         for (id, w) in words.sorted(by: { $0.key < $1.key }) {
             check("instead of an empty page, a message explains it (\(id))", one(w.stuck).waitForExistence(timeout: 60) && control(w.again).exists)
+            check("its button is big enough for a finger (\(id))", control(w.again).frame.height >= 48, "\(control(w.again).frame.size)")
         }
         picture("0-broken-connection")
         check("the test website is on", ask("on") == "on")
@@ -270,9 +304,11 @@ final class IPhoneTest: XCTestCase {
         let ready = safari.buttons["Add"].firstMatch
         guard check("there is an \"Add\" button", ready.waitForExistence(timeout: 5)) else { return tree(safari, pages: false) }
         ready.tap()
-        let icon = home.icons.matching(NSPredicate(format: "label == 'Scheme Helper'")).firstMatch
         Self.hasIcon = check("the icon is on the Home Screen", icon.waitForExistence(timeout: 20))
         picture("4-icon")
+        let start = Date()
+        while greenInIcon() < 15 && Date().timeIntervalSince(start) < 60 { pause(2) } // iOS may first show an empty square
+        note("     our dark green covers \(greenInIcon())% of the icon after \(Int(Date().timeIntervalSince(start))) seconds")
     }
 
     func test4InstalledApp() {
@@ -406,5 +442,14 @@ final class IPhoneTest: XCTestCase {
         check("we can come back to our page", !covered())
         picture("9-back")
         check("and afterwards the details are still there", control(en.official).waitForExistence(timeout: 10))
+    }
+
+    func test8Icon() {
+        note("\nThe icon on the Home Screen, at the end")
+        guard Self.hasIcon else { check("it is installed", false); return }
+        guard goToIcon() else { return }
+        let green = greenInIcon()
+        check("it shows our picture, not an empty square", green >= 15, "our dark green covers \(green)% of it")
+        picture("10-icon")
     }
 }
