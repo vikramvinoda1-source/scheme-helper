@@ -54,7 +54,7 @@ jobs:
           TEST_RUNNER_SHARED: ${{ runner.temp }}/shared # Xcode gives this to the test as "SHARED"
         run: |
           mkdir -p "$TEST_RUNNER_SHARED/pictures"
-          node iphone-test/site.mjs dist "$TEST_RUNNER_SHARED" "$PHONE_ID" &
+          node iphone-test/site.mjs dist "$TEST_RUNNER_SHARED" &
           xcodebuild test -project iphone-test/IPhoneTest.xcodeproj -scheme IPhoneTest -destination "id=$PHONE_ID" \
             -parallel-testing-enabled NO -collect-test-diagnostics never > xcodebuild.log 2>&1 && result=0 || result=$?
           cat "$TEST_RUNNER_SHARED/report.txt" || echo "The test did not start."

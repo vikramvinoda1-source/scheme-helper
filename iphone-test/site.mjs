@@ -1,18 +1,18 @@
 /*
- * Runs on the Mac while the test uses the simulated iPhone. Start: node site.mjs <website folder> <shared folder> <phone id>
+ * Runs on the Mac while the test uses the simulated iPhone. Start: node site.mjs <website folder> <shared folder>
  *
  * It shows our website at http://localhost:4180/scheme-helper/ and can switch it off, like a phone without internet.
+ * It can also send only the start page and break off all other files, like a very bad connection.
  * The test inside the iPhone and this program talk through files in the shared folder:
  *   words.json  the texts of our buttons in all three languages, so the test always knows the newest words
- *   wish        written by the test: a number and "on", "off" or "apps"
+ *   wish        written by the test: a number and "on", "off" or "half"
  *   answer      written by this program when the wish is done: the same number and the result
  */
-import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { createServer } from 'node:http'
 import { extname, join, normalize } from 'node:path'
 
-const [folder, shared, phone] = process.argv.slice(2)
+const [folder, shared] = process.argv.slice(2)
 const PORT = 4180
 const json = (file) => JSON.parse(readFileSync(new URL(`../src/${file}`, import.meta.url), 'utf8'))
 
@@ -21,7 +21,7 @@ const words = (lang) => {
   const text = json(`i18n/${lang}.json`)
   const each = (list, name) => Object.fromEntries(list.map((one) => [one.id, name(one)]))
   return {
-    front: text.home.title, device: text.home.devices.ios, offline: text.app.offlineReady, welcome: text.welcome.title,
+    front: text.home.title, device: text.home.devices.ios, stuck: text.app.stuck, again: text.app.tryAgain, offline: text.app.offlineReady, welcome: text.welcome.title,
     agree: text.welcome.agree, goOn: text.welcome.continue, decline: text.welcome.decline, declined: text.welcome.declined,
     remember: text.remember.label, remove: text.delete.button, removed: text.delete.done, skip: text.questions.skip,
     back: text.nav.back, results: text.results.title, also: text.results.also, housing: text.results.housing, official: text.scheme.official,
@@ -37,20 +37,22 @@ const TYPES = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml',
   '.png': 'image/png', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json',
 }
+let half = false
 const site = createServer((request, response) => {
   const path = normalize(new URL(request.url, 'http://localhost').pathname).replaceAll('\\', '/')
   const file = join(folder, path.replace(/^\/scheme-helper\//, '').replace(/^$/, 'index.html'))
   if (!path.startsWith('/scheme-helper/') || !existsSync(file) || !extname(file)) return response.writeHead(404).end('Not here')
+  if (half && !file.endsWith('index.html')) return request.socket.destroy()
   // "no-store": Safari itself may keep nothing. So without the server, only our own offline part can answer.
   response.writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream', 'cache-control': 'no-store' }).end(readFileSync(file))
 })
 const answersNow = () => fetch(`http://localhost:${PORT}/scheme-helper/`).then((r) => r.status === 200, () => false)
 
 async function fulfil(wish) {
-  if (wish === 'on' && !site.listening) await new Promise((done) => site.listen(PORT, done))
+  half = wish === 'half'
+  if (wish !== 'off' && !site.listening) await new Promise((done) => site.listen(PORT, done))
   if (wish === 'off' && site.listening) await new Promise((done) => { site.close(done); site.closeAllConnections() })
-  if (wish === 'apps') return execFileSync('xcrun', ['simctl', 'spawn', phone, 'launchctl', 'list'], { encoding: 'utf8' }).match(/(?<=UIKitApplication:)[\w.-]+/g)?.join(' ') ?? ''
-  return (await answersNow()) ? 'on' : 'off' // not what we wanted, but what is true
+  return (await answersNow()) ? half ? 'half' : 'on' : 'off' // not what we wanted, but what is true
 }
 
 await fulfil('on')

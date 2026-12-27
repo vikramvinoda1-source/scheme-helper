@@ -9,7 +9,7 @@ import XCTest
 
 /** The texts of our buttons in one language. site.mjs collects them from the website's own files. */
 struct Words: Decodable {
-    let front, device, offline, welcome, agree, goOn, decline, declined, remember, remove, removed, skip, back: String
+    let front, device, stuck, again, offline, welcome, agree, goOn, decline, declined, remember, remove, removed, skip, back: String
     let results, also, housing, official: String
     let questions: [String: String]
     let answers: [String: [String: String]]
@@ -22,7 +22,6 @@ final class IPhoneTest: XCTestCase {
     let safari = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
     let home = XCUIApplication(bundleIdentifier: "com.apple.springboard") // the Home Screen
     lazy var page = safari // the app that shows our pages at the moment
-    static var installed: String? // how iOS calls our installed app
     static var hasIcon = false // without it, the tests of the installed app cannot work
     static var wishes = 0
 
@@ -56,7 +55,7 @@ final class IPhoneTest: XCTestCase {
     }
     func pause(_ seconds: Double) { RunLoop.current.run(until: Date(timeIntervalSinceNow: seconds)) }
 
-    /** Asks site.mjs for something: "on", "off" or "apps". */
+    /** Asks site.mjs to switch the website "on", "off" or "half" on. */
     @discardableResult
     func ask(_ wish: String) -> String {
         Self.wishes += 1
@@ -168,7 +167,6 @@ final class IPhoneTest: XCTestCase {
     @discardableResult
     func openInstalled() -> Bool {
         guard Self.hasIcon else { check("it is installed", false); return false }
-        let before = Set(ask("apps").components(separatedBy: " "))
         XCUIDevice.shared.press(.home)
         let icon = home.icons.matching(NSPredicate(format: "label == 'Scheme Helper'")).firstMatch
         guard icon.waitForExistence(timeout: 10) else { check("the icon is on the Home Screen", false); tree(home); return false }
@@ -178,12 +176,7 @@ final class IPhoneTest: XCTestCase {
         waitUntilStill(icon)
         icon.tap()
         pause(3)
-        if Self.installed == nil {
-            let new = Set(ask("apps").components(separatedBy: " ")).subtracting(before)
-            note("     new apps running after the tap: \(new.sorted())")
-            Self.installed = new.first { $0.contains("webapp") || $0.contains("WebKit") } ?? "com.apple.webapp"
-        }
-        page = XCUIApplication(bundleIdentifier: Self.installed!)
+        page = XCUIApplication(bundleIdentifier: "com.apple.webapp") // how iOS calls an installed website
         return check("a tap on the icon opens the app", page.wait(for: .runningForeground, timeout: 45))
     }
     /** Closes it completely, like swiping it away. */
@@ -196,10 +189,16 @@ final class IPhoneTest: XCTestCase {
     // MARK: The test, in this order
 
     func test1Safari() {
-        note("\nIn Safari")
-        check("the test website is on", ask("on") == "on")
+        note("\nIn Safari, first with a connection that breaks off")
+        check("only the start page arrives", ask("half") == "half")
         safari.open(URL(string: address)!)
         pause(20) // a phone that has just started is still busy with itself
+        for (id, w) in words.sorted(by: { $0.key < $1.key }) {
+            check("instead of an empty page, a message explains it (\(id))", one(w.stuck).waitForExistence(timeout: 60) && control(w.again).exists)
+        }
+        picture("0-broken-connection")
+        check("the test website is on", ask("on") == "on")
+        press(en.again)
         guard check("the front page opens", one(en.front).waitForExistence(timeout: 60)) else { picture("failed-safari"); return tree(safari, pages: false) }
         check("it recognises the iPhone or iPad", isChosen(control(en.device)))
         check("\"\(en.offline)\" appears", one(en.offline).waitForExistence(timeout: 90))
