@@ -9,14 +9,15 @@ import ta from './src/i18n/ta.json'
 
 // The look of the message below. It is written into the start page, because the style file of the app may never arrive.
 // It may change nothing but the message: the first line only fills the background until the app sets its own.
+// The message is visible from the first moment. Only its question "Nothing happens?" waits for 8 seconds.
 const WAITING_STYLE = `
 :where(html) { background: #eaf4f1; }
-.waiting { max-width: 34rem; margin: auto; padding: 1.5rem 1rem; font: 18px/1.5 system-ui, sans-serif; text-align: center; color: #1f2933; animation: appear 1ms 1s backwards; }
+.waiting { max-width: 34rem; margin: auto; padding: 1.5rem 1rem; font: 18px/1.5 system-ui, sans-serif; text-align: center; color: #1f2933; }
 .waiting div { padding: 0.8rem 0; }
 .waiting p { margin: 0 0 0.6rem; }
 .waiting a { display: inline-block; padding: 0.8rem 1.4rem; font-weight: 700; text-decoration: none; color: #fff; background: #0f4c4a; border-radius: 14px; }
 .waiting .stuck { animation: appear 1ms 8s backwards; }
-@keyframes appear { from { visibility: hidden; } }
+@keyframes appear { from { opacity: 0; } }
 `
 
 // Our promise is "no outside requests". This rule makes the browser itself enforce it:
@@ -45,8 +46,8 @@ const waitingMessage: Plugin = {
   name: 'waiting-message',
   transformIndexHtml(page) {
     const message = Object.entries({ en, ta, hi }).map(([lang, { app }]) =>
-      `<div lang="${lang}"><p>${app.opening}</p><p class="stuck">${app.stuck}</p><a class="stuck" href="./">${app.tryAgain}</a></div>`).join('')
-    // Safari on iOS 26 showed an empty page while it waited for a script. "async" means: do not wait for this file.
+      `<div lang="${lang}"><p>${app.opening}</p><p class="stuck">${app.stuck}</p><a href="./">${app.tryAgain}</a></div>`).join('')
+    // "async" means: the page is ready without this file, even if the file never comes.
     // Such a script may run at once, so it stands after the message, where the place for the app already exists.
     const script = page.match(/<script type="module"[^>]*src="\.\/assets\/[^>]*><\/script>/)?.[0] ?? '' // only in the built site
     return {
