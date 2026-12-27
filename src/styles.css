@@ -18,6 +18,9 @@
   background: var(--mint);
 }
 @media (min-width: 1700px) { :root { font-size: 131.25%; } } /* projector and big screens */
+/* Held sideways, an iPhone makes some letters a third bigger and others not. This keeps them all the same size.
+   Only iPhones and iPads know "touch-callout", so other devices skip this. Zooming in still works. */
+@supports (-webkit-touch-callout: none) { :root { -webkit-text-size-adjust: 100%; } }
 
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; min-height: 100vh; overflow-wrap: break-word; }
