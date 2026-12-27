@@ -7,10 +7,11 @@ import en from './src/i18n/en.json'
 import hi from './src/i18n/hi.json'
 import ta from './src/i18n/ta.json'
 
-// The look of the message below. It is written into the start page, because the style file may not arrive either.
+// The look of the message below. It is written into the start page, because the style file of the app may never arrive.
+// It may change nothing but the message: the first line only fills the background until the app sets its own.
 const WAITING_STYLE = `
-:where(body) { margin: 0; font: 18px/1.5 system-ui, sans-serif; color: #1f2933; background: #eaf4f1; }
-.waiting { max-width: 34rem; margin: auto; padding: 1.5rem 1rem; text-align: center; animation: appear 1ms 1s backwards; }
+:where(html) { background: #eaf4f1; }
+.waiting { max-width: 34rem; margin: auto; padding: 1.5rem 1rem; font: 18px/1.5 system-ui, sans-serif; text-align: center; color: #1f2933; animation: appear 1ms 1s backwards; }
 .waiting div { padding: 0.8rem 0; }
 .waiting p { margin: 0 0 0.6rem; }
 .waiting a { display: inline-block; padding: 0.8rem 1.4rem; font-weight: 700; text-decoration: none; color: #fff; background: #0f4c4a; border-radius: 14px; }
@@ -45,11 +46,8 @@ const waitingMessage: Plugin = {
   transformIndexHtml(page) {
     const message = Object.entries({ en, ta, hi }).map(([lang, { app }]) =>
       `<div lang="${lang}"><p>${app.opening}</p><p class="stuck">${app.stuck}</p><a class="stuck" href="./">${app.tryAgain}</a></div>`).join('')
-    // A browser shows nothing of what follows a style file until that file is here. So ours comes after the message.
-    // The app itself still waits for it.
-    const styleFile = page.match(/<link rel="stylesheet"[^>]*>/)?.[0] ?? ''
     return {
-      html: page.replace(styleFile, '').replace('<div id="root"></div>', `<div id="root"><div class="waiting">${message}</div></div>${styleFile}`),
+      html: page.replace('<div id="root"></div>', `<div id="root"><div class="waiting">${message}</div></div>`),
       tags: [{ tag: 'style', children: WAITING_STYLE, injectTo: 'head' }], // after the content rule, so that the rule checks it
     }
   },

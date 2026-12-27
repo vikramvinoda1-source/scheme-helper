@@ -40,10 +40,12 @@ const page = read('index.html')
 check(page.includes('Content-Security-Policy'), 'The rule that blocks outside requests is missing')
 for (const [, address] of page.matchAll(/(?:src|href)="([^"]+)"/g)) check(address!.startsWith('./'), `The page loads ${address}`)
 check((page.match(/<a class="stuck"/g) ?? []).length === 3, 'The message for a broken connection is missing in the start page')
-check(page.indexOf('<link rel="stylesheet"') > page.indexOf('<a class="stuck"'), 'The style file comes before that message, so a slow connection shows an empty page')
+check(!page.includes('rel="stylesheet"'), 'The start page waits for a style file, so a slow connection can show an empty page')
 check(page.indexOf('<style>') > page.indexOf('Content-Security-Policy'), 'A style comes before the content rule, so the rule does not check it')
 check(Buffer.byteLength(page.slice(0, page.indexOf('charset="utf-8"') + 15)) <= 1024, 'Browsers look for the character set only in the first 1024 bytes')
 const style = page.match(/<style>([^<]*)<\/style>/)?.[1] ?? ''
+const others = [...style.matchAll(/^([^{@]+)\{/gm)].map((rule) => rule[1]!.trim()).filter((name) => !name.startsWith('.waiting') && name !== ':where(html)')
+check(style !== '' && others.length === 0, `The style of that message also changes the app: ${others.join(', ')}`)
 check(page.replaceAll('&#39;', "'").includes(`'sha256-${createHash('sha256').update(style).digest('base64')}'`), 'The browser would refuse the style of that message, because its fingerprint is wrong')
 for (const name of files.filter((f) => f.endsWith('.css'))) check(!/url\(["']?(?:https?:)?\/\//.test(read(name)), `${name} loads something from outside`)
 
