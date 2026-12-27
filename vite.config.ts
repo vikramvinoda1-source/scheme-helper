@@ -46,8 +46,12 @@ const waitingMessage: Plugin = {
   transformIndexHtml(page) {
     const message = Object.entries({ en, ta, hi }).map(([lang, { app }]) =>
       `<div lang="${lang}"><p>${app.opening}</p><p class="stuck">${app.stuck}</p><a class="stuck" href="./">${app.tryAgain}</a></div>`).join('')
+    // Safari on iOS 26 showed an empty page while it waited for a script. "async" means: do not wait for this file.
+    // Such a script may run at once, so it stands after the message, where the place for the app already exists.
+    const script = page.match(/<script type="module"[^>]*src="\.\/assets\/[^>]*><\/script>/)?.[0] ?? '' // only in the built site
     return {
-      html: page.replace('<div id="root"></div>', `<div id="root"><div class="waiting">${message}</div></div>`),
+      html: page.replace(script, '').replace('<div id="root"></div>',
+        `<div id="root"><div class="waiting">${message}</div></div>${script.replace('<script', '<script async')}`),
       tags: [{ tag: 'style', children: WAITING_STYLE, injectTo: 'head' }], // after the content rule, so that the rule checks it
     }
   },
@@ -63,7 +67,7 @@ const installAndOffline = (mode: string) => VitePWA({
   disable: mode === 'app', // the Windows and Android apps already contain all files
   // A new version waits until the app is closed. Loading it at once would wipe the user's answers.
   registerType: 'prompt',
-  injectRegister: 'script-defer',
+  injectRegister: false, // src/start.tsx starts the service worker, after the app has appeared
   manifest: {
     name: 'Scheme Helper',
     short_name: 'Scheme Helper',

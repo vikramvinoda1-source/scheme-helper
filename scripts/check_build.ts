@@ -41,6 +41,10 @@ check(page.includes('Content-Security-Policy'), 'The rule that blocks outside re
 for (const [, address] of page.matchAll(/(?:src|href)="([^"]+)"/g)) check(address!.startsWith('./'), `The page loads ${address}`)
 check((page.match(/<a class="stuck"/g) ?? []).length === 3, 'The message for a broken connection is missing in the start page')
 check(!page.includes('rel="stylesheet"'), 'The start page waits for a style file, so a slow connection can show an empty page')
+const scripts = page.match(/<script[^>]*>/g) ?? []
+check(scripts.length > 0 && scripts.every((tag) => tag.includes(' async ')), 'The start page waits for a script, so a slow connection can show an empty page')
+check(page.indexOf('<script') > page.indexOf('id="root"'), 'The app could start before its place on the page exists')
+check(files.some((name) => /^assets\/.*\.js$/.test(name) && read(name).includes('./sw.js')), 'Nothing starts the service worker, so the app would not work offline')
 check(page.indexOf('<style>') > page.indexOf('Content-Security-Policy'), 'A style comes before the content rule, so the rule does not check it')
 check(Buffer.byteLength(page.slice(0, page.indexOf('charset="utf-8"') + 15)) <= 1024, 'Browsers look for the character set only in the first 1024 bytes')
 const style = page.match(/<style>([^<]*)<\/style>/)?.[1] ?? ''
