@@ -25,6 +25,13 @@
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; min-height: 100vh; overflow-wrap: break-word; }
 #root { min-height: 100vh; display: flex; flex-direction: column; }
+
+/* The message before the app has started (see vite.config.ts). With good internet the app is faster, so nobody sees it. */
+.waiting { max-width: 34rem; margin: auto; padding: 1.5rem 1rem; text-align: center; animation: appear 1ms 1s backwards; }
+.waiting > div { padding: 0.8rem 0; }
+.waiting p { margin: 0 0 0.6rem; }
+.waiting .stuck { animation: appear 1ms 8s backwards; }
+@keyframes appear { from { visibility: hidden; } }
 h1, h2, h3 { line-height: 1.25; margin: 0 0 0.5rem; color: var(--deep); text-wrap: balance; overflow-wrap: anywhere; }
 h1 { font-size: clamp(1.55rem, 1.2rem + 1.6vw, 2.1rem); font-weight: 750; letter-spacing: -0.01em; }
 h2 { font-size: 1.25rem; font-weight: 700; }

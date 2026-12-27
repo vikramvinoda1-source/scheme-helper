@@ -1,7 +1,7 @@
 # Translation review
 
 **Status: needs human check.** Claude, an AI, wrote all Tamil and Hindi texts. No person has read them yet.
-785 rows are still waiting.
+791 rows are still waiting.
 
 ## How to check
 
@@ -37,6 +37,9 @@ Words in curly brackets, such as `{date}` or `{scheme}`, are filled in by the ap
 | Last verified: {date} | கடைசியாகச் சரிபார்த்த நாள்: {date} | needs human check |
 | Not yet verified | இன்னும் சரிபார்க்கப்படவில்லை | needs human check |
 | Ready to use without internet. | இணையம் இல்லாமலும் பயன்படுத்தத் தயார். | needs human check |
+| Scheme Helper is opening … | Scheme Helper திறக்கிறது … | needs human check |
+| Nothing happens? Check your internet connection. Then tap “Try again”. | எதுவும் நடக்கவில்லையா? உங்கள் இணைய இணைப்பைச் சரிபார்க்கவும். பிறகு “மீண்டும் முயற்சி செய்” என்பதைத் தொடவும். | needs human check |
+| Try again | மீண்டும் முயற்சி செய் | needs human check |
 | and | மற்றும் | needs human check |
 | January | ஜனவரி | needs human check |
 | February | பிப்ரவரி | needs human check |
@@ -531,6 +534,9 @@ Words in curly brackets, such as `{date}` or `{scheme}`, are filled in by the ap
 | Last verified: {date} | आख़िरी बार जाँचा गया: {date} | needs human check |
 | Not yet verified | अभी जाँचा नहीं गया | needs human check |
 | Ready to use without internet. | अब बिना इंटरनेट के भी चलेगा। | needs human check |
+| Scheme Helper is opening … | Scheme Helper खुल रहा है … | needs human check |
+| Nothing happens? Check your internet connection. Then tap “Try again”. | कुछ नहीं हो रहा? अपना इंटरनेट कनेक्शन जाँचें। फिर “दोबारा कोशिश करें” छुएँ। | needs human check |
+| Try again | दोबारा कोशिश करें | needs human check |
 | and | और | needs human check |
 | January | जनवरी | needs human check |
 | February | फ़रवरी | needs human check |

@@ -87,6 +87,7 @@ VoiceOver changes how the phone is used: one tap reads, a double tap presses. Be
 | No "Add to Home Screen" in the list | Check that you are in Safari. Then scroll to the end of the list, tap **Edit Actions** and add it |
 | No "Open as Web App" switch | Older iOS versions do not show it. Just tap **Add** |
 | The icon opens a normal Safari page with an address bar | "Open as Web App" was off. Remove the icon and install it again |
+| "Scheme Helper is opening …" stays on the screen | The files did not arrive. Check the internet and tap **Try again** |
 | Without internet, the app does not open | It had not stored its files yet. Switch the internet on, open the icon and wait for "Ready to use without internet." |
 | The app still shows an old version | With the internet on, open it, close it completely and open it again |
 

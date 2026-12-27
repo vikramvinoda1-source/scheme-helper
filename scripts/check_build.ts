@@ -38,6 +38,7 @@ for (const { src, sizes } of icons) {
 const page = read('index.html')
 check(page.includes('Content-Security-Policy'), 'The rule that blocks outside requests is missing')
 for (const [, address] of page.matchAll(/(?:src|href)="([^"]+)"/g)) check(address!.startsWith('./'), `The page loads ${address}`)
+check((page.match(/class="button stuck"/g) ?? []).length === 3, 'The message for a broken connection is missing in the start page')
 for (const name of files.filter((f) => f.endsWith('.css'))) check(!/url\(["']?(?:https?:)?\/\//.test(read(name)), `${name} loads something from outside`)
 
 if (problems.length) {

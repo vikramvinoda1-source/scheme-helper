@@ -9,6 +9,9 @@
     "lastVerified": "Last verified: {date}",
     "notVerified": "Not yet verified",
     "offlineReady": "Ready to use without internet.",
+    "opening": "Scheme Helper is opening …",
+    "stuck": "Nothing happens? Check your internet connection. Then tap “Try again”.",
+    "tryAgain": "Try again",
     "and": "and",
     "months": [
       "January", "February", "March", "April", "May", "June",
