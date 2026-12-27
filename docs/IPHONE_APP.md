@@ -88,6 +88,8 @@ VoiceOver changes how the phone is used: one tap reads, a double tap presses. Be
 | No "Open as Web App" switch | Older iOS versions do not show it. Just tap **Add** |
 | The icon opens a normal Safari page with an address bar | "Open as Web App" was off. Remove the icon and install it again |
 | "Scheme Helper is opening …" stays on the screen | The files did not arrive. Check the internet and tap **Try again** |
+| "Try again" does nothing | Safari may be showing a tip on top of the page. Tap beside the tip to close it, then tap **Try again** once more |
+| The installed app stays completely empty, without any words | Wait a minute. Then close the app completely, switch the internet on and open it again |
 | Without internet, the app does not open | It had not stored its files yet. Switch the internet on, open the icon and wait for "Ready to use without internet." |
 | The app still shows an old version | With the internet on, open it, close it completely and open it again |
 
@@ -97,6 +99,7 @@ VoiceOver changes how the phone is used: one tap reads, a double tap presses. Be
 
 | What passed | iPhone 17e, iOS 27.2 | iPhone 17e, iOS 26.5 | iPad (A16), iPadOS 27.2 |
 |---|---|---|---|
+| Safari: if the connection breaks off, a message in three languages explains it, and "Try again" works | yes | yes | yes |
 | Safari: the front page fits, the device is recognised, all files are stored | yes | yes | yes |
 | Safari: the farmer example without internet | yes | yes | yes |
 | Installing with the steps above | yes | yes | yes |
@@ -106,8 +109,11 @@ VoiceOver changes how the phone is used: one tap reads, a double tap presses. Be
 | Turned sideways: the answers stay, normal letters keep their size, everything fits | yes | yes | yes |
 | An official link opens, and "Close" leads back to the same screen | yes | yes | yes |
 
-- **All checks in one run:** the iPhone with iOS 27 and the iPad. On iOS 26, every check passed too, but spread over several runs, because Safari sometimes started too slowly on GitHub's Mac.
-- **What the test found:** on an iPhone held sideways, iOS made some letters a third bigger (25 to 33 points) and left others alone. One rule in `src/styles.css` stops that. Version 0.5.0 of the live website does not have this rule yet.
+- **All checks in one run:** all three devices passed every check in [run 11](https://github.com/vikramvinoda1-source/scheme-helper/actions/runs/52082485968) (61 checks on each iPhone, 60 on the iPad).
+- **Earlier runs failed.** Some failures were flaws in our website (see the next point), others were mistakes in our test or slow Macs at GitHub. In run 10, the simulated iPhone with iOS 27 stayed empty for over six minutes and never asked for our website, so our code had not even started. In run 11, it needed about 80 seconds before it asked, and our app appeared a few seconds later. We do not know if a real iPhone ever does this.
+- **What the test found in our website.** Version 0.5.0 of the live website does not have these two repairs yet:
+  - On an iPhone held sideways, iOS made some letters a third bigger (25 to 33 points) and left others alone. One rule in `src/styles.css` stops that.
+  - If the internet broke off during the very first loading, the page stayed empty. Now the start page itself carries a message and a "Try again" button (`vite.config.ts`).
 
 **On our laptop:**
 
@@ -123,13 +129,13 @@ VoiceOver changes how the phone is used: one tap reads, a double tap presses. Be
 
 | File | Job |
 |---|---|
-| `vite.config.ts` | The name, colours and icon of the installed app, and the list of files stored for use without internet |
+| `vite.config.ts` | The name, colours and icon of the installed app, the list of files stored for use without internet, and the message for a broken connection |
 | `index.html` | Tells the iPhone which icon and which name to use |
 | `public/apple-touch-icon.png` | The icon (`npm.cmd run icons` draws it) |
 | `src/platform.ts` | Recognises the device and knows when all files are stored |
 | `src/screens/Home.tsx` | Shows the installation steps on the website |
 | `iphone-test/IPhoneTest.swift` | The test on the simulated devices. Its words are in the order in which a person would do things |
-| `iphone-test/site.mjs` | Shows the website to the simulated device and can switch it off |
+| `iphone-test/site.mjs` | Shows the website to the simulated device, can switch it off or break the connection, and writes down what the device asks for |
 | `.github/workflows/iphone.yml` | Tells GitHub's Macs how to run the test |
 
 To run the test again, open the project's [Actions page](https://github.com/vikramvinoda1-source/scheme-helper/actions), choose **iPhone test** and click **Run workflow**. (GitHub shows this button only after the recipe is on the main branch.)
