@@ -184,6 +184,7 @@ final class IPhoneTest: XCTestCase {
         note("\nIn Safari")
         check("the test website is on", ask("on") == "on")
         safari.open(URL(string: address)!)
+        pause(20) // a phone that has just started is still busy with itself
         guard check("the front page opens", one(en.front).waitForExistence(timeout: 60)) else { picture("failed-safari"); return tree(safari, pages: false) }
         check("it recognises the iPhone or iPad", isChosen(control(en.device)))
         check("\"\(en.offline)\" appears", one(en.offline).waitForExistence(timeout: 90))
@@ -224,8 +225,14 @@ final class IPhoneTest: XCTestCase {
         picture("2-share")
         let add = safari.descendants(matching: .any).matching(NSPredicate(format: "label == 'Add to Home Screen'")).firstMatch
         let more = safari.descendants(matching: .any).matching(NSPredicate(format: "label == 'View More'")).firstMatch
+        let copy = safari.descendants(matching: .any).matching(NSPredicate(format: "label == 'Copy'")).firstMatch
+        for _ in 0..<30 { // the list comes from another part of iOS and needs a moment
+            if add.exists || more.exists || copy.exists { break }
+            pause(1)
+        }
+        pause(2)
         if !add.exists && more.exists { note("     tapped \"View More\" first"); more.tap(); pause(2); picture("2-share-more") }
-        for _ in 0..<5 where add.exists && !add.isHittable { safari.swipeUp(); pause(1) }
+        for _ in 0..<6 where !(add.exists && add.isHittable) { safari.swipeUp(); pause(1) }
         guard check("\"Add to Home Screen\" is in the list", add.exists && add.isHittable) else { picture("failed-list"); return tree(safari, pages: false) }
         add.tap()
         let asApp = safari.switches.matching(NSPredicate(format: "label BEGINSWITH 'Open as Web App'")).firstMatch
@@ -322,23 +329,39 @@ final class IPhoneTest: XCTestCase {
         pause(3)
         check("turning the phone keeps the answers", one(en.results).exists)
         checkFits("sideways")
-        // Sideways, the lines are longer, so no text may become higher. If one does, the letters have grown.
+        // Text that fits on one line stays as high as it was, unless iOS makes the letters bigger by itself.
+        // Our big headings are left out: they may grow a little on a wide screen (see "clamp" in styles.css).
         let sideways = Dictionary(texts().map { ($0.label, $0.frame.height) }, uniquingKeysWith: max)
-        let grown = sideways.filter { ($0.value) > (upright[$0.key] ?? .infinity) + 1 }
-        check("the letters keep their size", grown.isEmpty, grown.prefix(4).map { "\($0.key.prefix(30)) \(upright[$0.key]!) -> \($0.value)" }.joined(separator: " | "))
+        let lines = upright.filter { $0.value > 0 && $0.value < 30 && sideways[$0.key] != nil }
+        let grown = sideways.filter { lines[$0.key] != nil && $0.value > lines[$0.key]! + 1 }
+        check("normal text keeps its size", lines.count > 10 && grown.isEmpty, "\(lines.count) lines " + grown.prefix(4).map { "\($0.key.prefix(30)) \(upright[$0.key]!) -> \($0.value)" }.joined(separator: " | "))
         picture("7-sideways")
         XCUIDevice.shared.orientation = .portrait
         pause(2)
         press(en.details["pm_kisan"]!)
         guard check("the details open", control(en.official).waitForExistence(timeout: 10)) else { return tree(page) }
+        let before = Set(ask("apps").components(separatedBy: " "))
         press(en.official)
-        pause(6)
+        let viewer = XCUIApplication(bundleIdentifier: "com.apple.SafariViewService") // Safari's window inside other apps
+        let names = NSPredicate(format: "label IN {'Done', 'Close'}")
+        let close = [page, viewer].map { $0.buttons.matching(names).firstMatch }
+        var inSafari = false
+        for _ in 0..<20 {
+            inSafari = safari.state == .runningForeground
+            if inSafari || close.contains(where: { $0.exists }) { break }
+            pause(1)
+        }
         picture("8-link")
-        let close = page.buttons.matching(NSPredicate(format: "label IN {'Done', 'Close'}")).firstMatch
-        let inSafari = safari.state == .runningForeground
-        check("the official link opens outside our pages", close.exists || inSafari, "with \"\(close.exists ? close.label : "-")\", in Safari itself: \(inSafari)")
-        if !close.exists { tree(inSafari ? safari : page) }
-        if inSafari { page.activate() } else if close.exists { close.tap() }
+        let inside = close.first { $0.exists }
+        check("the official link opens outside our pages", inside != nil || inSafari, inSafari ? "in Safari" : inside != nil ? "in a window with \"\(inside!.label)\"" : "")
+        if inside == nil && !inSafari {
+            note("     new apps after the tap: \(Set(ask("apps").components(separatedBy: " ")).subtracting(before).sorted())")
+            note("     our app \(page.state.rawValue), Safari \(safari.state.rawValue), its window \(viewer.state.rawValue) (4 = in front)")
+            note("     the link: \(control(en.official).frame), can be tapped: \(control(en.official).isHittable)")
+            tree(page, pages: false)
+            tree(home)
+        }
+        if inSafari { page.activate() } else { inside?.tap() }
         check("and afterwards the details are still there", control(en.official).waitForExistence(timeout: 10))
     }
 }
