@@ -95,6 +95,10 @@ final class IPhoneTest: XCTestCase {
         if !check("\(what): our message with its green buttons is on the screen", (2...40).contains(share), "after \(Int(Date().timeIntervalSince(start))) seconds, they cover \(share)%") {
             note("     the phone asked: \(ask("log"))")
             sketch()
+            page.terminate() // for our report: was only the first opening too slow?
+            page.open(URL(string: address)!)
+            pause(40)
+            note("     opened once more: after 40 seconds, the buttons cover \(green(XCUIScreen.main.screenshot(), screen: true))%")
         }
         picture(name)
     }
@@ -256,9 +260,15 @@ final class IPhoneTest: XCTestCase {
         }
         check("the test website is on", ask("on") == "on")
         let tip = safari.descendants(matching: .any).matching(identifier: "PopoverDismissRegion").firstMatch
-        if tip.exists { note("     closed a tip of Safari that covered the page"); tip.tap(); pause(2) }
+        for _ in 0..<3 where tip.exists { note("     closed a tip of Safari on top of the page"); tip.tap(); pause(4) }
         ask("log")
         press(en.again)
+        if !one(en.front).waitForExistence(timeout: 20) {
+            let asked = ask("log")
+            note("     after the first tap on \"Try again\", the phone asked: \(asked); a tip was open: \(tip.exists)")
+            picture("0-first-tap")
+            if asked == "nothing" { press(en.again) } // a tap that never reached our page; a person would tap again
+        }
         guard check("the front page opens", one(en.front).waitForExistence(timeout: 60)) else {
             note("     the phone asked: \(ask("log"))")
             picture("failed-safari")
