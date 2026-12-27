@@ -20,8 +20,8 @@ jobs:
       max-parallel: 2 # GitHub has few Macs, and it gave up on a third one several times
       matrix:
         include:
-          - { mac: xcode-27, xcode: '27.2', phone: iPhone 17e, ios: '27.2' }
           - { mac: macos-26, xcode: '26.6', phone: iPhone 17e, ios: '26.5' }
+          - { mac: xcode-27, xcode: '27.2', phone: iPhone 17e, ios: '27.2' }
           - { mac: xcode-27, xcode: '27.2', phone: iPad (A16), ios: '27.2' }
     runs-on: ${{ matrix.mac }}
     timeout-minutes: 35
@@ -46,7 +46,9 @@ jobs:
           echo "PHONE_ID=$id" >> "$GITHUB_ENV"
           xcrun simctl boot "$id"
           xcrun simctl bootstatus "$id"
-          xcrun simctl launch "$id" com.apple.mobilesafari || true # Safari's very first start is slow
+          # Safari's very first start is slow, so it starts once before the test. It must be closed again:
+          # Apple's test tool can only read apps that it has opened itself.
+          xcrun simctl launch "$id" com.apple.mobilesafari && sleep 30 && xcrun simctl terminate "$id" com.apple.mobilesafari || true
       - name: Use the website like a person would
         env:
           TEST_RUNNER_SHARED: ${{ runner.temp }}/shared # Xcode gives this to the test as "SHARED"

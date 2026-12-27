@@ -4,7 +4,7 @@ There is no file to copy. On an iPhone or iPad, the app is our **website, instal
 
 Address: https://vikramvinoda1-source.github.io/scheme-helper/
 
-**Nobody has tested it on a real iPhone or iPad yet.** We have none, so this page is a test for you to follow.
+**Nobody has tested it on a real iPhone or iPad yet.** We have none. Simulated ones on GitHub's Macs passed our test (see "What is tested and what is not"), and this page is the test for you to follow on a real one.
 
 ## Before you start
 
@@ -67,7 +67,7 @@ Switch aeroplane mode off again.
 **5. Moving around**
 
 - [ ] The app's own **Back** goes one screen back.
-- [ ] An official link opens the official website, and you can come back to your suggestions.
+- [ ] An official link opens the official website in a window on top of the app. **Close** (top left) brings you back to the same screen.
 - [ ] A helpline number: the iPhone asks before it calls. Tap **Cancel**.
 - [ ] Turn the phone on its side and back. The answers stay, the letters keep their size and nothing is cut off.
 
@@ -92,7 +92,23 @@ VoiceOver changes how the phone is used: one tap reads, a double tap presses. Be
 
 ## What is tested and what is not
 
-Checked on 27 December 2026, without an iPhone:
+**On simulated devices (27 December 2026).** GitHub's Macs can imitate an iPhone and an iPad with Apple's own software. Our test uses the website there like a person: it taps, scrolls, installs and closes the app. It used the website from this project, not the live address, and "without internet" means that the website's server was switched off.
+
+| What passed | iPhone 17e, iOS 27.2 | iPhone 17e, iOS 26.5 | iPad (A16), iPadOS 27.2 |
+|---|---|---|---|
+| Safari: the front page fits, the device is recognised, all files are stored | yes | yes | yes |
+| Safari: the farmer example without internet | yes | yes | yes |
+| Installing with the steps above | yes | yes | yes |
+| The app opens without an address bar, and the clock covers nothing | yes | yes | yes |
+| Without internet: farmer in English, Tamil and Hindi, student and housing in English | yes | yes | yes |
+| "Remember" off and on, "Delete my answers", each after closing the app | yes | yes | yes |
+| Turned sideways: the answers stay, normal letters keep their size, everything fits | yes | yes | yes |
+| An official link opens, and "Close" leads back to the same screen | yes | yes | yes |
+
+- **All checks in one run:** the iPhone with iOS 27 and the iPad. On iOS 26, every check passed too, but spread over several runs, because Safari sometimes started too slowly on GitHub's Mac.
+- **What the test found:** on an iPhone held sideways, iOS made some letters a third bigger (25 to 33 points) and left others alone. One rule in `src/styles.css` stops that. Version 0.5.0 of the live website does not have this rule yet.
+
+**On our laptop:**
 
 - The live website sends everything an iPhone needs: the name, the start page, an icon of 180 × 180 pixels without transparent parts, and the list of files to store for use without internet.
 - Our tests recognise an iPhone and an iPad and choose the right steps.
@@ -100,7 +116,7 @@ Checked on 27 December 2026, without an iPhone:
 - The steps above agree with Apple's current guides for iOS 27 and iPadOS 27.
 - Use without internet passed all checks on our laptop in Chrome and Edge, with a local copy of the website.
 
-**Not tested:** Safari itself, a real iPhone or iPad, use without internet from the live address, and VoiceOver.
+**Not tested:** a real iPhone or iPad, aeroplane mode, use without internet from the live address in Safari, VoiceOver, Page Zoom, helpline numbers, and iOS versions before 26. Nobody has looked at the icon and at the Tamil and Hindi letters on an iPhone screen either: the test reads words, it does not judge how they look.
 
 ## How it works
 
@@ -111,6 +127,11 @@ Checked on 27 December 2026, without an iPhone:
 | `public/apple-touch-icon.png` | The icon (`npm.cmd run icons` draws it) |
 | `src/platform.ts` | Recognises the device and knows when all files are stored |
 | `src/screens/Home.tsx` | Shows the installation steps on the website |
+| `iphone-test/IPhoneTest.swift` | The test on the simulated devices. Its words are in the order in which a person would do things |
+| `iphone-test/site.mjs` | Shows the website to the simulated device and can switch it off |
+| `.github/workflows/iphone.yml` | Tells GitHub's Macs how to run the test |
+
+To run the test again, open the project's [Actions page](https://github.com/vikramvinoda1-source/scheme-helper/actions), choose **iPhone test** and click **Run workflow**. (GitHub shows this button only after the recipe is on the main branch.)
 
 **Why not a "real" iPhone app?** Building one needs a Mac. Installing the website gives the same questions, the same AI and the same rules, and one version serves everybody.
 

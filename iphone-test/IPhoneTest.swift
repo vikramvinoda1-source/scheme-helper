@@ -175,6 +175,7 @@ final class IPhoneTest: XCTestCase {
         pause(2)
         if !icon.isHittable { XCUIDevice.shared.press(.home); pause(2) } // back to the first page of the Home Screen
         for _ in 0..<4 where !icon.isHittable { home.swipeLeft(); pause(1) }
+        waitUntilStill(icon)
         icon.tap()
         pause(3)
         if Self.installed == nil {
@@ -183,7 +184,7 @@ final class IPhoneTest: XCTestCase {
             Self.installed = new.first { $0.contains("webapp") || $0.contains("WebKit") } ?? "com.apple.webapp"
         }
         page = XCUIApplication(bundleIdentifier: Self.installed!)
-        return check("a tap on the icon opens the app", page.wait(for: .runningForeground, timeout: 15))
+        return check("a tap on the icon opens the app", page.wait(for: .runningForeground, timeout: 45))
     }
     /** Closes it completely, like swiping it away. */
     func closeInstalled() {
