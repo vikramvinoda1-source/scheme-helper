@@ -326,6 +326,7 @@ final class IPhoneTest: XCTestCase {
         twoAnswers()
         closeInstalled()
         openInstalled()
+        _ = one(en.remember).waitForExistence(timeout: 60) // GitHub's Macs are sometimes slow
         let kept = one(en.goOn).waitForExistence(timeout: 30)
         check("\"Remember\" on: after closing, it offers \"\(en.goOn)\"", kept)
         if !kept { tree(page) }
@@ -363,25 +364,18 @@ final class IPhoneTest: XCTestCase {
         func covered() -> Bool { page.state != .runningForeground || !control(en.official).isHittable }
         press(en.official)
         var seconds = 0
-        while seconds < 60 && !covered() {
-            pause(1)
-            seconds += 1
-            if seconds == 5 { picture("8-link-after-5-seconds") }
-        }
+        while seconds < 60 && !covered() { pause(1); seconds += 1 }
         let opened = check("the official link opens outside our pages", covered(), "after about \(seconds) seconds, Safari itself in front: \(safari.state == .runningForeground)")
         pause(3)
         picture("8-link")
         let viewer = XCUIApplication(bundleIdentifier: "com.apple.SafariViewService") // Safari's window inside other apps
-        note("     what our app shows:")
-        tree(page, pages: false)
-        note("     what Safari's window shows:")
-        tree(viewer, pages: false)
         if safari.state == .runningForeground {
             page.activate()
         } else if opened {
             let names = NSPredicate(format: "label IN {'Close', 'Done'}")
             let close = [viewer, page].map { $0.buttons.matching(names).firstMatch }.first { $0.exists }
-            check("there is a button to come back", close != nil, close.map { "\"\($0.label)\" \($0.frame)" } ?? "")
+            check("there is a button to come back", close != nil, close.map { "\"\($0.label)\"" } ?? "")
+            if close == nil { tree(viewer, pages: false); tree(page, pages: false) }
             close?.tap()
         }
         pause(3)
