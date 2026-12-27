@@ -292,7 +292,8 @@ await part('Links', async () => {
     await at(`#/${screen}`)
     const there = await run(`!!document.querySelector('main a[href^="${start}"]')`)
     if (there) await tap(`main a[href^="${start}"]`)
-    await sleep(1500)
+    for (let i = 0; i < 16 && !started().length; i++) await sleep(500) // a simulated phone can be slow
+    await sleep(1500) // time for a second start, which would be wrong
     const lines = started()
     check(`a ${start} link leaves the app`, there && lines.length === 1 && lines[0].includes(start.split(':')[0]), `${lines[0]?.match(/dat=\S+/)?.[0] ?? 'nothing opened'} (started by us: ${lines.length}, by the browser: ${all().length - lines.length})`)
     if (start.endsWith('.in')) picture('6-official-link')

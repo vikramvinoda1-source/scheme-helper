@@ -3,10 +3,11 @@
  *
  * It shows our website at http://localhost:4180/scheme-helper/ and can switch it off, like a phone without internet.
  * It can also send only the start page, like a very bad connection: all other files break off ("half")
- * or never come ("hang"), or only the style file never comes ("style").
+ * or never come ("hang"), or only the style file never comes ("style"). To find out what keeps a phone from drawing the
+ * page, "no-manifest", "no-script" and "no-both" are like "hang", but the start page does not ask for these files.
  * The test inside the iPhone and this program talk through files in the shared folder:
  *   words.json  the texts of our buttons in all three languages, so the test always knows the newest words
- *   wish        written by the test: a number and "on", "off", "half", "hang", "style" or "log"
+ *   wish        written by the test: a number and "on", "off", "half", "hang", "style", "no-..." or "log"
  *   answer      written by this program when the wish is done: the same number and the result
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
@@ -50,11 +51,18 @@ const site = createServer((request, response) => {
   const file = join(folder, path.replace(/^\/scheme-helper\//, '').replace(/^$/, 'index.html'))
   if (!path.startsWith('/scheme-helper/') || !existsSync(file) || !extname(file)) return response.writeHead(404).end('Not here')
   if (mode === 'half' && !file.endsWith('index.html')) return request.socket.destroy()
-  if (mode === 'hang' && !file.endsWith('index.html') || mode === 'style' && file.endsWith('.css')) return hanging.push(request.socket)
+  if (/^(hang|no-)/.test(mode) && !file.endsWith('index.html') || mode === 'style' && file.endsWith('.css')) return hanging.push(request.socket)
   // "no-store": Safari itself may keep nothing. So without the server, only our own offline part can answer.
-  response.writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream', 'cache-control': 'no-store' }).end(readFileSync(file))
+  response.writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream', 'cache-control': 'no-store' }).end(startPage(file) ?? readFileSync(file))
 })
 site.on('connection', () => write('connects'))
+const startPage = (file) => {
+  if (!mode.startsWith('no-') || !file.endsWith('index.html')) return
+  let page = readFileSync(file, 'utf8')
+  if (mode !== 'no-script') page = page.replace(/<link rel="manifest"[^>]*>/, '')
+  if (mode !== 'no-manifest') page = page.replace(/<script[^>]*><\/script>/, '')
+  return page
+}
 const answersNow = () => fetch(`http://localhost:${PORT}/scheme-helper/`).then((r) => r.status === 200, () => false)
 
 async function fulfil(wish) {

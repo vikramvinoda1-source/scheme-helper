@@ -95,10 +95,15 @@ final class IPhoneTest: XCTestCase {
         if !check("\(what): our message with its green buttons is on the screen", (2...40).contains(share), "after \(Int(Date().timeIntervalSince(start))) seconds, they cover \(share)%") {
             note("     the phone asked: \(ask("log"))")
             sketch()
-            page.terminate() // for our report: was only the first opening too slow?
-            page.open(URL(string: address)!)
-            pause(40)
-            note("     opened once more: after 40 seconds, the buttons cover \(green(XCUIScreen.main.screenshot(), screen: true))%")
+            // For our report: which of the hanging files keeps the phone from drawing the page? Our background is 234, 244, 241.
+            for mode in ["hang", "no-manifest", "no-script", "no-both"] {
+                note("     colour in the middle: \(dots(XCUIScreen.main.screenshot(), 21, 21).dropFirst(10 * 21 + 10).first ?? [])")
+                ask(mode)
+                page.terminate()
+                page.open(URL(string: address)!)
+                pause(30)
+                note("     \"\(mode)\" after 30 seconds: the buttons cover \(green(XCUIScreen.main.screenshot(), screen: true))%")
+            }
         }
         picture(name)
     }
