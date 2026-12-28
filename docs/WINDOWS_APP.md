@@ -39,7 +39,7 @@ Electron is a browser window without a browser around it. It shows the same file
 |---|---|
 | `desktop/main.js` | Opens the window, blocks the internet, sends official links to the normal browser |
 | `desktop/links.js` | The list of links that may open |
-| `desktop/leftovers.js` | Tidies the temporary folder if the app was closed too quickly the last time |
+| `desktop/leftovers.js` | Tidies the temporary folder if Windows could not empty it the last time |
 | `desktop/electron-builder.yml` | Says how everything is packed into one `.exe` |
 | `desktop/splash.bmp` | The green opening picture (`npm.cmd run icons` draws it) |
 
