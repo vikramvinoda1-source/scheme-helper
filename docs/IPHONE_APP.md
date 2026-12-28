@@ -95,7 +95,13 @@ VoiceOver changes how the phone is used: one tap reads, a double tap presses. Be
 
 ## What is tested and what is not
 
-**On simulated devices (27 December 2026).** GitHub's Macs can imitate an iPhone and an iPad with Apple's own software. Our test uses the website there like a person: it taps, scrolls, installs and closes the app. It used the website from this project, not the live address, and "without internet" means that the website's server was switched off. This was version 0.7.0. **Version 0.8.0 adds Malayalam and has not run on these devices yet.**
+**On simulated devices (27 December 2026).** GitHub's Macs can imitate an iPhone and an iPad with Apple's own software. Our test uses the website there like a person: it taps, scrolls, installs and closes the app. It used the website from this project, not the live address, and "without internet" means that the website's server was switched off. The table shows version 0.7.0.
+
+**Version 0.8.0 adds Malayalam and is not fully tested here yet (28 December 2026):**
+
+- iPhone 17e with iOS 27.2: the whole test passed, also the farmer example in Malayalam ([run 16](https://github.com/vikramvinoda1-source/scheme-helper/actions/runs/52349831581)).
+- iPad (A16): the test failed after 15 minutes in the same run. We do not know the reason yet. On our laptop, all screens in all four languages fit in the size of this iPad, upright and sideways.
+- iPhone 17e with iOS 26.5: not tried. GitHub had no free Mac for it, neither in run 16 nor in run 17.
 
 | What passed | iPhone 17e, iOS 27.2 | iPhone 17e, iOS 26.5 | iPad (A16), iPadOS 27.2 |
 |---|---|---|---|

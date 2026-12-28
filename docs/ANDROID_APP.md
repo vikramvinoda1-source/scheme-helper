@@ -29,16 +29,16 @@ The words differ a little from phone to phone.
 
 ## What was tested
 
-On 27 December 2026, GitHub installed the finished `.apk` on two **simulated** phones, Android 12 and Android 17, and used it with real taps. Every check passed on both (build 13, version 0.7.0). **Version 0.8.0 adds Malayalam and has not run on these phones yet.**
+On 28 December 2026, GitHub installed the finished `.apk` of version 0.8.0 on two **simulated** phones, Android 12 and Android 17, and used it with real taps. All 41 checks passed on both ([build 25](https://github.com/vikramvinoda1-source/scheme-helper/actions/runs/52352064393)). Build 24 of the same app had failed because of a mistake in our test: it allowed the official English name "Recognition of Prior Learning" only once on a screen, but the Malayalam screen shows it twice.
 
-- In aeroplane mode, all five questions and the suggestions work in English, Tamil and Hindi.
+- In aeroplane mode, all five questions and the suggestions work in English, Tamil, Hindi and Malayalam.
 - Turning the phone keeps the answers. Back goes one screen back, and on the first screen it closes the app.
 - Nothing is saved while "Remember on this device" is off. After "Delete my answers", no file of the app holds an old answer.
 - Each official link, phone number and email address leaves the app once. Other links are refused.
 - With the internet on, Android still blocks the app's own connections.
 - On a screen 320 pixels wide, every screen fits, even with letters twice as large.
 
-We also looked at the pictures from both phones. The clock and battery are easy to read, and the round icon is clear. The pictures showed one mistake that the checks had missed: on Android 12, one Tamil sentence contained the English word "and". That phone does not know how to join a list in Tamil. Now the app brings these words itself, and the tests look for English words on Tamil and Hindi screens. **Use build 13 or a newer one.** Builds before 5 have this mistake, and build 4 stops at the suggestions on Android 12.
+We also looked at the pictures of an earlier version from both phones. The clock and battery are easy to read, and the round icon is clear. The pictures showed one mistake that the checks had missed: on Android 12, one Tamil sentence contained the English word "and". That phone does not know how to join a list in Tamil. Now the app brings these words itself, and the tests look for English words on Tamil, Hindi and Malayalam screens. **Use build 13 or a newer one.** Builds before 5 have this mistake, and build 4 stops at the suggestions on Android 12. Nobody has looked at pictures of the Malayalam screens on Android yet. For those we only have the checks above.
 
 With letters 1.3 times as large on a screen 320 pixels wide, some long Tamil words break in the middle. They stay readable.
 

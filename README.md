@@ -127,7 +127,7 @@ The most important one is the **parity test**: Python and the app must give exac
 |---|---|
 | Chrome, Edge and the Windows app on one Windows 10 laptop | Windows 11, Firefox |
 | The Android app on simulated phones with Android 12 and 17 | A real Android phone |
-| Safari and the installed app on simulated iPhones and a simulated iPad | A real iPhone or iPad |
+| Safari and the installed app on simulated iPhones and a simulated iPad (version 0.7.0; version 0.8.0 only on one iPhone so far) | A real iPhone or iPad |
 | Every screen in all four languages, from 320 pixels wide | A screen reader, and the meaning of the Tamil, Hindi and Malayalam texts |
 
 ## Limits
