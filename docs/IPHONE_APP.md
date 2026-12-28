@@ -95,27 +95,22 @@ VoiceOver changes how the phone is used: one tap reads, a double tap presses. Be
 
 ## What is tested and what is not
 
-**On simulated devices (27 December 2026).** GitHub's Macs can imitate an iPhone and an iPad with Apple's own software. Our test uses the website there like a person: it taps, scrolls, installs and closes the app. It used the website from this project, not the live address, and "without internet" means that the website's server was switched off. The table shows version 0.7.0.
-
-**Version 0.8.0 adds Malayalam and is not fully tested here yet (28 December 2026):**
-
-- iPhone 17e with iOS 27.2: the whole test passed, also the farmer example in Malayalam ([run 16](https://github.com/vikramvinoda1-source/scheme-helper/actions/runs/52349831581)).
-- iPad (A16): the test failed after 15 minutes in the same run. We do not know the reason yet. On our laptop, all screens in all four languages fit in the size of this iPad, upright and sideways.
-- iPhone 17e with iOS 26.5: not tried. GitHub had no free Mac for it, neither in run 16 nor in run 17.
+**On simulated devices (29 December 2026).** GitHub's Macs can imitate an iPhone and an iPad with Apple's own software. Our test uses the website there like a person: it taps, scrolls, installs and closes the app. It used the website from this project, not the live address, and "without internet" means that the website's server was switched off. This was version 0.8.0.
 
 | What passed | iPhone 17e, iOS 27.2 | iPhone 17e, iOS 26.5 | iPad (A16), iPadOS 27.2 |
 |---|---|---|---|
-| Safari: if files hang or break off, a message in three languages explains it, and "Try again" works | yes | yes | yes |
+| Safari: if files hang or break off, a message in four languages explains it, and "Try again" works | yes | yes | yes |
 | Safari: the front page fits, the device is recognised, all files are stored | yes | yes | yes |
 | Safari: the farmer example without internet | yes | yes | yes |
 | Installing with the steps above; the icon on the Home Screen shows our picture | yes | yes | yes |
 | The app opens without an address bar, and the clock covers nothing | yes | yes | yes |
-| Without internet: farmer in English, Tamil and Hindi, student and housing in English | yes | yes | yes |
+| Without internet: farmer in English, Tamil, Hindi and Malayalam, student and housing in English | yes | yes | yes |
 | "Remember" off and on, "Delete my answers", each after closing the app | yes | yes | yes |
 | Turned sideways: the answers stay, normal letters keep their size, everything fits | yes | yes | yes |
 | An official link opens, and "Close" leads back to the same screen | yes | yes | yes |
 
-- **All checks passed with the same version** in [run 15](https://github.com/vikramvinoda1-source/scheme-helper/actions/runs/52115120214): 67 checks on each iPhone, 66 on the iPad. It took three attempts, without any change in between. First GitHub had no Mac for two of the devices, and Apple's test tool lost its connection to the third. Then one tap on the icon did not open the app on the iPad. We do not know why.
+- **All checks passed with the same version** in [run 18](https://github.com/vikramvinoda1-source/scheme-helper/actions/runs/52363354616): 70 checks on each iPhone, 69 on the iPad. It took three attempts, without any change in between, because GitHub had no free Mac for two of the devices. Version 0.7.0 had passed in run 15, also at the third attempt.
+- **A failure that looked like a privacy mistake.** In run 16, the iPad reported that "the answers are gone" was not true after closing the app. The app had only needed more than 30 seconds to open. Right afterwards the test tapped "I agree, start", and the app shows this button only when nothing was kept. Now the test waits longer and says which of the two went wrong. In run 18, the first screen came after 9 seconds, without "Continue".
 - **Many runs failed.** Some failures were flaws in our website (see the next points), others were mistakes in our test or slow Macs at GitHub. In run 10, the simulated iPhone with iOS 27 stayed empty for over six minutes and never asked for our website, so our code had not even started. In run 11, it needed about 80 seconds before it asked, and our app appeared a few seconds later. In run 12, it connected but asked for nothing for almost two minutes. We do not know if a real iPhone ever does this.
 - **What the test found in our website.** Version 0.5.0 of the live website did not have these two repairs. Version 0.7.0 has them:
   - On an iPhone held sideways, iOS made some letters a third bigger (25 to 33 points) and left others alone. One rule in `src/styles.css` stops that.
@@ -125,7 +120,7 @@ VoiceOver changes how the phone is used: one tap reads, a double tap presses. Be
   2. That style gave the whole app the letters of the phone instead of ours, and Safari still waited for the big style file. Now it can only change the message, and the start page asks for no other style file.
   3. Safari on iOS 26 still showed an empty page while everything hung. We thought that it waited for our scripts. Now the page waits for none, but that was not the reason.
   4. Our message was hidden for its first second. Since it is visible from the first moment, Safari on iOS 26 shows it too. We think that Safari draws nothing before something can be seen, but we have no proof of that.
-- **What the pictures showed.** The test takes pictures, and Claude, the AI that helped us, looked at the 37 of run 11. Tamil and Hindi were complete on all three devices: no empty boxes, nothing cut off. On iOS 27, the icon on the Home Screen was still an empty square, because the picture was taken too early. The test now measures the colours of the icon instead: our green is there on all three devices. Nobody has looked at a newer picture of it.
+- **What the pictures showed.** The test takes pictures, and Claude, the AI that helped us, looked at the 37 of run 11. Tamil and Hindi were complete on all three devices: no empty boxes, nothing cut off. On iOS 27, the icon on the Home Screen was still an empty square, because the picture was taken too early. The test now measures the colours of the icon instead: our green is there on all three devices. Nobody has looked at a newer picture of it, or at pictures of the Malayalam screens on these devices.
 
 **On our laptop:**
 
@@ -135,7 +130,7 @@ VoiceOver changes how the phone is used: one tap reads, a double tap presses. Be
 - The steps above agree with Apple's current guides for iOS 27 and iPadOS 27.
 - Use without internet passed all checks on our laptop in Chrome and Edge, with a local copy of the website.
 
-**Not tested:** a real iPhone or iPad, aeroplane mode, use without internet from the live address in Safari, VoiceOver, Page Zoom, helpline numbers, and iOS versions before 26. No person has checked the meaning of the Tamil and Hindi words yet (`docs/TRANSLATION_REVIEW.md`).
+**Not tested:** a real iPhone or iPad, aeroplane mode, use without internet from the live address in Safari, VoiceOver, Page Zoom, helpline numbers, and iOS versions before 26. No person has checked the meaning of the Tamil, Hindi and Malayalam words yet (`docs/TRANSLATION_REVIEW.md`).
 
 ## How it works
 
