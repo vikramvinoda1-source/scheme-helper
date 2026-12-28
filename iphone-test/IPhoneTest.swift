@@ -292,7 +292,7 @@ final class IPhoneTest: XCTestCase {
         safari.terminate()
         pause(1)
         safari.open(URL(string: address + "#/start")!)
-        guard check("the website opens", one(en.welcome).waitForExistence(timeout: 30)) else { picture("failed-safari-offline"); return tree(safari, pages: false) }
+        guard check("the website opens", one(en.welcome).waitForExistence(timeout: 120)) else { picture("failed-safari-offline"); return tree(safari, pages: false) }
         checkFamily("farmer in English", farmer, en, suggested: ["pm_kisan"], also: ["pm_jay"])
         press(en.remove)
     }
@@ -382,7 +382,7 @@ final class IPhoneTest: XCTestCase {
         note("\nThe installed app, without the website's server")
         check("the test website is off", ask("off") == "off")
         guard openInstalled() else { return }
-        guard check("it opens", one(en.welcome).waitForExistence(timeout: 30)) else { picture("failed-offline"); return tree(page) }
+        guard check("it opens", one(en.welcome).waitForExistence(timeout: 120)) else { picture("failed-offline"); return tree(page) }
         checkFamily("farmer in English", farmer, en, suggested: ["pm_kisan"], also: ["pm_jay"])
         checkFits("suggestions in English")
         picture("6-en")
@@ -411,12 +411,24 @@ final class IPhoneTest: XCTestCase {
             press(en.answers["occupation"]!["farming"]!)
             check("two questions answered", one(en.questions["income_range"]!).waitForExistence(timeout: 10))
         }
+        /** The first screen has one main button: "Continue" if something was kept, "I agree, start" if nothing was. */
+        func answersAreGone(_ when: String) {
+            let start = Date()
+            let opened = one(en.welcome).waitForExistence(timeout: 120) // GitHub's Macs are sometimes slow, and that is not our fault
+            let seconds = Int(Date().timeIntervalSince(start))
+            let fresh = opened && one(en.agree).waitForExistence(timeout: 10)
+            let kept = one(en.goOn).exists
+            if !check("\(when), the answers are gone", fresh && !kept, "first screen \(opened ? "after \(seconds) seconds" : "NEVER came"), \"\(en.agree)\" \(fresh), \"\(en.goOn)\" \(kept)") {
+                picture("failed-answers")
+                tree(page)
+            }
+        }
         guard openInstalled() else { return }
-        guard check("it opens", one(en.agree).waitForExistence(timeout: 30)) else { return tree(page) }
+        guard check("it opens", one(en.agree).waitForExistence(timeout: 120)) else { return tree(page) }
         twoAnswers()
         closeInstalled()
         openInstalled()
-        check("\"Remember\" off: after closing, the answers are gone", one(en.agree).waitForExistence(timeout: 30) && !one(en.goOn).exists)
+        answersAreGone("\"Remember\" off: after closing")
         press(en.remember)
         check("\"Remember on this device\" can be switched on", isChosen(control(en.remember)))
         twoAnswers()
@@ -432,7 +444,7 @@ final class IPhoneTest: XCTestCase {
         check("\"Delete my answers\" says that nothing is saved", one(en.removed).waitForExistence(timeout: 10))
         closeInstalled()
         openInstalled()
-        check("after Delete and closing, the answers are gone", one(en.agree).waitForExistence(timeout: 30) && !one(en.goOn).exists)
+        answersAreGone("after Delete and closing")
     }
 
     func test7TurnAndLinks() {
