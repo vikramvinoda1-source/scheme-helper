@@ -1,6 +1,6 @@
 /*
  * Fonts are files in this project, never loaded from another website.
- * One font family, three files. "unicode-range" tells the browser which letters are in which file.
+ * One font family, four files. "unicode-range" tells the browser which letters are in which file.
  */
 @font-face {
   font-family: 'Noto Sans Variable';
@@ -27,4 +27,16 @@
   font-weight: 100 900;
   src: url(@fontsource-variable/noto-sans-tamil/files/noto-sans-tamil-tamil-wght-normal.woff2) format('woff2-variations');
   unicode-range: U+B80-BFF;
+}
+/*
+ * Malayalam letters. U+200C is an invisible sign that keeps two letters apart. It must come from the same file as
+ * the letters around it. The first file has it too, but the last file in this list that names a sign is used.
+ */
+@font-face {
+  font-family: 'Noto Sans Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(@fontsource-variable/noto-sans-malayalam/files/noto-sans-malayalam-malayalam-wght-normal.woff2) format('woff2-variations');
+  unicode-range: U+D00-D7F, U+200C-200D;
 }

@@ -1,5 +1,5 @@
 /*
- * Writes docs/TRANSLATION_REVIEW.md: every Tamil and Hindi text with the English beside it.
+ * Writes docs/TRANSLATION_REVIEW.md: every Tamil, Hindi and Malayalam text with the English beside it.
  * Run it again after changing a text:  npm run review
  * A status that a person has filled in is kept, as long as that row's texts have not changed.
  */
@@ -26,7 +26,7 @@ if (existsSync(FILE)) {
 }
 
 let waiting = 0
-function table(lang: 'ta' | 'hi', name: string): string {
+function table(lang: 'ta' | 'hi' | 'ml', name: string): string {
   const seen = new Set<string>()
   const parts = Object.entries(PARTS).map(([part, title]) => {
     const rows: string[] = []
@@ -45,18 +45,18 @@ function table(lang: 'ta' | 'hi', name: string): string {
   return `## ${name}\n\n${parts.join('\n')}`
 }
 
-const tables = `${table('ta', 'Tamil')}\n${table('hi', 'Hindi')}`
+const tables = `${table('ta', 'Tamil')}\n${table('hi', 'Hindi')}\n${table('ml', 'Malayalam')}`
 writeFileSync(FILE, `# Translation review
 
-**Status: needs human check.** Claude, an AI, wrote all Tamil and Hindi texts. No person has read them yet.
+**Status: needs human check.** Claude, an AI, wrote all Tamil, Hindi and Malayalam texts. No person has read them yet.
 ${waiting} rows are still waiting.
 
 ## How to check
 
-1. Ask someone who reads Tamil well to read the Tamil part, and someone who reads Hindi well to read the Hindi part. A teacher or a grandparent is ideal.
+1. Ask someone who reads Tamil well to read the Tamil part. Do the same for Hindi and Malayalam. A teacher or a grandparent is ideal.
 2. For each row, ask: Is the meaning the same as the English? Would a person with little schooling understand it? Are all numbers the same?
 3. If it is fine, change "${WAITING}" to "OK" and add your initials, for example "OK, RK".
-4. If it is not fine, write the better words in the Status column. Then change them in \`src/i18n/ta.json\` or \`src/i18n/hi.json\` and run \`npm.cmd run review\`.
+4. If it is not fine, write the better words in the Status column. Then change them in \`src/i18n/ta.json\` (Tamil), \`hi.json\` (Hindi) or \`ml.json\` (Malayalam) and run \`npm.cmd run review\`.
 
 Check "Scheme facts" first. A small mistake there could send a family the wrong way.
 
@@ -64,12 +64,12 @@ Words in curly brackets, such as \`{date}\` or \`{scheme}\`, are filled in by th
 
 ## Please look at these first
 
-- **Income words.** Tamil "ஆண்டு வருமானம்" and Hindi "साल भर की कमाई" must mean the income of the whole family in one year.
+- **Income words.** Tamil "ஆண்டு வருமானம்", Hindi "साल भर की कमाई" and Malayalam "വാർഷിക വരുമാനം" must mean the income of the whole family in one year.
 - **PM-KISAN land rule.** It must be clear that the land record has to be in the person's own name, and that tenant farmers do not qualify.
 - **PM-JAY.** It must be clear that low income alone is not enough below age 70.
-- **Group names.** OBC, EBC and DNT are written as "சீர்மரபினர்" and "विमुक्त जनजातियाँ" (for DNT). Please check that these are the respectful official words.
-- **Names we wrote by sound:** Jan Shikshan Sansthan and Krishi Vigyan Kendra in Tamil, and Avadi in Hindi (आवडी).
-- **Install steps.** The button names are in English. A phone set to Tamil or Hindi may show them in that language.
+- **Group names.** OBC, EBC and DNT are written as "சீர்மரபினர்", "विमुक्त जनजातियाँ" and "വിമുക്ത ഗോത്രങ്ങൾ" (for DNT). Please check that these are the respectful official words.
+- **Names we wrote by sound:** Jan Shikshan Sansthan and Krishi Vigyan Kendra in Tamil and Malayalam, and Avadi in Hindi (आवडी) and Malayalam (ആവടി).
+- **Install steps.** The button names are in English. A phone set to Tamil, Hindi or Malayalam may show them in that language.
 
 ${tables}`)
 console.log(`${FILE}: ${waiting} rows need a human check.`)

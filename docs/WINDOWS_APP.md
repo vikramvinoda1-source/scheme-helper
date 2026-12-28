@@ -1,6 +1,6 @@
 # The Windows app
 
-One file: `SchemeHelper-0.7.0-Windows.exe` (about 140 MB). It is **portable**: no installation and no admin rights. It is made for 64-bit Windows 10 and 11 (we tested Windows 10), and it never needs the internet.
+One file: `SchemeHelper-0.8.0-Windows.exe` (about 140 MB). It is **portable**: no installation and no admin rights. It is made for 64-bit Windows 10 and 11 (we tested Windows 10), and it never needs the internet.
 
 ## Use it
 
@@ -20,13 +20,13 @@ On another laptop Windows may show this blue message. It appears because the fil
 - To check that nobody changed the file, compare its fingerprint with the one our team gives you:
 
 ```powershell
-Get-FileHash .\SchemeHelper-0.7.0-Windows.exe
+Get-FileHash .\SchemeHelper-0.8.0-Windows.exe
 ```
 
 ## Check it yourself
 
 - [ ] It opens on the demonstration laptop, and you noted how the blue message looked there.
-- [ ] With the Wi-Fi switched off, all five questions and the suggestions work in English, Tamil and Hindi.
+- [ ] With the Wi-Fi switched off, all five questions and the suggestions work in English, Tamil, Hindi and Malayalam.
 - [ ] With the Wi-Fi on, an official link opens in the normal browser.
 - [ ] On the projector, the text can be read from the last row.
 - [ ] After "Delete my answers", closing and opening the app shows no old answers.

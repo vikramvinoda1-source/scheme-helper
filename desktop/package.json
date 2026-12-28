@@ -2,7 +2,7 @@
   "name": "scheme-helper-windows",
   "productName": "Scheme Helper",
   "private": true,
-  "version": "0.7.0",
+  "version": "0.8.0",
   "type": "module",
   "description": "Scheme Helper, a Class XII student project",
   "main": "main.js",

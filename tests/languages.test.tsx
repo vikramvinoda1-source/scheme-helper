@@ -1,4 +1,4 @@
-/* English, Tamil and Hindi: every text exists, says the same numbers, and really appears on the screens. */
+/* English, Tamil, Hindi and Malayalam: every text exists, says the same numbers, and really appears on the screens. */
 import { readFileSync } from 'node:fs'
 import { act, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
@@ -10,8 +10,8 @@ import { getOption, getScheme, getText } from '../src/i18n'
 import { deviceLanguage } from '../src/languages'
 import { StoreProvider } from '../src/store'
 
-const LANGS = ['ta', 'hi'] as const
-const LETTERS = { ta: /[\u0B80-\u0BFF]/, hi: /[\u0900-\u097F]/ }
+const LANGS = ['ta', 'hi', 'ml'] as const
+const LETTERS = { ta: /[\u0B80-\u0BFF]/, hi: /[\u0900-\u097F]/, ml: /[\u0D00-\u0D7F]/ }
 /** Names and codes that stay in English letters in every language. */
 const NAMES = ['Scheme Helper', 'XII-A2', 'PM-KISAN', 'PMKVY', 'e-KYC', 'IFSC', 'CGHS', 'Post-matric', 'OBC, EBC, DNT', 'Windows', 'Android',
   'Mrs. Bhuvanalakshmi', 'Aryan', 'V.M. Shashank', 'Raveendhiraa', 'Vikram Vinod', 'helpdesk@nsp.gov.in']
@@ -27,8 +27,8 @@ describe.each(LANGS)('all texts in %s', (lang) => {
     expect(different.map(([key, english]) => ({ key, english, translated: words.get(key) }))).toEqual([])
   })
   test('every text is in the right script', () => {
-    const other = LETTERS[lang === 'ta' ? 'hi' : 'ta']
-    expect([...words].filter(([, text]) => other.test(text) || (!LETTERS[lang].test(text) && !NAMES.includes(text)))).toEqual([])
+    const others = LANGS.filter((other) => other !== lang).map((other) => LETTERS[other])
+    expect([...words].filter(([, text]) => others.some((other) => other.test(text)) || (!LETTERS[lang].test(text) && !NAMES.includes(text)))).toEqual([])
   })
   test('scheme facts keep their links, rules, dates and paper names', () => {
     for (const scheme of schemes) {
@@ -51,6 +51,7 @@ test('every letter used is in one of the bundled font files', () => {
 test('the app starts in the language of the device, or in English', () => {
   expect(deviceLanguage(['ta-IN', 'en-US'])).toBe('ta')
   expect(deviceLanguage(['fr-FR', 'hi'])).toBe('hi')
+  expect(deviceLanguage(['ml-IN', 'en-IN'])).toBe('ml')
   expect(deviceLanguage(['en-IN', 'ta-IN'])).toBe('en')
   expect(deviceLanguage(['te-IN'])).toBe('en')
   expect(deviceLanguage([])).toBe('en')
@@ -84,6 +85,10 @@ test('switching language keeps the answers and the screen, without a reload', as
   expect(screen.getByText('सुझाव का कारण: आपका काम खेती है और आपको खेती में मदद चाहिए।')).toBeTruthy()
   expect(document.title).toBe('आपके लिए सुझाव | Scheme Helper')
 
+  await user.click(screen.getByRole('button', { name: 'മലയാളം' }))
+  expect(cards()).toEqual(['PM-KISAN', 'ആയുഷ്മാൻ ഭാരത് PM-JAY'])
+  expect(screen.getByText('നിർദ്ദേശിക്കാൻ കാരണം: നിങ്ങളുടെ ജോലി കൃഷിയാണ് കൂടാതെ നിങ്ങൾക്ക് കൃഷിയിൽ സഹായം വേണം.')).toBeTruthy()
+
   await user.click(screen.getByRole('button', { name: 'English' }))
   expect(screen.getByRole('heading', { name: 'Your suggestions' })).toBeTruthy()
 })
@@ -96,7 +101,7 @@ const FAMILIES: Partial<Answers>[] = [
 const SCREENS = ['', '#/start', '#/questions/1', '#/questions/2', '#/questions/3', '#/questions/4', '#/questions/5', '#/results',
   ...schemes.map((s) => `#/scheme/${s.id}`), '#/pathways', '#/feedback', '#/help', '#/how', '#/about']
 
-/** Everything a person can read or a screen reader can say, except the three language names. */
+/** Everything a person can read or a screen reader can say, except the names of the languages. */
 function visibleTexts(): string[] {
   const texts: string[] = []
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT)

@@ -120,7 +120,7 @@ async function answer(language, picks, remember = false) {
 /** Visits every screen in the current language and names those that are empty, wider than the phone or partly in English. */
 const badScreens = () => run(`(async () => {
   const bad = []
-  // Old phones do not know every language. Then a small English word could end up inside a Tamil or Hindi sentence.
+  // Old phones do not know every language. Then a small English word could end up inside a sentence in another language.
   const english = /\\b(and|or|the|of|January|February|March|April|May|June|July|August|September|October|November|December)\\b/
   for (const name of ['start', 'questions/1', 'questions/2', 'questions/3', 'questions/4', 'questions/5', 'scheme/pm_kisan', 'scheme/pm_jay',
     'scheme/scholarships', 'scheme/pmkvy', 'pathways', 'help', 'how', 'about', 'feedback', 'results']) {
@@ -208,13 +208,14 @@ await part('Install and first start, without internet', async () => {
   await sleep(1500)
   await until('the first screen', () => run("!!document.querySelector('main h1')"))
   picture('1-first-screen')
-  check('it opens straight into the assistant', await run("document.querySelectorAll('main button[lang]').length === 3 && !document.querySelector('footer a[href=\"#/\"]')"))
+  check('it opens straight into the assistant', await run("document.querySelectorAll('main button[lang]').length === 4 && !document.querySelector('footer a[href=\"#/\"]')"))
 })
 
-await part('All screens in three languages, with real taps', async () => {
+await part('All screens in four languages, with real taps', async () => {
   for (const [language, picks, expected] of [
     ['ta', [2, 0, 0, 0, 0], 'PM-KISAN'],
     ['hi', [1, 1, 0, 1, 2], 'PM-JAY'],
+    ['ml', [2, 0, 0, 0, 0], 'PM-KISAN'],
     ['en', [1, 4, 0, 3, 1], 'PMKVY'],
   ]) {
     const schemes = await answer(language, picks)
@@ -224,7 +225,7 @@ await part('All screens in three languages, with real taps', async () => {
     const bad = await badScreens()
     check(`every screen in "${language}" has text, fits and is in one language`, bad === '', bad)
   }
-  check('Tamil and Hindi letters come from the app itself', await run("document.fonts.ready.then(() => [...document.fonts].filter((font) => font.status === 'loaded').length >= 2 && [...document.fonts].every((font) => font.status !== 'error'))"))
+  check('Tamil, Hindi and Malayalam letters come from the app itself', await run("document.fonts.ready.then(() => [...document.fonts].filter((font) => font.status === 'loaded').length >= 3 && [...document.fonts].every((font) => font.status !== 'error'))"))
   const loaded = await run("performance.getEntriesByType('resource').map((file) => file.name)")
   check('every file came from inside the app', loaded.length > 0 && loaded.every((name) => name.startsWith('https://localhost/')), `${loaded.length} files`)
   check('nothing is saved while "Remember" is off', await saved() === '{}' && filesWithAnswers() === '', `${await saved()} ${filesWithAnswers()}`)
@@ -317,7 +318,7 @@ await part('The smallest phone, and large letters', async () => {
     corner = undefined
     await openApp()
     const wide = []
-    for (const language of ['en', 'ta', 'hi']) {
+    for (const language of ['en', 'ta', 'hi', 'ml']) {
       await answer(language, [2, 0, 0, 0, 0])
       if (language === 'ta') { await sleep(300); picture(`7-small-phone-letters-${size}`) }
       const bad = await badScreens()

@@ -2,6 +2,7 @@ export const LANGUAGES = [
   { id: 'en', name: 'English' },
   { id: 'ta', name: 'தமிழ்' },
   { id: 'hi', name: 'हिन्दी' },
+  { id: 'ml', name: 'മലയാളം' },
 ] as const
 export type Lang = (typeof LANGUAGES)[number]['id']
 

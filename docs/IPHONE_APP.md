@@ -35,7 +35,7 @@ Tick what works. If something fails, take a screenshot and write down the iOS ve
 **1. In Safari**
 
 - [ ] The front page fits the screen. Under "Install it like an app", **iPhone or iPad** is already chosen.
-- [ ] The letters in Tamil and Hindi look complete. No empty boxes.
+- [ ] The letters in Tamil, Hindi and Malayalam look complete. No empty boxes.
 - [ ] Page Menu > **Page Zoom**: with larger letters, nothing is cut off. Set it back to 100% afterwards.
 
 **2. The installed app**
@@ -95,7 +95,7 @@ VoiceOver changes how the phone is used: one tap reads, a double tap presses. Be
 
 ## What is tested and what is not
 
-**On simulated devices (27 December 2026).** GitHub's Macs can imitate an iPhone and an iPad with Apple's own software. Our test uses the website there like a person: it taps, scrolls, installs and closes the app. It used the website from this project, not the live address, and "without internet" means that the website's server was switched off.
+**On simulated devices (27 December 2026).** GitHub's Macs can imitate an iPhone and an iPad with Apple's own software. Our test uses the website there like a person: it taps, scrolls, installs and closes the app. It used the website from this project, not the live address, and "without internet" means that the website's server was switched off. This was version 0.7.0. **Version 0.8.0 adds Malayalam and has not run on these devices yet.**
 
 | What passed | iPhone 17e, iOS 27.2 | iPhone 17e, iOS 26.5 | iPad (A16), iPadOS 27.2 |
 |---|---|---|---|

@@ -1,9 +1,10 @@
 /*
  * Every text of the app as one flat list per language, for the translation tests and for
  * docs/TRANSLATION_REVIEW.md. The English scheme facts live in data/schemes.json, so they are put
- * into the same shape as "answers", "schemes" and "pathwayTexts" in ta.json and hi.json first.
+ * into the same shape as "answers", "schemes" and "pathwayTexts" in the other languages first.
  */
 import { readFileSync } from 'node:fs'
+import type { Lang } from '../src/languages.ts'
 
 const read = (path: string) => JSON.parse(readFileSync(path, 'utf8'))
 const toObject = <T>(list: T[], key: (item: T) => string, value: (item: T) => unknown) =>
@@ -35,8 +36,9 @@ function flatten(part: unknown, path = ''): [string, string][] {
   return Object.entries(part as object).flatMap(([key, value]) => flatten(value, path ? `${path} > ${key}` : key))
 }
 
-export const allTexts: Record<'en' | 'ta' | 'hi', Map<string, string>> = {
+export const allTexts: Record<Lang, Map<string, string>> = {
   en: new Map(flatten({ ...read('src/i18n/en.json'), ...englishFacts() })),
   ta: new Map(flatten(read('src/i18n/ta.json'))),
   hi: new Map(flatten(read('src/i18n/hi.json'))),
+  ml: new Map(flatten(read('src/i18n/ml.json'))),
 }

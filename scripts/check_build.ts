@@ -6,6 +6,7 @@
 import { createHash } from 'node:crypto'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
+import { LANGUAGES } from '../src/languages.ts'
 
 const DIST = process.argv[2] ?? 'dist'
 const problems: string[] = []
@@ -39,7 +40,7 @@ for (const { src, sizes } of icons) {
 const page = read('index.html')
 check(page.includes('Content-Security-Policy'), 'The rule that blocks outside requests is missing')
 for (const [, address] of page.matchAll(/(?:src|href)="([^"]+)"/g)) check(address!.startsWith('./'), `The page loads ${address}`)
-check((page.match(/<a href="\.\/">/g) ?? []).length === 3, 'The message for a broken connection is missing in the start page')
+check((page.match(/<a href="\.\/">/g) ?? []).length === LANGUAGES.length, 'The message for a broken connection is not there in every language')
 check(!page.includes('rel="stylesheet"'), 'The start page waits for a style file, so a slow connection can show an empty page')
 const scripts = page.match(/<script[^>]*>/g) ?? []
 check(scripts.length > 0 && scripts.every((tag) => tag.includes(' async ')), 'The start page waits for a script, so a slow connection can show an empty page')

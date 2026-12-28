@@ -1,18 +1,19 @@
 /*
  * All words on the screen come from here.
  *
- * i18n/en.json, ta.json and hi.json hold the texts of the screens. The scheme facts are in
- * data/schemes.json in English. Their Tamil and Hindi versions are in ta.json and hi.json under
+ * i18n/en.json, ta.json, hi.json and ml.json hold the texts of the screens. The scheme facts are in
+ * data/schemes.json in English. Their Tamil, Hindi and Malayalam versions are in the other three files under
  * "answers", "schemes" and "pathwayTexts", so rules, links and dates exist only once.
  */
 import { options, schemes, type Field, type Option, type Scheme } from './ai/recommend'
 import en from './i18n/en.json'
 import hi from './i18n/hi.json'
+import ml from './i18n/ml.json'
 import ta from './i18n/ta.json'
 import type { Lang } from './languages'
 import { useStore } from './store'
 
-const TEXTS: Record<Lang, unknown> = { en, ta, hi }
+const TEXTS: Record<Lang, unknown> = { en, ta, hi, ml }
 
 function find(texts: unknown, key: string): unknown {
   return key.split('.').reduce<unknown>(
@@ -77,7 +78,7 @@ export function useText() {
       const [year, month, day] = iso.split('-').map(Number)
       return `${day} ${getText<string[]>(lang, 'app.months')[month! - 1]} ${year}`
     },
-    /** 0.425 becomes 42.5%. All three languages write it the same way, and every phone knows English numbers. */
+    /** 0.425 becomes 42.5%. All our languages write it the same way, and every phone knows English numbers. */
     percent: (value: number, decimals = 0) =>
       new Intl.NumberFormat('en-IN', { style: 'percent', maximumFractionDigits: decimals }).format(value),
     option: (field: Field, id: string) => getOption(lang, field, id),

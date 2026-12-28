@@ -391,7 +391,7 @@ final class IPhoneTest: XCTestCase {
         press(en.remove)
         checkFamily("housing in English", housing, en, suggested: [], also: ["pm_jay"], says: en.housing)
         press(en.remove)
-        for (id, name) in [("ta", "தமிழ்"), ("hi", "हिन्दी")] {
+        for (id, name) in [("ta", "தமிழ்"), ("hi", "हिन्दी"), ("ml", "മലയാളം")] {
             press(name)
             checkFamily("farmer in \(name)", farmer, words[id]!, suggested: ["pm_kisan"], also: ["pm_jay"])
             checkFits("suggestions in \(name)")

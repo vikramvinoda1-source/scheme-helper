@@ -6,7 +6,7 @@
  * or never come ("hang"), or only the style file never comes ("style"). To find out what keeps a phone from drawing the
  * page, "no-manifest", "no-script" and "no-both" are like "hang", but the start page does not ask for these files.
  * The test inside the iPhone and this program talk through files in the shared folder:
- *   words.json  the texts of our buttons in all three languages, so the test always knows the newest words
+ *   words.json  the texts of our buttons in all four languages, so the test always knows the newest words
  *   wish        written by the test: a number and "on", "off", "half", "hang", "style", "no-..." or "log"
  *   answer      written by this program when the wish is done: the same number and the result
  */
@@ -33,7 +33,7 @@ const words = (lang) => {
     details: each(schemes, ({ id, name }) => text.results.details.replace('{scheme}', text.schemes?.[id].name ?? name)),
   }
 }
-writeFileSync(join(shared, 'words.json'), JSON.stringify({ en: words('en'), ta: words('ta'), hi: words('hi') }))
+writeFileSync(join(shared, 'words.json'), JSON.stringify({ en: words('en'), ta: words('ta'), hi: words('hi'), ml: words('ml') }))
 
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml',
