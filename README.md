@@ -1,6 +1,6 @@
 # Scheme Helper
 
-Scheme Helper asks a family five short questions and suggests government welfare schemes to check. For each scheme it says why it was suggested, which papers to carry and where the official website is. It works in English, Tamil and Hindi, and without internet once it is on the device.
+Scheme Helper asks a family five short questions and suggests government welfare schemes to check. For each scheme it says why it was suggested, which papers to carry and where the official website is. It works in English, Tamil, Hindi and Malayalam, and without internet once it is on the device.
 
 **This is a student project. It gives suggestions, not decisions. The official portal or a local officer confirms eligibility.** It is not a government website.
 
@@ -11,8 +11,8 @@ It belongs to "An AI Approach to Poverty Reduction", the Class XII Artificial In
 | Device | How to get it | Guide |
 |---|---|---|
 | Any browser | Open https://vikramvinoda1-source.github.io/scheme-helper/ | |
-| Windows 10 or 11 | Double-click `SchemeHelper-0.7.0-Windows.exe`. No installation. Or install the website from Edge or Chrome | [Windows app](docs/WINDOWS_APP.md) |
-| Android 8 or newer | Copy `SchemeHelper-0.7.0-Android.apk` to the phone and tap it. Or install the website from Chrome | [Android app](docs/ANDROID_APP.md) |
+| Windows 10 or 11 | Double-click `SchemeHelper-0.8.0-Windows.exe`. No installation. Or install the website from Edge or Chrome | [Windows app](docs/WINDOWS_APP.md) |
+| Android 8 or newer | Copy `SchemeHelper-0.8.0-Android.apk` to the phone and tap it. Or install the website from Chrome | [Android app](docs/ANDROID_APP.md) |
 | iPhone or iPad, iOS 15 or newer | Safari > Share > Add to Home Screen | [iPhone and iPad app](docs/IPHONE_APP.md) |
 
 The `.exe` and the `.apk` are not in this repository, because they are too large or quickly out of date. The team has them, and the guides say how to make them again.
@@ -108,7 +108,7 @@ The small Streamlit prototype from our logbook uses the same tree. Start it, the
 | `ml/recommend.py` | The same steps in Python |
 | `src/screens/` | One file for each screen |
 | `src/store.tsx` | The user's answers, and the only code that saves or deletes them |
-| `src/i18n/` | All texts in English, Tamil and Hindi |
+| `src/i18n/` | All texts in English, Tamil, Hindi and Malayalam |
 | `ml/` | Making the profiles, training, scores and Streamlit |
 | `desktop/`, `android/` | What turns the website into a Windows app and an Android app |
 | `tests/`, `iphone-test/`, `scripts/` | Tests and helper programs |
@@ -128,19 +128,19 @@ The most important one is the **parity test**: Python and the app must give exac
 | Chrome, Edge and the Windows app on one Windows 10 laptop | Windows 11, Firefox |
 | The Android app on simulated phones with Android 12 and 17 | A real Android phone |
 | Safari and the installed app on simulated iPhones and a simulated iPad | A real iPhone or iPad |
-| Every screen in all three languages, from 320 pixels wide | A screen reader, and the meaning of the Tamil and Hindi texts |
+| Every screen in all four languages, from 320 pixels wide | A screen reader, and the meaning of the Tamil, Hindi and Malayalam texts |
 
 ## Limits
 
 - The AI learned from made-up families. Its score shows that it learned our rules, not that the advice is right for every real family.
 - It knows four schemes and asks five questions, so it cannot check every condition.
 - Scheme rules change. We checked the facts on 26 December 2026. Many scholarships close on 31 December 2026, and PMKVY 4.0 may end soon.
-- An AI wrote the Tamil and Hindi texts, and no person has checked them yet.
+- An AI wrote the Tamil, Hindi and Malayalam texts, and no person has checked them yet.
 
 ## More documents
 
 - [Scheme sources](docs/SCHEME_SOURCES.md): every fact with its official page, to check by hand
-- [Translation review](docs/TRANSLATION_REVIEW.md): the Tamil and Hindi texts beside the English ones
+- [Translation review](docs/TRANSLATION_REVIEW.md): the Tamil, Hindi and Malayalam texts beside the English ones
 - [Publishing](docs/PUBLISHING.md): how the website goes online, and how to take it offline again
 
 The letters are [Noto Sans](https://github.com/notofonts), under the [SIL Open Font License 1.1](https://openfontlicense.org).

@@ -5,17 +5,19 @@ import { VitePWA } from 'vite-plugin-pwa'
 import { defineConfig } from 'vitest/config'
 import en from './src/i18n/en.json'
 import hi from './src/i18n/hi.json'
+import ml from './src/i18n/ml.json'
 import ta from './src/i18n/ta.json'
 
 // The look of the message below. It is written into the start page, because the style file of the app may never arrive.
 // It may change nothing but the message: the first line only fills the background until the app sets its own.
+// It is small enough that all four languages fit on one phone screen.
 // The message is visible from the first moment. Only its question "Nothing happens?" waits for 8 seconds.
 const WAITING_STYLE = `
 :where(html) { background: #eaf4f1; }
-.waiting { max-width: 34rem; margin: auto; padding: 1.5rem 1rem; font: 18px/1.5 system-ui, sans-serif; text-align: center; color: #1f2933; }
-.waiting div { padding: 0.8rem 0; }
-.waiting p { margin: 0 0 0.6rem; }
-.waiting a { display: inline-block; padding: 0.8rem 1.4rem; font-weight: 700; text-decoration: none; color: #fff; background: #0f4c4a; border-radius: 14px; }
+.waiting { max-width: 34rem; margin: auto; padding: 0.5rem 1rem; font: 17px/1.45 system-ui, sans-serif; text-align: center; color: #1f2933; }
+.waiting div { padding: 0.35rem 0; }
+.waiting p { margin: 0 0 0.35rem; }
+.waiting a { display: inline-block; padding: 0.65rem 1.4rem; font-weight: 700; text-decoration: none; color: #fff; background: #0f4c4a; border-radius: 14px; }
 .waiting .stuck { animation: appear 1ms 8s backwards; }
 @keyframes appear { from { opacity: 0; } }
 `
@@ -40,12 +42,12 @@ const addContentRule: Plugin = {
 /**
  * What people see until the app itself has arrived. With slow internet that takes a while, and if the connection
  * breaks off, it never arrives. Then this message explains it, instead of an empty page. It is part of the start page
- * and needs no JavaScript. We do not know the language yet, so it uses all three. React replaces it when the app starts.
+ * and needs no JavaScript. We do not know the language yet, so it uses all four. React replaces it when the app starts.
  */
 const waitingMessage: Plugin = {
   name: 'waiting-message',
   transformIndexHtml(page) {
-    const message = Object.entries({ en, ta, hi }).map(([lang, { app }]) =>
+    const message = Object.entries({ en, ta, hi, ml }).map(([lang, { app }]) =>
       `<div lang="${lang}"><p>${app.opening}</p><p class="stuck">${app.stuck}</p><a href="./">${app.tryAgain}</a></div>`).join('')
     // "async" means: the page is ready without this file, even if the file never comes.
     // Such a script may run at once, so it stands after the message, where the place for the app already exists.

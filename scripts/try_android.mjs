@@ -22,10 +22,15 @@ const phone = (command) => adb('shell', command).toString().trim()
 const key = (name) => phone(`input keyevent KEYCODE_${name}`)
 const picture = (name) => writeFileSync(join(pictures, `${name}.png`), adb('exec-out', 'screencap', '-p'))
 
-let failed = 0
+/** GitHub shows such a note on the page of the run, also to people who are not signed in. */
+const note = (kind, text) => { if (process.env.GITHUB_ACTIONS) console.log(`::${kind}::${text.slice(0, 1500).replaceAll('%', '%25').replaceAll('\r', '').replaceAll('\n', '%0A')}`) }
+
+let failed = 0, passed = 0
 const check = (what, ok, more = '') => {
-  if (!ok) failed++
-  console.log(`${ok ? 'ok  ' : 'FAIL'} ${what}${more === '' ? '' : `: ${more}`}`)
+  if (ok) passed++; else failed++
+  const line = `${what}${more === '' ? '' : `: ${more}`}`
+  console.log(`${ok ? 'ok  ' : 'FAIL'} ${line}`)
+  if (!ok) note('error', line)
 }
 
 /** Tries again until "test" gives an answer that is not empty. */
@@ -120,14 +125,14 @@ async function answer(language, picks, remember = false) {
 /** Visits every screen in the current language and names those that are empty, wider than the phone or partly in English. */
 const badScreens = () => run(`(async () => {
   const bad = []
-  // Old phones do not know every language. Then a small English word could end up inside a Tamil or Hindi sentence.
+  // Old phones do not know every language. Then a small English word could end up inside a sentence in another language.
   const english = /\\b(and|or|the|of|January|February|March|April|May|June|July|August|September|October|November|December)\\b/
   for (const name of ['start', 'questions/1', 'questions/2', 'questions/3', 'questions/4', 'questions/5', 'scheme/pm_kisan', 'scheme/pm_jay',
     'scheme/scholarships', 'scheme/pmkvy', 'pathways', 'help', 'how', 'about', 'feedback', 'results']) {
     location.hash = '#/' + name
     await new Promise((done) => setTimeout(done, 120))
     if (!document.querySelector('main h1')?.textContent || document.documentElement.scrollWidth > document.documentElement.clientWidth) bad.push(name)
-    const words = document.body.innerText.replace('Install and create shortcut', '').replace('(Recognition of Prior Learning)', '')
+    const words = document.body.innerText.replaceAll('Install and create shortcut', '').replaceAll('(Recognition of Prior Learning)', '')
     if (document.documentElement.lang !== 'en' && english.test(words)) bad.push(name + ' has the English word "' + words.match(english)[0] + '"')
   }
   return bad.join(', ')
@@ -208,13 +213,14 @@ await part('Install and first start, without internet', async () => {
   await sleep(1500)
   await until('the first screen', () => run("!!document.querySelector('main h1')"))
   picture('1-first-screen')
-  check('it opens straight into the assistant', await run("document.querySelectorAll('main button[lang]').length === 3 && !document.querySelector('footer a[href=\"#/\"]')"))
+  check('it opens straight into the assistant', await run("document.querySelectorAll('main button[lang]').length === 4 && !document.querySelector('footer a[href=\"#/\"]')"))
 })
 
-await part('All screens in three languages, with real taps', async () => {
+await part('All screens in four languages, with real taps', async () => {
   for (const [language, picks, expected] of [
     ['ta', [2, 0, 0, 0, 0], 'PM-KISAN'],
     ['hi', [1, 1, 0, 1, 2], 'PM-JAY'],
+    ['ml', [2, 0, 0, 0, 0], 'PM-KISAN'],
     ['en', [1, 4, 0, 3, 1], 'PMKVY'],
   ]) {
     const schemes = await answer(language, picks)
@@ -224,7 +230,7 @@ await part('All screens in three languages, with real taps', async () => {
     const bad = await badScreens()
     check(`every screen in "${language}" has text, fits and is in one language`, bad === '', bad)
   }
-  check('Tamil and Hindi letters come from the app itself', await run("document.fonts.ready.then(() => [...document.fonts].filter((font) => font.status === 'loaded').length >= 2 && [...document.fonts].every((font) => font.status !== 'error'))"))
+  check('Tamil, Hindi and Malayalam letters come from the app itself', await run("document.fonts.ready.then(() => [...document.fonts].filter((font) => font.status === 'loaded').length >= 3 && [...document.fonts].every((font) => font.status !== 'error'))"))
   const loaded = await run("performance.getEntriesByType('resource').map((file) => file.name)")
   check('every file came from inside the app', loaded.length > 0 && loaded.every((name) => name.startsWith('https://localhost/')), `${loaded.length} files`)
   check('nothing is saved while "Remember" is off', await saved() === '{}' && filesWithAnswers() === '', `${await saved()} ${filesWithAnswers()}`)
@@ -317,7 +323,7 @@ await part('The smallest phone, and large letters', async () => {
     corner = undefined
     await openApp()
     const wide = []
-    for (const language of ['en', 'ta', 'hi']) {
+    for (const language of ['en', 'ta', 'hi', 'ml']) {
       await answer(language, [2, 0, 0, 0, 0])
       if (language === 'ta') { await sleep(300); picture(`7-small-phone-letters-${size}`) }
       const bad = await badScreens()
@@ -393,5 +399,7 @@ await part('With internet: the app still cannot reach it', async () => {
   picture('9-app-info') // Android's own page about our app, with the icon and the name
 })
 
-console.log(failed ? `${failed} check(s) failed` : 'Every check passed')
+const result = failed ? `${failed} check(s) failed, ${passed} passed` : `Every check passed (${passed})`
+console.log(result)
+note('notice', result)
 process.exit(failed ? 1 : 0)

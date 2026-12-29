@@ -1,6 +1,6 @@
 # The Android app
 
-One file: `SchemeHelper-0.7.0-Android.apk` (about 5 MB). It is made for phones and tablets with **Android 8 or newer**, and it never needs the internet. It is a test build ("debug"), not an app from the Play Store.
+One file: `SchemeHelper-0.8.0-Android.apk` (about 5 MB). It is made for phones and tablets with **Android 8 or newer**, and it never needs the internet. It is a test build ("debug"), not an app from the Play Store.
 
 ## Get the file
 
@@ -8,7 +8,7 @@ Android Studio is too heavy for our laptop, so GitHub's computers build the app 
 
 1. Sign in to GitHub and open the project's [Actions page](https://github.com/vikramvinoda1-source/scheme-helper/actions).
 2. Click the newest **Android app** run with a green tick.
-3. Under **Artifacts**, click `SchemeHelper-0.7.0-Android.apk`. GitHub keeps it for 30 days. After that, **Run workflow** makes a new one.
+3. Under **Artifacts**, click `SchemeHelper-0.8.0-Android.apk`. GitHub keeps it for 30 days. After that, **Run workflow** makes a new one.
 
 On our laptop, a copy is in `android/release/`. It is not in Git, because everyone can build it again.
 
@@ -29,18 +29,18 @@ The words differ a little from phone to phone.
 
 ## What was tested
 
-On 27 December 2026, GitHub installed the finished `.apk` on two **simulated** phones, Android 12 and Android 17, and used it with real taps. Every check passed on both (build 13):
+On 28 December 2026, GitHub installed the finished `.apk` of version 0.8.0 on two **simulated** phones, Android 12 and Android 17, and used it with real taps. All 41 checks passed on both ([build 25](https://github.com/vikramvinoda1-source/scheme-helper/actions/runs/52352064393)). Build 24 of the same app had failed because of a mistake in our test: it allowed the official English name "Recognition of Prior Learning" only once on a screen, but the Malayalam screen shows it twice.
 
-- In aeroplane mode, all five questions and the suggestions work in English, Tamil and Hindi.
+- In aeroplane mode, all five questions and the suggestions work in English, Tamil, Hindi and Malayalam.
 - Turning the phone keeps the answers. Back goes one screen back, and on the first screen it closes the app.
 - Nothing is saved while "Remember on this device" is off. After "Delete my answers", no file of the app holds an old answer.
 - Each official link, phone number and email address leaves the app once. Other links are refused.
 - With the internet on, Android still blocks the app's own connections.
 - On a screen 320 pixels wide, every screen fits, even with letters twice as large.
 
-We also looked at the pictures from both phones. The clock and battery are easy to read, and the round icon is clear. The pictures showed one mistake that the checks had missed: on Android 12, one Tamil sentence contained the English word "and". That phone does not know how to join a list in Tamil. Now the app brings these words itself, and the tests look for English words on Tamil and Hindi screens. **Use build 13.** Builds before 5 have this mistake, and build 4 stops at the suggestions on Android 12.
+We also looked at the pictures of an earlier version from both phones. The clock and battery are easy to read, and the round icon is clear. The pictures showed one mistake that the checks had missed: on Android 12, one Tamil sentence contained the English word "and". That phone does not know how to join a list in Tamil. Now the app brings these words itself, and the tests look for English words on Tamil, Hindi and Malayalam screens. **Use build 13 or a newer one.** Builds before 5 have this mistake, and build 4 stops at the suggestions on Android 12. Claude, the AI that helped us, also looked at the 14 pictures of version 0.8.0 from Android 12 (build 26). The Malayalam suggestions are complete there: the joined letters are right, there are no empty boxes, and nothing is cut off. The pictures show only the top of this one Malayalam screen. For the other screens we have the checks above.
 
-With letters 1.3 times as large on a screen 320 pixels wide, some long Tamil words break in the middle. They stay readable.
+With letters 1.3 times as large on a screen 320 pixels wide, some long Tamil and Malayalam words break in the middle. No letter is lost. We counted this on our laptop on 17 screens (29 December 2026): 63 places in Tamil, 46 in Malayalam, none in English and Hindi. With letters of normal size, one Malayalam word breaks at 320 pixels, and none at 360 pixels, which is the width of many phones.
 
 **A download that we cannot stop.** On Android 17, opening the app with the internet on adds about 3 MB of data to our app, although it has no internet permission. We measured it step by step:
 
@@ -59,7 +59,7 @@ Not tested yet: a real phone, Android 8 to 11, and TalkBack (the screen reader).
 
 - [ ] It installs, and the icon is clear on the home screen.
 - [ ] It opens straight into the assistant, and the clock and battery at the top can be read.
-- [ ] In aeroplane mode, all five questions and the suggestions work in English, Tamil and Hindi.
+- [ ] In aeroplane mode, all five questions and the suggestions work in English, Tamil, Hindi and Malayalam.
 - [ ] With the internet on, an official link opens in the phone's browser, and a helpline number opens the phone app **without** calling.
 - [ ] The Back button goes one screen back. On the first screen it closes the app.
 - [ ] With the phone's largest letters (Settings > Display), nothing is cut off.

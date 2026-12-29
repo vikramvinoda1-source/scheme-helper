@@ -10,7 +10,7 @@ files: # only these go into the app
   - app/**
   - package.json
   - "!node_modules/**"
-electronLanguages: [en-US, hi, ta] # leaves out about 50 languages that we do not use
+electronLanguages: [en-US, hi, ml, ta] # leaves out about 50 languages that we do not use
 win:
   target: portable
   icon: ../public/icon-512.png

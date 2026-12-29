@@ -32,8 +32,8 @@ h3 { font-size: 1.05rem; font-weight: 700; }
 p { margin: 0 0 0.9rem; }
 ul, ol { margin: 0 0 0.9rem; padding-left: 1.3rem; }
 li { margin-bottom: 0.4rem; }
-/* Tamil and Hindi have signs above and below the letters, so the lines need more room. */
-:is(h1, h2, h3, .button, .choice, .delete):is(:lang(ta), :lang(hi)) { line-height: 1.4; }
+/* Tamil, Hindi and Malayalam have signs above and below the letters, so the lines need more room. */
+:is(h1, h2, h3, .button, .choice, .delete):is(:lang(ta), :lang(hi), :lang(ml)) { line-height: 1.4; }
 .plain { list-style: none; padding: 0; }
 a { color: var(--deep-2); text-underline-offset: 0.18em; }
 a:hover { color: var(--deep); }
@@ -100,6 +100,7 @@ legend { padding: 0; }
 .languages { display: flex; flex-wrap: wrap; gap: 0.6rem; border: 0; padding: 0; margin: 1.5rem 0 1.1rem; }
 .languages legend { font-weight: 700; margin-bottom: 0.5rem; }
 .languages .choice { flex: 1 1 4.4rem; min-height: 52px; padding: 0.4rem 0.2rem; }
+@media (max-width: 480px) { .languages .choice { flex-basis: 40%; } } /* two rows of two on a phone */
 .tabs .choice { flex: 1 1 8rem; }
 .languages .choice, .tabs .choice { justify-content: center; text-align: center; }
 .tabs { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1rem; }
@@ -141,7 +142,7 @@ dd ul { margin: 0; padding: 0; list-style: none; }
 .answers a { grid-column: 2; grid-row: 1 / 3; align-self: center; display: inline-flex; align-items: center; justify-content: end; min-width: 48px; min-height: 48px; }
 
 /* Decision path: one box for each question, joined by a line */
-@media (max-width: 420px) { .path > li:not(.end) { flex-wrap: wrap; } } /* long Tamil words need the full width */
+@media (max-width: 420px) { .path > li:not(.end) { flex-wrap: wrap; } } /* long Tamil and Malayalam words need the full width */
 .path { list-style: none; padding: 0; margin: 1rem 0 1.5rem; }
 .path li { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; margin: 0 0 1.3rem; padding: 0.7rem 1rem; border: 1px solid var(--teal); border-radius: 12px; }
 .path > li:not(:last-child)::after { content: ''; position: absolute; left: 1.5rem; bottom: calc(-1.3rem - 1px); height: 1.3rem; border-left: 3px solid var(--teal); }
@@ -158,9 +159,12 @@ dd ul { margin: 0; padding: 0; list-style: none; }
 
 /* Home page */
 .hero { display: grid; gap: 2rem; padding: 2rem max(1rem, calc((100% - 1100px) / 2)) 2.75rem; color: #fff; background: var(--deep); }
+/* With very large letters a long word breaks, so the page never gets wider than the phone. */
+.hero, .home { overflow-wrap: anywhere; }
+.hero > *, .home > * { min-width: 0; }
 .hero h1 { font-size: clamp(1.8rem, 1.2rem + 2.9vw, 3rem); color: #fff; }
-.hero h1:lang(ta) { font-size: clamp(1.45rem, 1.1rem + 1.6vw, 2.1rem); } /* Tamil words are longer */
-.hero .button { margin: 0.3rem 0 1.4rem; min-width: 11rem; color: var(--ink); background: var(--amber); border-color: var(--amber); }
+.hero h1:is(:lang(ta), :lang(ml)) { font-size: clamp(1.45rem, 1.1rem + 1.6vw, 2.1rem); } /* Tamil and Malayalam words are longer */
+.hero .button { margin: 0.3rem 0 1.4rem; min-width: min(11rem, 100%); color: var(--ink); background: var(--amber); border-color: var(--amber); }
 .hero .button:hover { background: #ffbd63; }
 .hero .disclaimer { margin: 0; font-size: 0.95rem; background: transparent; }
 .hero .languages { margin: 0 0 1.5rem; max-width: 26rem; }
